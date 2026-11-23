@@ -68,15 +68,16 @@ The header uses a floating pill-shaped nav bar:
 
 ```css
 position: fixed;
-top: 16px;
-border-radius: 9999px;
+top: var(--header-top);
+border-radius: var(--radius-full);
 backdrop-filter: blur(20px);
-background: rgba(255, 255, 255, 0.05);
-border: 1px solid rgba(255, 255, 255, 0.1);
+background: var(--glass-bg-subtle);
+border: 1px solid var(--glass-bg);
+box-shadow: 0 4px 24px var(--shadow-color);
 ```
 
 - `max-width: var(--container-width)` with `margin: 0 24px` (not centered with `auto` — uses left/right margin)
-- Mobile (768px): `top: 12px`, `margin: 0 12px`, `height: 44px`
+- Height is `var(--header-nav-height)`. `--header-top` / `--header-nav-height` are overridden at 768px in `globals.css` (12px / 44px), so don't set them per component. Mobile only changes `margin: 0 12px`.
 - The header wrapper uses `pointer-events: none` with `pointer-events: auto` on the nav to allow clicking through the transparent area
 
 #### Section Padding
@@ -99,6 +100,8 @@ On hover, respond with motion and line (lift, `--accent-border-hover` border), n
 #### Section Background Pattern
 
 Home page sections are separated by color, not by a divider line or a glow. Rhythm comes from alternating section backgrounds: Hero and Experience sit on `--background`, Skills on `--background-alt` (one subtle step lighter). Boundaries are blended, not hard: each section's top `--section-blend` (160px) fades from the previous section's color into its own via the `--section-fade-alt` / `--section-fade-base` tokens (use `--section-fade-alt` for an alt section, `--section-fade-base` for a base section; no `border-top`). A new home section continues the alternation and uses the matching token.
+
+Home order is Hero → Skills → Experience (kept deliberately: with a single short career entry, skills lead). When reordering or adding a section, update together: the `SectionHeader` `index` numbers, the `SECTIONS` array in `SectionDots.tsx`, and the alt/base background + fade token alternation.
 
 #### CSS Keyframe Rule — Critical
 
@@ -141,6 +144,12 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - `html` has `scroll-behavior: smooth` in `globals.css` for smooth anchor navigation.
 - `layout.tsx` has `data-scroll-behavior="smooth"` on `<html>` — this is a Next.js 16 attribute that temporarily sets `scroll-behavior: auto` during page navigation to prevent smooth scroll-to-top on route changes, then restores smooth. **Do not remove** — without it, navigating from a scrolled page causes a visible smooth scroll to top before the new page loads.
 - All sections have `scroll-margin-top: var(--header-height)` via `section[id]` selector in `globals.css` to account for the fixed floating nav.
+
+### Experience Timeline
+
+- Data lives in `src/app/_constants/experiences.ts` as `categories` (career → education → certificate → award). **Array order is display order.** Item shape: `{ title, organization, period, highlights }`.
+- Rendered as one timeline with category badges — not tabs (tabs hide content from recruiters who skim). `Experience.tsx` sorts **within each category**, so career always stays on top; items are never date-mixed across categories.
+- Sort key is the **end date**, ties broken by later start. `period` formats: `"YYYY.MM - YYYY.MM"`; a single date `"YYYY.MM"` (certificates, awards) counts as start = end; ongoing is `"YYYY.MM - 현재"` — the literal string `현재` sorts first.
 
 ### Skills Grid
 
