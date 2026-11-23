@@ -3,21 +3,37 @@ import SectionHeader from "@/components/common/SectionHeader";
 import ExperienceList from "./ExperienceList";
 import { categories } from "@/app/_constants/experiences";
 
-function parsePeriodStart(period: string): number {
-  const start = period.split(" - ")[0].trim();
-  const [year, month = "01"] = start.split(".");
+const PRESENT = "현재";
+
+function parseYearMonth(value: string): number {
+  const [year, month = "01"] = value.trim().split(".");
   return parseInt(year) * 100 + parseInt(month);
 }
 
-const allItems = categories
-  .flatMap((cat) =>
-    cat.items.map((item) => ({
+// 단일 날짜("2026.11")는 시작=끝으로 취급, 진행 중("현재")은 가장 최신으로 취급
+function parsePeriod(period: string) {
+  const [start, end = start] = period.split(" - ");
+  return {
+    start: parseYearMonth(start),
+    end: end.trim() === PRESENT ? Number.MAX_SAFE_INTEGER : parseYearMonth(end),
+  };
+}
+
+function comparePeriodDesc(a: string, b: string): number {
+  const pa = parsePeriod(a);
+  const pb = parsePeriod(b);
+  return pb.end - pa.end || pb.start - pa.start;
+}
+
+const allItems = categories.flatMap((cat) =>
+  [...cat.items]
+    .sort((a, b) => comparePeriodDesc(a.period, b.period))
+    .map((item) => ({
       ...item,
       categoryId: cat.id,
       categoryLabel: cat.label,
     })),
-  )
-  .sort((a, b) => parsePeriodStart(b.period) - parsePeriodStart(a.period));
+);
 
 export default function Experience() {
   return (
