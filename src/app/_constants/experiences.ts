@@ -36,6 +36,12 @@ export const categories: CategoryData[] = [
     label: "자격증",
     items: [
       {
+        title: "ADsP",
+        organization: "한국데이터산업진흥원",
+        period: "2026.11",
+        highlights: [],
+      },
+      {
         title: "정보처리기사",
         organization: "한국산업인력공단",
         period: "2024.09",
