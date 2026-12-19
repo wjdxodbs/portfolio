@@ -154,10 +154,14 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - If WebGL, the physics WASM or the chunk fails, `FallbackBoundary` swaps in `BadgeCard` (CSS badge, click to flip). Its position in `BadgeCanvas.module.css` mirrors `ANCHOR_X_RATIO` / `ANCHOR_X_MAX_RATIO` in `BadgeScene.tsx` — update both together.
 - `HeroStats` uses `Hero.module.css` (`.stats`, `.statNum`, `.statLabel`).
 
-### Experience Timeline
+### Experience Ledger
 
-- Data lives in `src/app/_constants/experiences.ts` as `categories` (career → education → certificate → award). **Array order is display order.** Item shape: `{ title, organization, period, highlights }`.
-- Rendered as one timeline with category badges — not tabs (tabs hide content from recruiters who skim). `Experience.tsx` sorts **within each category**, so career always stays on top; items are never date-mixed across categories.
+- Data lives in `src/app/_constants/experiences.ts` as `categories` (career → education → certificate → award). **Array order is display order.** Item shape: `{ title, period, organization?, sub?, projects? }` — `sub` is the text beside the name (role, 수료, 학점); career items carry `projects: { title, period, description, stack }[]`. Don't add fields for one-off display needs.
+- Rendered as one ledger, not tabs (tabs hide content from recruiters who skim): each category is a group with its label in a left column (the section's only amber), career renders company → projects, the others render one-line rows (period | name, sub, org pushed right). DOM order stays name → org → sub; `order` rearranges it. At 768px rows break into two lines (period · org · sub, then name) via `display: contents` + `order`.
+- Separators (`·`) between fields are CSS `::after` only — never type them in data or JSX. A `·` inside one field's text (e.g. `sub: "학사 졸업 · 학점 …"`) is content, not a separator. Periods render as `<time>`; the `—` between dates is added at render, data keeps `" - "` because `parsePeriod` splits on it.
+- Body text uses `\u00A0` only to keep a proper noun from breaking at a line end (`App\u00A0Router`). Keep it as the escape text in data strings, not a literal NBSP character — the literal is invisible and gets lost on edit.
+- All ledger classes live in `ExperienceList.module.css` (descendant selectors need one module). Each group is wrapped in `AnimateOnScroll` with `delay={idx * 100}`, same as Skills.
+- `Experience.tsx` sorts **within each category** and **within each company's projects**, so career always stays on top; items are never date-mixed across categories.
 - Sort key is the **end date**, ties broken by later start. `period` formats: `"YYYY.MM - YYYY.MM"`; a single date `"YYYY.MM"` (certificates, awards) counts as start = end; ongoing is `"YYYY.MM - 현재"` — the literal string `현재` sorts first.
 
 ### Skills Grid

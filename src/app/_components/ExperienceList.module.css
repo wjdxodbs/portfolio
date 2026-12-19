@@ -1,144 +1,254 @@
-.timeline {
-  position: relative;
-  padding-left: 48px;
-  display: flex;
-  flex-direction: column;
-}
+/* 장부: [분류 | 기간 | 이름 · 부가 | 기관]. 장부 위 가로선은 SectionHeader 선이 대신한다.
+   자손 선택자(.row .name 등)가 많아 장부 클래스는 이 모듈 하나에 둔다 */
 
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 15px;
-  top: 28px;
-  bottom: 28px;
-  width: 1px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    var(--accent-border) 8%,
-    var(--accent-border) 92%,
-    transparent
-  );
-}
-
-.item {
-  position: relative;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.item:last-child {
-  border-bottom: none;
-}
-
-.node {
-  position: absolute;
-  left: -49px;
-  top: 24px;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--background);
-  border: 1px solid var(--accent-border);
-  border-radius: 50%;
-  color: var(--accent);
-  transition:
-    border-color var(--transition-normal),
-    transform var(--transition-normal);
-}
-
-.item:hover .node {
-  border-color: var(--accent);
-  transform: scale(var(--scale-md));
-}
-
-.body {
-  transition: transform var(--transition-normal);
-}
-
-.item:hover .body {
-  transform: translateX(4px);
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-
+/* 기간 래퍼. 날짜 하나는 <time> 자체에, 범위는 <time> 두 개를 감싼 span에 붙는다 */
 .period {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--foreground-secondary);
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-}
-
-.badge {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--accent);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-border);
-  padding: var(--badge-padding-sm);
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  color: var(--foreground-secondary);
   white-space: nowrap;
 }
 
-.title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--foreground);
-  margin-bottom: 2px;
-  letter-spacing: -0.01em;
+.group {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  column-gap: 24px;
+  /* 라벨을 첫 항목(회사명·행 이름)과 같은 기준선에 둔다. 회사명 크기가 폭마다 달라도 맞는다 */
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.org {
+/* Skills 분류 라벨과 같은 역할이라 같은 accent. 섹션 안 amber는 여기뿐 */
+.groupLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  column-gap: 24px;
+  align-items: baseline;
+  padding: 12px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--foreground-bright);
+  word-break: keep-all;
+}
+
+.sub {
+  order: 1;
   font-size: 0.875rem;
   color: var(--foreground-secondary);
 }
 
-.highlights {
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.highlight {
-  position: relative;
-  padding-left: 12px;
-  font-size: 0.85rem;
+.org {
+  order: 2;
+  margin-left: auto;
+  padding-left: 14px;
+  font-size: 0.875rem;
   color: var(--foreground-secondary);
 }
 
-.highlight::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 11px;
-  width: 6px;
-  height: 1px;
-  background: var(--accent);
+/* 경력: 장부 안에서 한 단계 위. 첫 그룹이라 위 여백 없음(머리말 아래 간격은 SectionHeader margin만).
+   .group보다 뒤에 있어야 padding을 덮어쓴다 */
+.career {
+  padding: 0 0 16px;
+}
+
+.company {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  column-gap: 24px;
+  align-items: baseline;
+}
+
+.company .name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin-left: 16px;
+  color: var(--foreground);
+}
+
+.projects {
+  margin-top: 20px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  column-gap: 24px;
+  /* 기간을 제목 첫 줄과 같은 기준선에 둔다 */
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project .period {
+  transition: color var(--transition-normal);
+}
+
+/* 링크가 아니므로 밑줄 대신 읽고 있는 행의 기간만 밝힌다. 터치에서 탭한 뒤 밝게 남지 않도록 hover 기기만 */
+@media (hover: hover) {
+  .project:hover .period {
+    color: var(--foreground);
+  }
+}
+
+.projectTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground-bright);
+  word-break: keep-all;
+}
+
+.description {
+  max-width: 62ch;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--foreground-secondary);
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+
+/* JSX는 <li> 사이 공백이 없어 inline이면 한 덩어리로 붙는다. flex-wrap으로 항목 사이에서 줄바꿈 */
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5em;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--foreground-secondary);
+}
+
+/* 구분점은 앞 항목 뒤에 붙여 새 줄이 점으로 시작하지 않게 한다. 대체 텍스트 ""로 스크린리더는 읽지 않는다 */
+.stack li {
+  white-space: nowrap;
+}
+
+.stack li:not(:last-child)::after {
+  content: "·";
+  content: "·" / "";
+  margin-left: 0.5em;
+}
+
+@media (max-width: 1024px) {
+  .group {
+    grid-template-columns: 88px 1fr;
+    column-gap: 16px;
+  }
+
+  .row,
+  .company,
+  .project {
+    grid-template-columns: 148px 1fr;
+    column-gap: 16px;
+  }
+
+  .company .name {
+    font-size: 1.5rem;
+  }
+}
+
+/* 폰: 분류는 위에 한 줄, 모든 기간은 제목 위 왼쪽 */
+@media (max-width: 768px) {
+  .group {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+
+  .career {
+    padding: 0 0 8px;
+  }
+
+  .groupLabel {
+    padding-bottom: 4px;
+  }
+
+  /* 경력도 다른 그룹처럼 라벨과 첫 항목 사이를 띄운다 */
+  .company {
+    grid-template-columns: 1fr;
+    row-gap: 2px;
+    padding-top: 10px;
+  }
+
+  /* 기간을 제목에 붙여 한 묶음으로 읽히게 (교육·자격증·수상 행의 메타→이름 간격과 맞춤) */
+  .project {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+
+  /* 교육·자격증·수상: "기간 · 기관 · 부가" 한 줄 + 이름 한 줄 */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 6px;
+    padding: 10px 0;
+  }
+
+  .row .line {
+    display: contents;
+  }
+
+  .row .org,
+  .row .sub {
+    order: 1;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .row .name {
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  /* 기간 뒤는 항상, 기관 뒤는 부가가 이어질 때만 점(빈 org·sub는 렌더하지 않는다).
+     앞 항목 뒤에 붙여 새 줄이 점으로 시작하지 않게 한다 */
+  .row .period::after,
+  .row .org:not(:last-child)::after {
+    content: "·";
+    content: "·" / "";
+    margin-left: 6px;
+    font-family: var(--font-sans);
+  }
+
+  .role {
+    display: block;
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 640px) {
-  .timeline {
-    padding-left: 40px;
+  .company .name {
+    font-size: 1.375rem;
   }
-  .timeline::before {
-    left: 11px;
-  }
-  .node {
-    left: -41px;
-    width: 24px;
-    height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project .period {
+    transition: none;
   }
 }

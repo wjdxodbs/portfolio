@@ -25,22 +25,27 @@ function comparePeriodDesc(a: string, b: string): number {
   return pb.end - pa.end || pb.start - pa.start;
 }
 
-const allItems = categories.flatMap((cat) =>
-  [...cat.items]
+// 분류 순서는 배열 순서 그대로, 정렬은 분류 안과 회사 안 프로젝트에만 적용
+const sortedCategories = categories.map((cat) => ({
+  ...cat,
+  items: [...cat.items]
     .sort((a, b) => comparePeriodDesc(a.period, b.period))
     .map((item) => ({
       ...item,
-      categoryId: cat.id,
-      categoryLabel: cat.label,
+      projects: item.projects
+        ? [...item.projects].sort((a, b) =>
+            comparePeriodDesc(a.period, b.period),
+          )
+        : undefined,
     })),
-);
+}));
 
 export default function Experience() {
   return (
     <section id="experience" className={styles.experience}>
       <div className="container">
         <SectionHeader label="Experience" index="02" />
-        <ExperienceList items={allItems} />
+        <ExperienceList categories={sortedCategories} />
       </div>
     </section>
   );
