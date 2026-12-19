@@ -1,0 +1,165 @@
+.badge {
+  position: relative;
+  display: block;
+  width: 220px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: var(--background);
+  cursor: pointer;
+  perspective: 1000px;
+  pointer-events: auto;
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* BadgeScene의 CASE_COLOR와 같은 아이보리 케이스 */
+.badgeCase {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 25;
+  background: #d6d0c5;
+  border-radius: var(--radius-lg);
+  transform-style: preserve-3d;
+  transition: transform var(--transition-slower);
+}
+
+/* 케이스 윗면 양 끝에서 위로 올라가는 줄(BadgeScene의 CORD_EXIT_GAP·CORD_COLOR). 화면 위 밖까지 뻗고,
+   버튼의 일부라 클릭을 받지 않게 한다 */
+.badge::before,
+.badge::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 5px;
+  height: 100vh;
+  background: #b8b1a4;
+  pointer-events: none;
+}
+
+.badge::before {
+  left: 11%;
+  /* 위로 갈수록 두 가닥이 벌어지게 바깥쪽으로 기울인다 */
+  transform: rotate(-5deg);
+  transform-origin: bottom;
+}
+
+.badge::after {
+  right: 11%;
+  transform: rotate(5deg);
+  transform-origin: bottom;
+}
+
+.badgeFlipped {
+  transform: rotateY(180deg);
+}
+
+/* 케이스 안에 끼운 카드. 위치는 BadgeScene의 INSERT(텍스처 640×1000 기준)와 같은 비율이다 */
+.badgeFace {
+  position: absolute;
+  inset: 7% 5.3% 3.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--foreground-bright);
+  border-radius: var(--radius-sm);
+  /* 밝은 케이스와 밝은 카드가 갈라져 보이도록 경계선을 긋는다 */
+  outline: 1px solid color-mix(in srgb, var(--background) 30%, transparent);
+  backface-visibility: hidden;
+}
+
+.badgeBack {
+  transform: rotateY(180deg);
+}
+
+.badgeLogo {
+  padding-top: 12px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.badgePhoto {
+  position: relative;
+  width: 59%;
+  aspect-ratio: 7 / 9;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.badgePhoto img {
+  object-fit: cover;
+}
+
+.badgeName {
+  margin-top: 10px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 여권식 영문 이름. 한글 이름보다 작고 옅게 두어 위계를 지킨다 */
+.badgeNameEn {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
+/* 실물 사원증처럼 직무는 카드 아래 색 띠에 찍는다 */
+.badgeBand {
+  align-self: stretch;
+  margin-top: auto;
+  padding: 10px 0;
+  background: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 뒷면은 로고 없이 카드 영역의 세로 가운데에 문구·이메일·QR을 둔다 */
+.badgeNote {
+  margin-top: auto;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.badgeEmail {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badgeQr {
+  position: relative;
+  width: 49%;
+  aspect-ratio: 1;
+  margin: 16px 0 4px;
+}
+
+.badgeCaption {
+  margin-bottom: auto;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+@media (max-width: 1024px) {
+  .badge {
+    width: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeCase {
+    transition: none;
+  }
+}

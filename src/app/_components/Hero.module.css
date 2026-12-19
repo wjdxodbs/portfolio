@@ -1,282 +1,254 @@
+/* Hero와 아래 노트 띠를 한 무대로 묶는다. 캔버스가 둘을 함께 덮어 카드를 노트 위까지 끌 수 있다 */
+.stage {
+  position: relative;
+  /* 줄에 매달린 사원증이 들어갈 Hero 높이. BadgeScene이 이 값으로 카드 크기·위치를 정한다 */
+  --hero-min-height: 760px;
+}
+
 .hero {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-min-height);
 }
 
+/* 캔버스 위에 올라가지만 글자만 포인터를 받아서, 오른쪽 카드는 그대로 잡을 수 있다 */
 .inner {
+  position: relative;
+  /* DOM에서는 사원증보다 앞(포커스가 h1·CTA부터)이지만 화면에서는 캔버스 위에 그린다 */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: calc(var(--header-height) + 40px) 24px 56px;
+  /* 아래 여백이 없어도 min-height 안에서 가운데 정렬로 남는 공간이 CTA와 노트 띠 사이를 띄운다 */
+  padding: calc(var(--header-height) + 40px) 24px 0;
+  pointer-events: none;
 }
 
-/* 눈썹 라벨 + 상태 */
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  row-gap: 8px;
-  margin-bottom: 28px;
-  animation: fadeInUp var(--transition-slower) 0s forwards;
-  opacity: 0;
+/* 글자 블록이 오른쪽 카드 위까지 뻗어 드래그를 가로채지 않도록 폭을 제한한다 */
+.text {
+  flex: 1;
+  max-width: 56%;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-}
-
-.eyebrowText {
-  font-size: 0.7rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 500;
+.text > * {
+  pointer-events: auto;
 }
 
 .status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-left: 14px;
+  margin-bottom: 28px;
   padding: var(--badge-padding-md);
   background: var(--accent-tint);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  /* 한글은 넓은 자간에서 글자가 흩어져 보여 살짝만 벌린다 */
+  letter-spacing: 0.04em;
   color: var(--accent);
-  white-space: nowrap;
 }
 
 .statusDot {
-  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
 }
 
-/* 점에서 링이 퍼져 나가며 "여기 봐주세요"를 알린다. 빛번짐(blur·shadow)이 아니라 1.5px 테두리의 확대 움직임이다 */
-.statusDot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--accent);
-  border-radius: 50%;
-  animation: statusPing var(--transition-loop) infinite;
-}
-
-@keyframes statusPing {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  70%,
-  100% {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-
-/* 헤드라인 + 사진 */
-.top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
-  gap: 40px;
-  align-items: center;
-}
-
 .headline {
-  font-size: 3.25rem;
+  font-size: 3.5rem;
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.05em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--foreground-bright);
-  word-break: keep-all;
-  display: flex;
-  flex-direction: column;
-  animation: fadeInUp var(--transition-slower) 0.1s forwards;
-  opacity: 0;
+}
+
+/* 줄마다 마스크를 씌우고 안쪽 글자를 아래에서 올린다 */
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.line > span {
+  display: block;
+  transform: translateY(105%);
+  animation: lineUp var(--transition-slower) forwards;
+}
+
+.line:nth-child(2) > span {
+  animation-delay: 0.12s;
+}
+
+.line:nth-child(3) > span {
+  animation-delay: 0.24s;
+}
+
+@keyframes lineUp {
+  to {
+    transform: none;
+  }
 }
 
 .headlineAccent {
-  font-style: italic;
   color: var(--accent);
 }
 
 .lead {
   margin-top: 20px;
-  font-size: 1.05rem;
-  color: var(--foreground);
+  font-size: 1.125rem;
   word-break: keep-all;
-  overflow-wrap: break-word;
-  animation: fadeInUp var(--transition-slower) 0.2s forwards;
-  opacity: 0;
-}
-
-.photo {
-  position: relative;
-  width: 200px;
-  aspect-ratio: 3 / 4;
-  background: var(--background-secondary);
-  border: 1px solid var(--border-raised);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.photoImage {
-  object-fit: cover;
-  object-position: top;
-}
-
-/* 소개 불릿 (가로 2열) */
-.capList {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 48px;
-  margin-top: 36px;
-  animation: fadeInUp var(--transition-slower) 0.25s forwards;
-  opacity: 0;
-}
-
-.capList li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 0.9rem;
-  line-height: 1.7;
   color: var(--foreground-secondary);
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
 }
 
-.capList li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
+/* 줄이 바뀌어도 "프론트엔드 개발자입니다."는 한 덩어리로 넘어가게 한다 */
+.nowrap {
+  white-space: nowrap;
 }
 
-/* 통계 + 버튼 */
-.foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border);
-  animation: fadeInUp var(--transition-slower) 0.3s forwards;
-  opacity: 0;
-}
-
+/* HeroStats가 이 모듈의 .stats·.statNum·.statLabel을 쓴다 */
 .stats {
   display: flex;
   gap: 32px;
-}
-
-.stat {
-  text-align: left;
+  margin-top: 28px;
 }
 
 .statNum {
   display: block;
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--foreground-bright);
-  letter-spacing: -0.04em;
   line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--foreground-bright);
 }
 
+/* 노트 라벨과 같은 12px */
 .statLabel {
-  font-size: 0.68rem;
-  color: var(--foreground-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-top: 4px;
   display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--foreground-secondary);
 }
 
 .ctas {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Hero 바로 아래 부가 설명. 컨테이너 전폭 3열 띠라 왼쪽 글자와 오른쪽 사원증을 함께 받치는 바닥이 된다 */
+.notes {
+  position: relative;
+  /* Hero 글자처럼 캔버스 위에 그려 카드가 글자 뒤로 지나가게 한다 */
+  z-index: 1;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px var(--section-padding);
+}
+
+.noteList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* 회색 문장 사이에서 세 열을 붙잡도록 라벨만 밝고 굵게 둔다. accent는 CTA와 경쟁해 쓰지 않는다.
+   한글 라벨이라 자간은 .status처럼 살짝만 벌린다 */
+.noteLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--foreground);
+}
+
+/* lead(1.125rem)보다 작고 강조도 없이 두어, 시선이 CTA에서 끝나게 한다 */
+.noteText {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  /* 문장 끝에 한 어절만 남는 줄을 막는다 */
+  text-wrap: pretty;
+  color: var(--foreground-secondary);
+}
+
+/* 글자만 포인터를 받아서, 글자 사이 빈 곳에서는 카드를 그대로 잡을 수 있다 */
+.notes,
+.notes dl,
+.noteRow {
+  pointer-events: none;
+}
+
+.noteRow > * {
+  pointer-events: auto;
 }
 
 @media (max-width: 1024px) {
-  .headline {
-    font-size: 2.5rem;
+  /* 3D 카드 크기는 Hero 높이에 비례하므로, Hero를 낮추면 사원증이 함께 작아진다 */
+  .stage {
+    --hero-min-height: 640px;
   }
 
-  .capList {
-    gap: 14px 32px;
-  }
-}
-
-/* 모바일: 사진은 숨기고, 버튼을 헤드라인 바로 아래로 올려 첫 화면에 보이게 한다 */
-@media (max-width: 768px) {
+  /* Hero가 낮아 남는 공간이 적으므로 아래 여백으로 CTA와 노트 띠 사이를 띄운다 */
   .inner {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .top,
-  .headBlock,
-  .foot {
-    display: contents;
-  }
-
-  .photo {
-    display: none;
-  }
-
-  .meta {
-    order: 1;
-    margin-bottom: 20px;
+    padding-bottom: 56px;
   }
 
   .headline {
-    order: 2;
-  }
-
-  .ctas {
-    order: 4;
-    margin-top: 20px;
-    animation: fadeInUp var(--transition-slower) 0.3s forwards;
-    opacity: 0;
+    font-size: 2.75rem;
   }
 
   .lead {
-    order: 3;
-    margin-top: 20px;
+    font-size: 1.0625rem;
+  }
+}
+
+/* 사원증이 없는 폰 구간. BadgeCanvas의 WEBGL_QUERY와 정확히 반대 조건이어야 한다 */
+@media (max-width: 768px) {
+  .stage {
+    --hero-min-height: 0px;
   }
 
-  .capList {
-    order: 5;
+  .text {
+    max-width: none;
+  }
+
+  .status {
+    font-size: 0.75rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  /* 한 열로 쌓되 라벨을 문장 옆 좁은 칸에 둬서, 블록이 독립 섹션처럼 길어지지 않게 한다 */
+  .noteList {
     grid-template-columns: 1fr;
     gap: 12px;
-    margin-top: 16px;
+  }
+
+  .noteRow {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: baseline;
+  }
+
+  .noteText {
+    margin-top: 0;
   }
 
   .stats {
-    order: 6;
     gap: 20px;
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    animation: fadeInUp var(--transition-slower) 0.35s forwards;
-    opacity: 0;
   }
 
   .statNum {
@@ -285,34 +257,27 @@
 }
 
 @media (max-width: 640px) {
+  /* 320px 폰(내용 폭 272px)에서 웹폰트가 뜨기 전 대체 글꼴로도 각 줄이 한 줄에 들어가는 크기
+     (가장 긴 "규칙부터 씁니다."가 245px. 40px부터 넘친다) */
   .headline {
-    font-size: 1.9rem;
+    font-size: 2.25rem;
   }
 
-  /* 라벨과 "취업 준비 중"이 좁은 폰(340px)에서도 한 줄에 들어가도록 자간과 여백을 줄인다 */
-  .eyebrowText {
-    letter-spacing: 0.14em;
+  /* 360px 폰에서도 두 버튼이 한 줄에 들어가게 여백만 줄인다. 글자·아이콘 크기는 그대로 둔다.
+     (0,1,1) 특이성으로 CtaButton의 .lg를 CSS 로드 순서와 무관하게 이긴다 */
+  .ctas {
+    gap: 8px;
   }
 
-  .status {
-    margin-left: 10px;
+  .ctas > a {
+    padding-inline: 12px;
+    gap: 6px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .meta,
-  .headline,
-  .lead,
-  .capList,
-  .foot,
-  .ctas,
-  .stats {
-    animation: none;
-    opacity: 1;
+  .line > span {
     transform: none;
-  }
-
-  .statusDot::after {
-    display: none;
+    animation: none;
   }
 }

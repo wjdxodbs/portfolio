@@ -52,3 +52,16 @@
     font-size: 1.125rem;
   }
 }
+
+/* 360px 폰(스크롤바 포함 345px)과 320px 폰에서도 로고와 링크 3개가 여백 안에 들어가게 좁힌다.
+   링크 글자 크기와 터치 높이는 그대로 두고 여백과 로고만 줄인다 */
+@media (max-width: 640px) {
+  .nav {
+    margin: 0 8px;
+    padding: 0 8px;
+  }
+
+  .logo {
+    font-size: 1rem;
+  }
+}

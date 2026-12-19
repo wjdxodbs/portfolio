@@ -25,15 +25,15 @@ export default function HeroStats() {
 
   return (
     <dl className={styles.stats}>
-      <div className={styles.stat}>
+      <div>
         <dt className={styles.statLabel}>Projects</dt>
         <dd className={styles.statNum}>{counts[0]}+</dd>
       </div>
-      <div className={styles.stat}>
+      <div>
         <dt className={styles.statLabel}>Awards</dt>
         <dd className={styles.statNum}>{counts[1]}+</dd>
       </div>
-      <div className={styles.stat}>
+      <div>
         <dt className={styles.statLabel}>Curiosity</dt>
         <dd className={styles.statNum}>∞</dd>
       </div>

@@ -1,0 +1,15 @@
+/* 카드를 끌어도 잘리지 않도록 Hero와 노트 띠 전체를 덮는다 */
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* 3D가 실패했을 때 CSS 사원증을 3D 카드가 매달리던 자리에 둔다.
+   BadgeScene의 ANCHOR_X_RATIO(0.22)·ANCHOR_X_MAX_RATIO(0.35)와 같은 식이다.
+   --hero-min-height는 Hero.module.css의 .stage가 정한다 */
+.fallback {
+  position: absolute;
+  top: calc(var(--hero-min-height) / 2 + var(--header-height) / 2);
+  left: calc(50% + min(22%, var(--container-width) * 0.35));
+  transform: translate(-50%, -50%);
+}

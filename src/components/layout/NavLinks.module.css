@@ -35,3 +35,14 @@
     padding: 6px 10px;
   }
 }
+
+/* 좁은 폰에서 헤더가 넘치지 않게 링크 사이와 좌우 여백만 줄인다. 가장 좁은 Home도 44px 폭을 넘는다 */
+@media (max-width: 640px) {
+  .navList {
+    gap: 0;
+  }
+
+  .navLink {
+    padding: 6px 8px;
+  }
+}

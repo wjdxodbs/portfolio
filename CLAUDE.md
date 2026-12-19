@@ -38,7 +38,7 @@ Shared components live in `src/components/` (layout, ui, common, icons).
 ### Server vs Client Components
 
 - Default to **React Server Components**. Add `"use client"` only for components with event handlers or hooks.
-- When a section needs interactivity, split it: keep the outer section as a Server Component and extract only the interactive part into a separate Client Component (e.g., `Hero.tsx` stays server, `HeroStats.tsx` is a `"use client"` component for the counter animation).
+- When a section needs interactivity, split it: keep the outer section as a Server Component and extract only the interactive part into a separate Client Component (e.g., `Hero.tsx` stays server; `HeroStats.tsx` (counter animation) and `BadgeCanvas.tsx` (3D badge) are `"use client"` components).
 - All interactive components (modals, cards with toggle, copy buttons, typewriter) are client components.
 - Heavy client-only components (e.g., `ProjectModal`) use `next/dynamic` with `ssr: false` to exclude them from the initial bundle.
 
@@ -49,7 +49,7 @@ Shared components live in `src/components/` (layout, ui, common, icons).
 - Design tokens (colors, spacing, etc.) are defined as CSS variables in `globals.css`. Use `var(--token-name)` whenever a token exists — never re-type a value that is already tokenized.
 - A value used in exactly one place is **not** a token. Write it inline at the use site. `globals.css` holds values shared across components or whose meaning is global (z-index order, radius/transition scales); a component-specific one-off (`--close-btn-bg-hover`) belongs in that component's `.module.css`, not in `:root`. The rule bans magic numbers, not local values.
 - Badge/chip padding uses `--badge-padding-sm` (3px 8px) or `--badge-padding-md` (4px 10px). Pick the appropriate size — don't hardcode.
-- **Accent & no-neon policy**: the accent is amber `var(--accent)` (`#d9a55b`) on a neutral near-black background (`#0e0e0f`). Use the accent as **fill and line** (button backgrounds, rules, focus rings, text emphasis) — never as a glow. Do **not** add new glow effects (zero-offset colored `box-shadow`/`text-shadow` halos, accent `radial-gradient` light pools); they read as AI-template neon. Glows have been removed from the codebase. Responsiveness comes from motion (lift, border-color change, underline draw), not light. The one sanctioned attention motion is the Hero "취업 준비 중" status dot: an expanding 1.5px ring (transform/opacity only — no blur, no shadow), disabled under `prefers-reduced-motion`. When a translucent accent or background tint is needed, derive it with `color-mix(in srgb, var(--accent) N%, transparent)` instead of hardcoding rgba.
+- **Accent & no-neon policy**: the accent is amber `var(--accent)` (`#d9a55b`) on a neutral near-black background (`#0e0e0f`). Use the accent as **fill and line** (button backgrounds, rules, focus rings, text emphasis) — never as a glow. Do **not** add new glow effects (zero-offset colored `box-shadow`/`text-shadow` halos, accent `radial-gradient` light pools); they read as AI-template neon. Glows have been removed from the codebase. Responsiveness comes from motion (lift, border-color change, underline draw), not light. The Hero "즉시 입사 가능" status dot is static (the earlier expanding-ring ping was dropped with the Hero redesign); the 3D ID badge is the Hero's only motion focus. When a translucent accent or background tint is needed, derive it with `color-mix(in srgb, var(--accent) N%, transparent)` instead of hardcoding rgba.
 - Accordion/expand animations use `grid-template-rows: 0fr → 1fr` pattern (not `max-height`).
 
 #### Responsive: `@media` 우선
@@ -77,7 +77,7 @@ box-shadow: 0 4px 24px var(--shadow-color);
 ```
 
 - `max-width: var(--container-width)` with `margin: 0 24px` (not centered with `auto` — uses left/right margin)
-- Height is `var(--header-nav-height)`. `--header-top` / `--header-nav-height` are overridden at 768px in `globals.css` (12px / 44px), so don't set them per component. Mobile only changes `margin: 0 12px`.
+- Height is `var(--header-nav-height)`. `--header-top` / `--header-nav-height` are overridden at 768px in `globals.css` (12px / 44px), so don't set them per component. At 768px the nav changes to `margin: 0 12px`. At 640px the nav, logo and links shrink only their spacing so the logo and 3 links fit a 320px phone: nav `margin: 0 8px; padding: 0 8px`, logo `1rem`, `.navList` gap `0`, `.navLink` padding `6px 8px`. Link font size and the 44px touch height stay.
 - The header wrapper uses `pointer-events: none` with `pointer-events: auto` on the nav to allow clicking through the transparent area
 
 #### Section Padding
@@ -135,7 +135,7 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - **`ProjectThumbnail`** renders the modal thumbnail (fixed height, rounded top). It takes `project` and `sizes` only. The project card grid draws its own thumbnail inline (`ProjectCardGrid`), so this component is intentionally modal-scoped — do not re-add a `variant` prop for a second consumer that doesn't exist.
 - Icons use **lucide-react**. Import named exports directly: `import { Mail, X } from "lucide-react"`. Always pass `size` and `aria-hidden="true"` props (e.g., `<Mail size={16} aria-hidden="true" />`). Do not create custom SVG icon components or inline SVGs.
 - **`SectionDots`** (`src/app/_components/SectionDots.tsx`) — `"use client"` fixed-position dot navigation on the right side of the home page. Uses `IntersectionObserver` to track active section and anchor links (`<a href="#section">`) for navigation. Hidden on mobile (768px). Only rendered on the home page, not on Projects/Contact.
-- Static data (projects, skills, experience) lives in `_constants/` and is imported directly — no props drilling.
+- Static data (projects, skills, experience, Hero notes in `heroNotes.ts`) lives in `_constants/` and is imported directly — no props drilling.
 - Shared UI strings (labels, button text) live in `src/app/_constants/labels.ts`.
 - Data consumed by more than one page is promoted out of the page folder into `src/app/_constants/` + `src/app/_types/` — `contact.ts` still lives there from when the home `About` section also rendered the email; today only the Contact page uses it. Never re-type a contact value inline.
 
@@ -144,6 +144,15 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - `html` has `scroll-behavior: smooth` in `globals.css` for smooth anchor navigation.
 - `layout.tsx` has `data-scroll-behavior="smooth"` on `<html>` — this is a Next.js 16 attribute that temporarily sets `scroll-behavior: auto` during page navigation to prevent smooth scroll-to-top on route changes, then restores smooth. **Do not remove** — without it, navigating from a scrolled page causes a visible smooth scroll to top before the new page loads.
 - All sections have `scroll-margin-top: var(--header-height)` via `section[id]` selector in `globals.css` to account for the fixed floating nav.
+
+### Hero & 3D ID Badge
+
+- `Hero.tsx` renders `<section id="hero" className={styles.stage}>` containing the Hero block (`.hero`: status, h1, lead, `HeroStats`, CTAs), the notes band below it (`.notes`, 3 columns from `heroNotes.ts`; 1 column with a 40px label cell at 768px), and `BadgeCanvas`. The canvas covers both the Hero and the notes band, so the badge can be dragged over the notes and is clipped at the section bottom.
+- `--hero-min-height` on `.stage` (760px, 640px at 1024px, 0 at 768px) sets the Hero height **and** the badge size: `BadgeScene` reads it with `getComputedStyle` and uses `camera.setViewOffset` so the frustum is Hero-high while the canvas extends lower. Changing the Hero height resizes the badge.
+- Text sits above the canvas (`z-index: 1`) with `pointer-events: none` on containers and `auto` only on the text children, so empty space passes through to the badge. Keep that pattern when adding Hero content.
+- `BadgeCanvas` loads `BadgeScene` (three.js + rapier) via `next/dynamic` `ssr: false`, only when `WEBGL_QUERY` (`not all and (max-width: 768px)`) matches — phones get no badge. That query must stay the exact inverse of the 768px block in `Hero.module.css`.
+- If WebGL, the physics WASM or the chunk fails, `FallbackBoundary` swaps in `BadgeCard` (CSS badge, click to flip). Its position in `BadgeCanvas.module.css` mirrors `ANCHOR_X_RATIO` / `ANCHOR_X_MAX_RATIO` in `BadgeScene.tsx` — update both together.
+- `HeroStats` uses `Hero.module.css` (`.stats`, `.statNum`, `.statLabel`).
 
 ### Experience Timeline
 
