@@ -7,23 +7,20 @@ import styles from "./CopyButton.module.css";
 
 interface CopyButtonProps {
   value: string;
+  /** 무엇을 복사하는지. 버튼 이름이 "{label} 복사"가 되어 스크린 리더에서 버튼끼리 구분된다 */
+  label: string;
 }
 
-export default function CopyButton({ value }: CopyButtonProps) {
-  const { copied, copyToClipboard } = useCopyToClipboard();
-  const COPY_SUCCESS_LABEL = "복사됨!";
+const STATUS_MESSAGE = {
+  copied: "복사됨!",
+  failed: "복사 실패",
+} as const;
+
+export default function CopyButton({ value, label }: CopyButtonProps) {
+  const { status, attempt, copyToClipboard } = useCopyToClipboard();
 
   return (
     <div className={styles.copyWrapper}>
-      {/* 스크린 리더 전용: 항상 DOM에 존재해야 aria-live가 변경을 감지 */}
-      <span role="status" aria-live="polite" className={styles.srAnnouncement}>
-        {copied ? COPY_SUCCESS_LABEL : ""}
-      </span>
-      {copied && (
-        <span className={styles.copiedToast} aria-hidden="true">
-          {COPY_SUCCESS_LABEL}
-        </span>
-      )}
       <CtaButton
         as="button"
         type="button"
@@ -31,10 +28,22 @@ export default function CopyButton({ value }: CopyButtonProps) {
         size="icon"
         className={styles.iconButton}
         onClick={() => copyToClipboard(value)}
-        aria-label="복사"
+        aria-label={`${label} 복사`}
       >
         <Copy size={16} aria-hidden="true" />
       </CtaButton>
+      {/* 토스트가 곧 안내: 감싸는 status는 항상 DOM에 있어야 aria-live가 변경을 감지한다.
+          key로 다시 붙여야 같은 결과가 연달아 나와도 애니메이션과 낭독이 다시 일어난다 */}
+      <span role="status" aria-live="polite">
+        {status !== "idle" && (
+          <span
+            key={attempt}
+            className={`${styles.toast} ${status === "failed" ? styles.toastFailed : ""}`}
+          >
+            {STATUS_MESSAGE[status]}
+          </span>
+        )}
+      </span>
     </div>
   );
 }

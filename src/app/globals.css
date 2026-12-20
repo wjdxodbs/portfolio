@@ -72,6 +72,8 @@
     ),
     var(--background);
   --container-width: 1200px;
+  /* .container 밖에서 같은 폭을 다시 짜는 곳(Hero)도 좌우 정렬선을 맞추게 공유한다 */
+  --container-padding: 24px;
 
   /* ── Transitions ── */
   --transition-fast: 0.15s ease;
@@ -120,8 +122,11 @@ a {
   transition: color var(--transition-fast);
 }
 
-a:hover {
-  color: var(--accent);
+/* 터치 기기는 탭한 링크에 :hover가 남으므로 hover 가능한 기기에서만 */
+@media (hover: hover) {
+  a:hover {
+    color: var(--accent);
+  }
 }
 
 button {
@@ -151,7 +156,7 @@ img {
 .container {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--container-padding);
 }
 
 /* Page Layout */
@@ -165,10 +170,8 @@ img {
 @media (max-width: 768px) {
   :root {
     --header-top: 12px;
-    --header-nav-height: 44px;
-  }
-
-  .container {
-    padding: 0 16px;
+    /* 테두리 1px씩을 빼고 링크 터치 높이 44px가 안에 들어가는 높이 */
+    --header-nav-height: 46px;
+    --container-padding: 16px;
   }
 }

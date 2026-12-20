@@ -33,9 +33,11 @@
   transition: opacity var(--transition-fast);
 }
 
-.logo:hover {
-  color: var(--foreground);
-  opacity: 0.8;
+@media (hover: hover) {
+  .logo:hover {
+    color: var(--foreground);
+    opacity: 0.8;
+  }
 }
 
 .logoAccent {

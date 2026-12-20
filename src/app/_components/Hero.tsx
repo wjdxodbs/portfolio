@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Monitor, Download } from "lucide-react";
 import CtaButton from "@/components/ui/CtaButton";
 import { heroNotes } from "@/app/_constants/heroNotes";
+import { resume } from "@/app/_constants/contact";
 import HeroStats from "./HeroStats";
 import BadgeCanvas from "./BadgeCanvas";
 import styles from "./Hero.module.css";
@@ -39,8 +40,8 @@ export default function Hero() {
               </CtaButton>
               <CtaButton
                 as="a"
-                href="/resume.pdf"
-                download="프론트엔드 개발자 정태윤 이력서.pdf"
+                href={resume.href}
+                download={resume.fileName}
                 variant="outline"
                 size="lg"
               >

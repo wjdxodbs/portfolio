@@ -50,6 +50,7 @@ Shared components live in `src/components/` (layout, ui, common, icons).
 - A value used in exactly one place is **not** a token. Write it inline at the use site. `globals.css` holds values shared across components or whose meaning is global (z-index order, radius/transition scales); a component-specific one-off (`--close-btn-bg-hover`) belongs in that component's `.module.css`, not in `:root`. The rule bans magic numbers, not local values.
 - Badge/chip padding uses `--badge-padding-sm` (3px 8px) or `--badge-padding-md` (4px 10px). Pick the appropriate size — don't hardcode.
 - **Accent & no-neon policy**: the accent is amber `var(--accent)` (`#d9a55b`) on a neutral near-black background (`#0e0e0f`). Use the accent as **fill and line** (button backgrounds, rules, focus rings, text emphasis) — never as a glow. Do **not** add new glow effects (zero-offset colored `box-shadow`/`text-shadow` halos, accent `radial-gradient` light pools); they read as AI-template neon. Glows have been removed from the codebase. Responsiveness comes from motion (lift, border-color change, underline draw), not light. The Hero "즉시 입사 가능" status dot is static (the earlier expanding-ring ping was dropped with the Hero redesign); the 3D ID badge is the Hero's only motion focus. When a translucent accent or background tint is needed, derive it with `color-mix(in srgb, var(--accent) N%, transparent)` instead of hardcoding rgba.
+- Hover styles go inside `@media (hover: hover)` (the global `a:hover` amber included). Touch devices keep `:hover` on the last tapped element — even after navigating back — so an unguarded hover background or color sticks.
 - Accordion/expand animations use `grid-template-rows: 0fr → 1fr` pattern (not `max-height`).
 
 #### Responsive: `@media` 우선
@@ -77,7 +78,7 @@ box-shadow: 0 4px 24px var(--shadow-color);
 ```
 
 - `max-width: var(--container-width)` with `margin: 0 24px` (not centered with `auto` — uses left/right margin)
-- Height is `var(--header-nav-height)`. `--header-top` / `--header-nav-height` are overridden at 768px in `globals.css` (12px / 44px), so don't set them per component. At 768px the nav changes to `margin: 0 12px`. At 640px the nav, logo and links shrink only their spacing so the logo and 3 links fit a 320px phone: nav `margin: 0 8px; padding: 0 8px`, logo `1rem`, `.navList` gap `0`, `.navLink` padding `6px 8px`. Link font size and the 44px touch height stay.
+- Height is `var(--header-nav-height)`. `--header-top` / `--header-nav-height` are overridden at 768px in `globals.css` (12px / 46px — the 44px link plus the nav's 1px top and bottom border), so don't set them per component. From 768px down the links fill the nav's inner height, so `.navLink` uses `--radius-md` there — the smallest radius whose corners stay inside the pill's rounded end with the 8px side padding at 640px; a square-cornered active background pokes out. At 768px the nav changes to `margin: 0 12px`. At 640px the nav, logo and links shrink only their spacing so the logo and 3 links fit a 320px phone: nav `margin: 0 8px; padding: 0 8px`, logo `1rem`, `.navList` gap `0`, `.navLink` padding `6px 8px`. Link font size and the 44px touch height stay.
 - The header wrapper uses `pointer-events: none` with `pointer-events: auto` on the nav to allow clicking through the transparent area
 
 #### Section Padding
@@ -137,13 +138,19 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - **`SectionDots`** (`src/app/_components/SectionDots.tsx`) — `"use client"` fixed-position dot navigation on the right side of the home page. Uses `IntersectionObserver` to track active section and anchor links (`<a href="#section">`) for navigation. Hidden on mobile (768px). Only rendered on the home page, not on Projects/Contact.
 - Static data (projects, skills, experience, Hero notes in `heroNotes.ts`) lives in `_constants/` and is imported directly — no props drilling.
 - Shared UI strings (labels, button text) live in `src/app/_constants/labels.ts`.
-- Data consumed by more than one page is promoted out of the page folder into `src/app/_constants/` + `src/app/_types/` — `contact.ts` still lives there from when the home `About` section also rendered the email; today only the Contact page uses it. Never re-type a contact value inline.
+- Data consumed by more than one page is promoted out of the page folder into `src/app/_constants/` + `src/app/_types/` — `contact.ts` is shared by the Contact page, the Hero resume CTA and the ID badge (`BadgeCard`/`BadgeScene` render the email). `resume` holds the PDF path and download file name so both download the same file under the same name. Never re-type a contact value inline.
 
 ### Scroll Behavior
 
 - `html` has `scroll-behavior: smooth` in `globals.css` for smooth anchor navigation.
 - `layout.tsx` has `data-scroll-behavior="smooth"` on `<html>` — this is a Next.js 16 attribute that temporarily sets `scroll-behavior: auto` during page navigation to prevent smooth scroll-to-top on route changes, then restores smooth. **Do not remove** — without it, navigating from a scrolled page causes a visible smooth scroll to top before the new page loads.
 - All sections have `scroll-margin-top: var(--header-height)` via `section[id]` selector in `globals.css` to account for the fixed floating nav.
+
+### Contact Ledger
+
+- The Contact page uses the same ledger grammar as the home Experience section (group label column in amber, `dl` rows, baseline alignment, 1px rules) instead of glass cards. The group column width and group label style mirror `ExperienceList.module.css` — change them together; the row name column is intentionally narrower (112px, 96px at 1024) than Experience's.
+- Ledger links override the global `a:hover` amber (`.link:hover { color: inherit }`); hover responds with the underline and icon turning amber, inside `@media (hover: hover)`.
+- `CopyButton` takes `value` and `label` (`aria-label` becomes "`label` 복사"). Copy success and failure both show a toast (failure on a neutral surface, not amber) and the toast itself is the announcement: it renders inside an always-mounted `role="status"` span (no separate screen-reader text). The toast sits right of the button; at 640px it moves above the button so it never causes horizontal scroll.
 
 ### Hero & 3D ID Badge
 
@@ -152,6 +159,7 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - Text sits above the canvas (`z-index: 1`) with `pointer-events: none` on containers and `auto` only on the text children, so empty space passes through to the badge. Keep that pattern when adding Hero content.
 - `BadgeCanvas` loads `BadgeScene` (three.js + rapier) via `next/dynamic` `ssr: false`, only when `WEBGL_QUERY` (`not all and (max-width: 768px)`) matches — phones get no badge. That query must stay the exact inverse of the 768px block in `Hero.module.css`.
 - If WebGL, the physics WASM or the chunk fails, `FallbackBoundary` swaps in `BadgeCard` (CSS badge, click to flip). Its position in `BadgeCanvas.module.css` mirrors `ANCHOR_X_RATIO` / `ANCHOR_X_MAX_RATIO` in `BadgeScene.tsx` — update both together.
+- Badge text and image paths live in `src/app/_constants/badge.ts`, shared by `BadgeScene` (3D) and `BadgeCard` (fallback) so both cards always match. Hero doesn't use `.container`; it re-builds the same width with `--container-padding`, so its left edge lines up with the sections below.
 - `HeroStats` uses `Hero.module.css` (`.stats`, `.statNum`, `.statLabel`).
 
 ### Experience Ledger
@@ -188,7 +196,7 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 
 ### Metadata
 
-Each page declares its own `export const metadata: Metadata` inline with `title`, `description`, `alternates.canonical`, and `openGraph` fields. The root layout (`layout.tsx`) owns the site-wide `metadataBase` and default metadata. The site origin comes from a single `SITE_URL` export in `src/app/_constants/site.ts` — import it, never re-declare `process.env.NEXT_PUBLIC_SITE_URL` locally.
+Each page declares its own `export const metadata: Metadata` inline with `title`, `description`, `alternates.canonical`, and `openGraph` fields. The root layout (`layout.tsx`) owns the site-wide `metadataBase` and default metadata. The site origin comes from a single `SITE_URL` export in `src/app/_constants/site.ts` — import it, never re-declare `process.env.NEXT_PUBLIC_SITE_URL` locally. A page that sets `openGraph` replaces the layout's whole `openGraph` (shallow merge), so every page puts `OG_IMAGE` from the same file in `images`.
 
 ### Performance Memoization — Do Not Overuse
 

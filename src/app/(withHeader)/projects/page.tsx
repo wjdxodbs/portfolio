@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ProjectCardGrid from "./_components/ProjectCardGrid";
 import SectionHeader from "@/components/common/SectionHeader";
-import { SITE_URL } from "@/app/_constants/site";
+import { OG_IMAGE, SITE_URL } from "@/app/_constants/site";
 
 export const metadata: Metadata = {
   title: "Projects | 정태윤 포트폴리오",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "Projects | 정태윤 포트폴리오",
     description: "정태윤이 진행한 개인 프로젝트와 팀 프로젝트를 소개합니다.",
     url: `${SITE_URL}/projects`,
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    images: [OG_IMAGE],
   },
 };
 

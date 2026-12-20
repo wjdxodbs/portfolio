@@ -1,6 +1,6 @@
 export interface ContactItem {
   value: string;
-  href: string | null;
+  href: string;
 }
 
 export interface SocialItem {

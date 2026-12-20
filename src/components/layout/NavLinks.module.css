@@ -16,9 +16,12 @@
   transition: all var(--transition-fast);
 }
 
-.navLink:hover {
-  color: var(--foreground);
-  background: var(--background-tertiary);
+/* 터치 기기는 탭한 뒤(뒤로 가기 포함) :hover가 남아 회색 배경이 붙어 있으므로 hover 가능한 기기에서만 */
+@media (hover: hover) {
+  .navLink:hover {
+    color: var(--foreground);
+    background: var(--background-tertiary);
+  }
 }
 
 .navLink.active {
@@ -31,8 +34,11 @@
     gap: 4px;
   }
 
+  /* 링크가 내비 안쪽 높이를 꽉 채우므로, 끝 링크 배경 모서리가 알약 모양 내비의 둥근 끝 밖으로 나가지 않을 만큼만 둥글린다.
+     640px 좌우 여백 8px 기준 12px가 들어가는 최소값이다 */
   .navLink {
     padding: 6px 10px;
+    border-radius: var(--radius-md);
   }
 }
 

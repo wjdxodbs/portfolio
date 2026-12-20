@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_KR, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/app/_constants/site";
+import { OG_IMAGE, SITE_URL } from "@/app/_constants/site";
 
 const ibmPlexSansKR = IBM_Plex_Sans_KR({
   subsets: ["latin"],
@@ -49,13 +49,13 @@ export const metadata: Metadata = {
     siteName: "정태윤 포트폴리오",
     locale: "ko_KR",
     type: "website",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "정태윤 | Frontend Developer Portfolio",
     description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
-    images: ["/og-image.png"],
+    images: [OG_IMAGE.url],
   },
   robots: {
     index: true,

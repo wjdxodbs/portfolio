@@ -1,0 +1,12 @@
+// 3D 사원증(BadgeScene)과 실패 시 대신 뜨는 CSS 사원증(BadgeCard)이 같은 내용을 보이도록 한곳에 둔다
+export const badge = {
+  logo: "<Portfolio/>",
+  name: "정태윤",
+  nameEn: "JEONG TAEYUN",
+  role: "Frontend Developer",
+  noteLines: ["이 카드를 습득하신 분은", "아래로 연락 바랍니다."],
+  qrCaption: "GitHub",
+  photoSrc: "/id_photo.jpg",
+  // contact.ts socials.github.href를 `npx qrcode`로 한 번 만든 정적 이미지. 주소가 바뀌면 다시 생성해야 한다
+  qrSrc: "/github-qr.svg",
+} as const;

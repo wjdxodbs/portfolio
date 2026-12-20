@@ -29,6 +29,7 @@ import {
   Vector3,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { badge } from "@/app/_constants/badge";
 import { contact } from "@/app/_constants/contact";
 
 // 카드를 끼우는 하드 케이스. 실제 케이스형 사원증처럼 카드(CR80)보다 조금 크고 두껍다
@@ -44,8 +45,6 @@ const TEX_RADIUS = 40;
 const CASE_RADIUS = (TEX_RADIUS / TEX_W) * CASE_W;
 // 케이스 안에 끼운 카드가 보이는 영역(텍스처 좌표). 위쪽은 줄이 나오는 자리라 여백이 더 크다
 const INSERT = { x: 34, y: 70, w: 572, h: 896, r: 20, band: 110 };
-// contact.ts socials.github.href를 `npx qrcode`로 한 번 만든 정적 이미지. 주소가 바뀌면 다시 생성해야 한다
-const GITHUB_QR_SRC = "/github-qr.svg";
 
 // 아이보리 케이스와 같은 계열 줄. 어두운 배경에서 케이스 윤곽이 또렷하게 읽히고, 액센트는 카드 아래 띠에만 남긴다.
 // 줄은 케이스보다 한 단계 어둡게: 같은 밝기면 어두운 배경에서 흰 선처럼 튄다
@@ -226,22 +225,22 @@ function createAssets(
     // layout.tsx가 mono를 400/500만 불러오므로 500이 실제로 있는 가장 굵은 글꼴이다
     ctx.globalAlpha = 0.8;
     ctx.font = `500 30px ${p.mono}`;
-    ctx.fillText("<Portfolio/>", center, INSERT.y + 70);
+    ctx.fillText(badge.logo, center, INSERT.y + 70);
     ctx.globalAlpha = 1;
 
     // 실물 사원증처럼 이름을 크게, 그 아래 여권식 영문 이름을 작게, 직무는 아래 색 띠에 찍는다.
     // 이름 두 줄은 사진과 띠 사이의 세로 가운데에 놓는다
     ctx.font = `700 76px ${p.sans}`;
-    ctx.fillText("정태윤", center, 744);
+    ctx.fillText(badge.name, center, 744);
     ctx.globalAlpha = 0.75;
     ctx.font = `500 28px ${p.sans}`;
     ctx.letterSpacing = "3px";
-    ctx.fillText("JEONG TAEYUN", center, 788);
+    ctx.fillText(badge.nameEn, center, 788);
     ctx.letterSpacing = "0px";
     ctx.globalAlpha = 1;
     ctx.font = `600 32px ${p.sans}`;
     ctx.letterSpacing = "1px";
-    ctx.fillText("Frontend Developer", center, INSERT.y + INSERT.h - 44);
+    ctx.fillText(badge.role, center, INSERT.y + INSERT.h - 44);
     ctx.letterSpacing = "0px";
   });
 
@@ -249,8 +248,8 @@ function createAssets(
   const back = drawFace(p, "back", (ctx) => {
     ctx.globalAlpha = 0.85;
     ctx.font = `400 30px ${p.sans}`;
-    ctx.fillText("이 카드를 습득하신 분은", center, 283);
-    ctx.fillText("아래로 연락 바랍니다.", center, 325);
+    ctx.fillText(badge.noteLines[0], center, 283);
+    ctx.fillText(badge.noteLines[1], center, 325);
     ctx.globalAlpha = 1;
     ctx.font = `600 32px ${p.sans}`;
     ctx.fillText(contact.email.value, center, 399);
@@ -259,7 +258,7 @@ function createAssets(
     ctx.drawImage(qr, center - qrSize / 2, 451, qrSize, qrSize);
     ctx.globalAlpha = 0.75;
     ctx.font = `500 28px ${p.sans}`;
-    ctx.fillText("GitHub", center, 771);
+    ctx.fillText(badge.qrCaption, center, 771);
   });
 
   return { front, back };
@@ -297,9 +296,9 @@ function useBadgeAssets() {
     let created: BadgeAssets | null = null;
     let cancelled = false;
     const photo = new Image();
-    photo.src = "/id_photo.jpg";
+    photo.src = badge.photoSrc;
     const qr = new Image();
-    qr.src = GITHUB_QR_SRC;
+    qr.src = badge.qrSrc;
 
     // fonts.ready는 이미 요청된 글꼴만 기다린다. 페이지 본문에 안 쓰인 mono는 직접 불러와야 로고 글자가 대체 글꼴로 굳지 않는다
     const { mono } = readPalette();

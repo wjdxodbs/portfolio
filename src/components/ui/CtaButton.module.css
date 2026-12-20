@@ -32,18 +32,9 @@
   justify-content: center;
 }
 
-.button:hover {
-  transform: scale(1.04);
-}
-
 /* primary */
 .primary {
   background: var(--accent);
-  color: var(--background);
-}
-
-.primary:hover {
-  background: var(--accent-hover);
   color: var(--background);
 }
 
@@ -54,11 +45,6 @@
   border: 1px solid var(--border);
 }
 
-.secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* outline */
 .outline {
   background: var(--glass-bg);
@@ -67,9 +53,26 @@
   border: 1px solid var(--border-strong);
 }
 
-.outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+/* 터치 기기는 탭한 버튼에 :hover가 남아 확대·amber가 붙어 있으므로 hover 가능한 기기에서만 */
+@media (hover: hover) {
+  .button:hover {
+    transform: scale(1.04);
+  }
+
+  .primary:hover {
+    background: var(--accent-hover);
+    color: var(--background);
+  }
+
+  .secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 }
 
 @media (max-width: 768px) {
