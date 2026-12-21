@@ -138,6 +138,7 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - `html` has `scroll-behavior: smooth` in `globals.css` for smooth anchor navigation, reset to `auto` under `prefers-reduced-motion: reduce`.
 - `layout.tsx` has `data-scroll-behavior="smooth"` on `<html>` — this is a Next.js 16 attribute that temporarily sets `scroll-behavior: auto` during page navigation to prevent smooth scroll-to-top on route changes, then restores smooth. **Do not remove** — without it, navigating from a scrolled page causes a visible smooth scroll to top before the new page loads.
 - All sections have `scroll-margin-top: calc(var(--header-height) + 16px)` via `section[id]` selector in `globals.css` to account for the fixed header bar.
+- `html` has `scrollbar-gutter: stable`: with a classic (Windows, 15px) scrollbar, the header and content no longer shift when the project modal locks scroll (`body` `overflow: hidden`) or when moving between a scrolling page and a short one (Contact at wide widths). Trade-off: on a short page the right 15px gutter stays empty (same color as the background), so the header's bottom rule stops 15px short; under an open modal that strip isn't dimmed (fixed elements can't paint into the gutter). Overlay scrollbars (macOS, iOS, Android) are unaffected. Don't add JS scrollbar-width compensation on top.
 
 ### Contact Ledger
 
