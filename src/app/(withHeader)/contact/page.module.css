@@ -13,6 +13,8 @@
   line-height: 1.2;
   color: var(--foreground-bright);
   word-break: keep-all;
+  /* 두 줄로 꺾일 때 줄 길이를 고르게 */
+  text-wrap: balance;
 }
 
 .lead {

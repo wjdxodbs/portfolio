@@ -1,5 +1,5 @@
 .wrapper {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -24,6 +24,7 @@
   font-weight: 600;
   color: var(--foreground);
   margin-bottom: 12px;
+  text-wrap: balance;
 }
 
 .description {
