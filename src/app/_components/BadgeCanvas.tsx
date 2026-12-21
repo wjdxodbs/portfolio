@@ -3,7 +3,7 @@
 import { Component, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import BadgeCard from "./BadgeCard";
 import styles from "./BadgeCanvas.module.css";
 
@@ -13,6 +13,17 @@ const BadgeScene = dynamic(() => import("./BadgeScene"), { ssr: false });
 // 태블릿 이상에서만 사원증을 띄운다. 폰은 작은 화면에서 약 1MB를 받을 이유가 없고 글만으로 충분하다.
 // Hero.module.css·BadgeCanvas.module.css의 (max-width: 768px)와 정확히 반대 조건이어야 한다
 const WEBGL_QUERY = "not all and (max-width: 768px)";
+
+// 폰에서는 숨겨진 lazy 이미지도 받아 가서(Chromium 측정), <picture>로 폰에서는 요청 없는 빈 이미지를 고르게 한다
+const { props: posterProps } = getImageProps({
+  src: "/badge-poster.webp",
+  alt: "",
+  width: 300,
+  height: 666,
+  unoptimized: true,
+});
+const EMPTY_IMAGE =
+  "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 function subscribe(onChange: () => void) {
   const query = window.matchMedia(WEBGL_QUERY);
@@ -65,7 +76,7 @@ export default function BadgeCanvas() {
     <>
       {/* 멈춰 있는 3D 사원증을 줄까지 찍어 둔 이미지. 서버 HTML에 들어 있어 약 1MB의 3D가 뜨기 전부터
           같은 모습으로 자리를 채우고, 3D가 그려지면 걷힌다. 사원증 내용·모양을 바꾸면 다시 찍어야 한다(CLAUDE.md) */}
-      {/* 이미지는 폰에서 받지 않으려고 lazy인데, lazy는 레이아웃이 끝나야 요청을 시작한다.
+      {/* 이미지는 lazy(getImageProps 기본값)라 레이아웃이 끝나야 요청을 시작한다.
           3D를 띄우는 폭에서만 HTML 머리에서 미리 받아 첫 화면과 함께 보이게 한다(React가 head로 옮긴다) */}
       <link
         rel="preload"
@@ -74,14 +85,15 @@ export default function BadgeCanvas() {
         media={WEBGL_QUERY}
       />
       {status !== "failed" && (
-        <Image
-          src="/badge-poster.webp"
-          alt=""
-          width={300}
-          height={666}
-          unoptimized
-          className={`${styles.poster} ${status === "ready" ? styles.posterHidden : ""}`}
-        />
+        <picture>
+          <source media={WEBGL_QUERY} srcSet={posterProps.src} />
+          <img
+            {...posterProps}
+            alt=""
+            src={EMPTY_IMAGE}
+            className={`${styles.poster} ${status === "ready" ? styles.posterHidden : ""}`}
+          />
+        </picture>
       )}
       {isWide && (
         <FallbackBoundary onError={() => setStatus("failed")}>

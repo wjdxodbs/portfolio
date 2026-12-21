@@ -33,7 +33,7 @@
   transform: translate(-50%, -50%);
 }
 
-/* 폰은 3D를 띄우지 않으므로(BadgeCanvas의 WEBGL_QUERY) 자리채움도 없다. 숨겨진 이미지는 lazy라 받지 않는다 */
+/* 폰은 3D를 띄우지 않으므로(BadgeCanvas의 WEBGL_QUERY) 자리채움도 없다. <picture>가 폰에서 빈 이미지를 골라 poster는 받지 않는다 */
 @media (max-width: 768px) {
   .poster {
     display: none;
