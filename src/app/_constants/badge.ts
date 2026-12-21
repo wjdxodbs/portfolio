@@ -1,6 +1,7 @@
 // 3D 사원증(BadgeScene)과 실패 시 대신 뜨는 CSS 사원증(BadgeCard)이 같은 내용을 보이도록 한곳에 둔다
 export const badge = {
-  logo: "<Portfolio/>",
+  // 헤더 로고(public/logo.svg)와 같은 윤곽선을 카드 글자색 한 가지로 칠한 판
+  logoSrc: "/logo-ink.svg",
   name: "정태윤",
   nameEn: "JEONG TAEYUN",
   role: "Frontend Developer",

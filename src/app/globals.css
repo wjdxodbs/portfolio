@@ -45,9 +45,8 @@
   --radius-full: 9999px;
 
   /* ── Layout & Spacing ── */
-  --header-top: 16px;
-  --header-nav-height: 64px;
-  --header-height: calc(var(--header-top) + var(--header-nav-height));
+  /* 화면 위에 붙은 헤더 바 높이(아래 1px 선 포함) */
+  --header-height: 60px;
   --section-padding: clamp(60px, calc(10.42vw - 6.67px), 100px);
   /* 홈 구간 경계(구분선 대신): alt 구간이 위·아래 끝에서 기본 배경색과 섞인다.
      양 끝을 alt 구간이 같이 가져서, 구간 길이와 상관없이 내용 위아래가 대칭으로 보인다 */
@@ -99,6 +98,13 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* 모션 줄이기 설정이면 앵커 이동도 미끄러지지 않고 바로 간다 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -159,7 +165,8 @@ img {
 /* Page Layout */
 .page-layout {
   min-height: 100dvh;
-  padding-top: 120px;
+  /* 헤더 바 아래 64px. 헤더 높이가 바뀌어도 제목까지 간격이 같다 */
+  padding-top: calc(var(--header-height) + 64px);
   padding-bottom: var(--section-padding);
 }
 
@@ -173,9 +180,7 @@ img {
 
 @media (max-width: 768px) {
   :root {
-    --header-top: 12px;
-    /* 테두리 1px씩을 빼고 링크 터치 높이 44px가 안에 들어가는 높이 */
-    --header-nav-height: 46px;
+    --header-height: 52px;
     --container-padding: 16px;
   }
 }

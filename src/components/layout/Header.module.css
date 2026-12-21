@@ -1,68 +1,64 @@
+/* 화면 위 전체 폭에 붙은 단색 바. 아래 1px 선이 홈 장부의 가로 선과 같은 문법이다 */
 .header {
   position: fixed;
-  top: var(--header-top);
+  top: 0;
   left: 0;
   right: 0;
   z-index: var(--z-header);
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+  height: var(--header-height);
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
 }
 
+/* 로고 왼끝과 마지막 링크 글자 오른끝이 본문 컨테이너 양 끝(장부 선 끝)에 맞는다 */
 .nav {
   max-width: var(--container-width);
-  width: 100%;
-  margin: 0 24px;
-  padding: 0 28px;
-  height: var(--header-nav-height);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(20px);
-  background: var(--glass-bg-subtle);
-  border: 1px solid var(--glass-bg);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  pointer-events: auto;
 }
 
+/* 로고 크기는 font-size로 정한다(아래 브레이크포인트에서 단계적으로 줄어든다) */
 .logo {
+  /* 이미지가 글자보다 낮아 링크가 15~19px로 줄어드므로 터치 높이를 따로 잡는다 */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  /* 자리가 모자라도 SVG 비율이 눌리지 않게 줄어들지 않는다 */
+  flex-shrink: 0;
   font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
   transition: opacity var(--transition-fast);
+}
+
+/* 52px 바에서 바깥 포커스 링(44px + 2·5px)은 윗변이 화면 밖으로 잘린다. 내비 링크처럼 안쪽에 그린다 */
+.logo:focus-visible {
+  outline-offset: -2px;
 }
 
 @media (hover: hover) {
   .logo:hover {
-    color: var(--foreground);
     opacity: 0.8;
   }
 }
 
-.logoAccent {
-  color: var(--accent);
+/* 0.94em = SVG 윤곽선 상자 높이(글자 윗끝~'/' 아랫끝). 같은 font-size의 글자와 같은 크기가 된다 */
+.logoImage {
+  display: block;
+  width: auto;
+  height: 0.94em;
 }
 
 @media (max-width: 768px) {
-  .nav {
-    margin: 0 12px;
-    padding: 0 16px;
-  }
-
   .logo {
     font-size: 1.125rem;
   }
 }
 
-/* 360px 폰(스크롤바 포함 345px)과 320px 폰에서도 로고와 링크 3개가 여백 안에 들어가게 좁힌다.
-   링크 글자 크기와 터치 높이는 그대로 두고 여백과 로고만 줄인다 */
+/* 320px 폰(내용 폭 288px)에서도 로고와 링크 3개가 한 줄에 들어가게 로고를 줄인다(링크 여백은 NavLinks 640 블록) */
 @media (max-width: 640px) {
-  .nav {
-    margin: 0 8px;
-    padding: 0 8px;
-  }
-
   .logo {
     font-size: 1rem;
   }

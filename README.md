@@ -24,9 +24,9 @@ portfolio/
 ├── public/                   # 정적 자산 (이미지, PDF, 아이콘)
 └── src/
     ├── components/           # 공통 UI 컴포넌트
-    │   ├── layout/           # Header (Floating Nav)
+    │   ├── layout/           # Header (top bar)
     │   ├── ui/               # CtaButton
-    │   └── common/           # SectionHeader, AnimateOnScroll
+    │   └── common/           # SectionHeader, SectionRule, Ledger
     └── app/
         ├── _components/      # 홈페이지 전용 컴포넌트
         │   ├── Hero.tsx

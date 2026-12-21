@@ -23,7 +23,15 @@ export default function BadgeCard() {
         aria-hidden="true"
       >
         <span className={styles.badgeFace}>
-          <span className={styles.badgeLogo}>{badge.logo}</span>
+          <span className={styles.badgeLogo}>
+            <Image
+              src={badge.logoSrc}
+              alt=""
+              width={682}
+              height={94}
+              unoptimized
+            />
+          </span>
           <span className={styles.badgePhoto}>
             <Image src={badge.photoSrc} alt="" fill sizes="130px" />
           </span>

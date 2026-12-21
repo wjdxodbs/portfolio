@@ -1,5 +1,4 @@
 import type { CategoryData, ExperienceItem } from "@/app/_types/experience";
-import AnimateOnScroll from "@/components/common/AnimateOnScroll";
 import styles from "./ExperienceList.module.css";
 
 const toDateTime = (date: string) => date.trim().replace(".", "-");
@@ -78,13 +77,12 @@ interface ExperienceListProps {
 export default function ExperienceList({ categories }: ExperienceListProps) {
   return (
     <div>
-      {categories.map((category, idx) => {
+      {categories.map((category) => {
         const isCareer = category.id === "career";
         return (
-          <AnimateOnScroll
+          <div
             key={category.id}
             className={`${styles.group} ${isCareer ? styles.career : ""}`}
-            delay={idx * 100}
           >
             <h3 className={styles.groupLabel}>{category.label}</h3>
             {isCareer ? (
@@ -100,7 +98,7 @@ export default function ExperienceList({ categories }: ExperienceListProps) {
                 ))}
               </ul>
             )}
-          </AnimateOnScroll>
+          </div>
         );
       })}
     </div>

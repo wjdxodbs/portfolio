@@ -79,10 +79,17 @@
 
 .badgeLogo {
   padding-top: 12px;
-  font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
-  font-weight: 500;
   opacity: 0.8;
+}
+
+/* 0.94em = SVG 윤곽선 상자 높이. 0.75rem 글자와 같은 크기.
+   위아래 0.33em을 더해 글자 한 줄 높이(1.6em)를 지켜 아래 사진·이름 자리가 3D 카드와 같게 둔다 */
+.badgeLogo img {
+  display: block;
+  width: auto;
+  height: 0.94em;
+  margin-block: 0.33em;
 }
 
 .badgePhoto {

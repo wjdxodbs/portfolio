@@ -27,6 +27,28 @@
   flex: 1;
   height: 1px;
   background: var(--border);
+  /* 화면에 들어오면 SectionRule이 .drawn을 붙여 왼쪽부터 그린다 */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-slower);
+}
+
+.rule.drawn {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rule {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* JS가 없으면 .drawn이 붙지 않으니 처음부터 그려 둔다 */
+@media (scripting: none) {
+  .rule {
+    transform: none;
+  }
 }
 
 @media (max-width: 768px) {

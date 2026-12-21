@@ -1,3 +1,4 @@
+import SectionRule from "./SectionRule";
 import styles from "./SectionHeader.module.css";
 
 interface SectionHeaderProps {
@@ -21,7 +22,7 @@ export default function SectionHeader({
         </span>
       )}
       <Heading className={styles.label}>{label}</Heading>
-      <div className={styles.rule} />
+      <SectionRule />
     </header>
   );
 }

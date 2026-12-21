@@ -1,54 +1,86 @@
+/* 링크 좌우 여백만큼 오른쪽으로 내 마지막 링크 글자 오른끝을 컨테이너 끝에 맞춘다 */
 .navList {
+  --link-pad-x: 16px;
+
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-self: stretch;
+  margin-right: calc(-1 * var(--link-pad-x));
 }
 
+/* 링크가 바 높이를 꽉 채워 밑줄이 바 아래 선 위에 얹힌다 */
 .navLink {
-  padding: 8px 16px;
-  min-height: 44px;
+  position: relative;
+  height: 100%;
+  padding: 0 var(--link-pad-x);
   display: inline-flex;
   align-items: center;
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--foreground-secondary);
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
 }
 
-/* 터치 기기는 탭한 뒤(뒤로 가기 포함) :hover가 남아 회색 배경이 붙어 있으므로 hover 가능한 기기에서만 */
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: var(--link-pad-x);
+  right: var(--link-pad-x);
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast);
+}
+
+/* 터치 기기는 탭한 뒤(뒤로 가기 포함) :hover가 남으므로 hover 가능한 기기에서만.
+   활성이 아닌 링크는 흐린 회색 밑줄: 바 아래 1px 선보다 튀지 않고 활성 앰버 밑줄보다 한 단계 약하게 */
 @media (hover: hover) {
   .navLink:hover {
     color: var(--foreground);
-    background: var(--background-tertiary);
   }
+
+  .navLink:not(.active):hover::after {
+    background: color-mix(
+      in srgb,
+      var(--foreground-secondary) 50%,
+      transparent
+    );
+    transform: scaleX(1);
+  }
+}
+
+/* 링크가 바 높이를 꽉 채워 바깥 포커스 링은 윗변이 화면 밖으로 잘린다. 안쪽에 그린다 */
+.navLink:focus-visible {
+  outline-offset: -2px;
 }
 
 .navLink.active {
   color: var(--accent);
-  background: var(--accent-tint);
 }
 
+.navLink.active::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink::after {
+    transition: none;
+  }
+}
+
+/* 링크 글자 크기와 터치 높이(바 높이 52px)는 그대로 두고 좌우 여백만 줄인다 */
 @media (max-width: 768px) {
   .navList {
-    gap: 4px;
-  }
-
-  /* 링크가 내비 안쪽 높이를 꽉 채우므로, 끝 링크 배경 모서리가 알약 모양 내비의 둥근 끝 밖으로 나가지 않을 만큼만 둥글린다.
-     640px 좌우 여백 8px 기준 12px가 들어가는 최소값이다 */
-  .navLink {
-    padding: 6px 10px;
-    border-radius: var(--radius-md);
+    --link-pad-x: 10px;
   }
 }
 
-/* 좁은 폰에서 헤더가 넘치지 않게 링크 사이와 좌우 여백만 줄인다. 가장 좁은 Home도 44px 폭을 넘는다 */
+/* 320px 폰에서 로고(원래 비율)와 링크 3개가 288px 안에 들어가는 여백. 링크 폭은 44px 이상 남는다 */
 @media (max-width: 640px) {
   .navList {
-    gap: 0;
-  }
-
-  .navLink {
-    padding: 6px 8px;
+    --link-pad-x: 6px;
   }
 }

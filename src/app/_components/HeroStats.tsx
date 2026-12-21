@@ -10,6 +10,12 @@ export default function HeroStats() {
   const [counts, setCounts] = useState([0, 0]);
 
   useEffect(() => {
+    // 모션 줄이기 설정이면 세지 않고 최종 값을 바로 보인다
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCounts([6, 2]);
+      return;
+    }
+
     const start = performance.now();
 
     let frameId = requestAnimationFrame(function tick(now: number) {

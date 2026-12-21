@@ -114,7 +114,6 @@ interface Palette {
   card: string;
   ink: string;
   sans: string;
-  mono: string;
 }
 
 function toTexture(canvas: HTMLCanvasElement) {
@@ -200,13 +199,13 @@ function readPalette(): Palette {
     card: root.getPropertyValue("--foreground-bright").trim(),
     ink: root.getPropertyValue("--background").trim(),
     sans: body.fontFamily,
-    mono: body.getPropertyValue("--font-mono").trim() || "monospace",
   };
 }
 
 function createAssets(
   img: HTMLImageElement,
   qr: HTMLImageElement,
+  logo: HTMLImageElement,
 ): BadgeAssets {
   const p = readPalette();
   const center = TEX_W / 2;
@@ -222,10 +221,11 @@ function createAssets(
     drawCover(ctx, img, photo);
     ctx.restore();
 
-    // layout.tsx가 mono를 400/500만 불러오므로 500이 실제로 있는 가장 굵은 글꼴이다
+    // 로고를 30px 글자 크기로 둔다: 윤곽선 상자 높이는 글자 크기의 0.94배(28), 윗끝은 기준선(INSERT.y + 70) 위 0.83배(25)
+    const logoH = 28;
+    const logoW = (logo.naturalWidth / logo.naturalHeight) * logoH;
     ctx.globalAlpha = 0.8;
-    ctx.font = `500 30px ${p.mono}`;
-    ctx.fillText(badge.logo, center, INSERT.y + 70);
+    ctx.drawImage(logo, center - logoW / 2, INSERT.y + 45, logoW, logoH);
     ctx.globalAlpha = 1;
 
     // 실물 사원증처럼 이름을 크게, 그 아래 여권식 영문 이름을 작게, 직무는 아래 색 띠에 찍는다.
@@ -299,18 +299,18 @@ function useBadgeAssets() {
     photo.src = badge.photoSrc;
     const qr = new Image();
     qr.src = badge.qrSrc;
+    const logo = new Image();
+    logo.src = badge.logoSrc;
 
-    // fonts.ready는 이미 요청된 글꼴만 기다린다. 페이지 본문에 안 쓰인 mono는 직접 불러와야 로고 글자가 대체 글꼴로 굳지 않는다
-    const { mono } = readPalette();
     Promise.all([
       photo.decode(),
       qr.decode(),
-      document.fonts.load(`500 30px ${mono}`),
+      logo.decode(),
       document.fonts.ready,
     ])
       .then(() => {
         if (cancelled) return;
-        created = createAssets(photo, qr);
+        created = createAssets(photo, qr, logo);
         setAssets(created);
       })
       .catch((cause: unknown) => {
@@ -459,6 +459,23 @@ function useHeroHeight() {
       ),
     ),
   );
+}
+
+// 캔버스가 화면 밖으로 나가면 그리기와 물리 계산(useFrame으로 돈다)을 멈추고, 돌아오면 다시 돌린다.
+// setFrameloop가 시계를 새로 시작하므로 멈춘 동안의 시간이 한 프레임에 몰리지 않는다
+function PauseWhenOffscreen() {
+  const canvas = useThree((state) => state.gl.domElement);
+  const setFrameloop = useThree((state) => state.setFrameloop);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setFrameloop(entry.isIntersecting ? "always" : "never");
+    });
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [canvas, setFrameloop]);
+
+  return null;
 }
 
 // Hero 높이짜리 화면을 기준 시야로 두고, 캔버스의 나머지(노트 띠)는 그 아래로 이어 보여 준다.
@@ -804,6 +821,7 @@ export default function BadgeScene({ onReady }: BadgeSceneProps) {
       dpr={[1, MAX_DPR]}
     >
       <HeroCamera />
+      <PauseWhenOffscreen />
       {/* 환경 반사로 케이스 광택을, 뒤쪽 보조광으로 케이스 윤곽을 살린다 */}
       <StudioEnvironment />
       <ambientLight intensity={0.8} />
