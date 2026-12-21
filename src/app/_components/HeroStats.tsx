@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Hero.module.css";
 
+// Hero.module.css 헤드라인 줄 올림(var(--transition-slower) = 0.9s)과 같이 끝나게 맞춘다
 const DURATION = 900;
 
 export default function HeroStats() {

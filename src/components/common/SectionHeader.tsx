@@ -21,7 +21,7 @@ export default function SectionHeader({
         </span>
       )}
       <Heading className={styles.label}>{label}</Heading>
-      <div className={styles.rule} aria-hidden="true" />
+      <div className={styles.rule} />
     </header>
   );
 }

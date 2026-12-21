@@ -127,12 +127,12 @@
   color: var(--foreground-bright);
 }
 
-/* 노트 라벨과 같은 12px */
+/* 영문 대문자 캡션이라 SectionHeader .index와 같은 12px·자간. 굵기만 낮춰 숫자를 앞세운다 */
 .statLabel {
   display: block;
   margin-top: 4px;
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--foreground-secondary);
 }
@@ -159,7 +159,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 40px;
   padding-top: 28px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border);
 }
 
 /* 회색 문장 사이에서 세 열을 붙잡도록 라벨만 밝고 굵게 둔다. accent는 CTA와 경쟁해 쓰지 않는다.
@@ -263,14 +263,14 @@
     font-size: 2.25rem;
   }
 
-  /* 360px 폰에서도 두 버튼이 한 줄에 들어가게 여백만 줄인다. 글자·아이콘 크기는 그대로 둔다.
+  /* 320px 폰(내용 폭 288px)에서 웹폰트가 뜨기 전 대체 글꼴로도 두 버튼이 한 줄에 들어가게 여백만 줄인다. 글자·아이콘 크기는 그대로 둔다.
      (0,1,1) 특이성으로 CtaButton의 .lg를 CSS 로드 순서와 무관하게 이긴다 */
   .ctas {
-    gap: 8px;
+    gap: 6px;
   }
 
   .ctas > a {
-    padding-inline: 12px;
+    padding-inline: 8px;
     gap: 6px;
   }
 }

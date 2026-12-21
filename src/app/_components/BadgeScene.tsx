@@ -15,6 +15,7 @@ import {
 import type { RapierRigidBody } from "@react-three/rapier";
 import type { Group } from "three";
 import {
+  AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
   CanvasTexture,
@@ -61,11 +62,10 @@ const CORD_TWIST_HOLD = 0.6;
 
 // 줄 한 마디 길이. 마디 3개로 천장에서 고리까지 이어진다
 const SEGMENT = 1;
-// 처음 걸 때 마디마다 옆으로 비켜 두는 거리. 수평으로 펼쳐 두면 떨어지며 크게 흔들려, 좁은 태블릿에서
-// 카드가 lead 글자 뒤까지 넘어온다. 거의 매달린 자세에서 시작해 살짝만 흔들리게 한다
-const START_LEAN = 0.06;
-// 비켜 둔 만큼 줄이 팽팽하도록 마디의 세로 간격을 맞춘다
-const START_DROP = Math.sqrt(SEGMENT ** 2 - START_LEAN ** 2);
+// 처음에는 줄을 곧게 늘어뜨려 카드가 멈춰 있는 자세로 건다. 그 자리에 멈춘 모습을 찍은 이미지(badge-poster.webp)가
+// 먼저 떠 있어서, 바뀌는 순간 카드가 움직이면 위치가 튄 것처럼 보인다. 마디 간격은 줄이 카드 무게로 늘어난 길이(실측)라
+// 중력·마디 길이·감쇠·물리 단계를 바꾸면 다시 재야 한다
+const START_DROP = SEGMENT * 1.047;
 const JOINT_RADIUS = 0.1;
 // 천장 고정점. 카메라 시야 위쪽 밖이라 줄이 화면 위에서 내려오는 것처럼 보인다
 const ANCHOR_Y = 4;
@@ -482,7 +482,13 @@ function HeroCamera() {
   return null;
 }
 
-function Badge({ assets }: { assets: BadgeAssets }) {
+interface BadgeProps {
+  assets: BadgeAssets;
+  onReady: () => void;
+}
+
+function Badge({ assets, onReady }: BadgeProps) {
+  const readySent = useRef(false);
   // rapier v2의 joint 훅 타입이 RefObject<RapierRigidBody>(null 불가)만 받아서 null!로 초기화한다
   const fixed = useRef<RapierRigidBody>(null!);
   const j1 = useRef<RapierRigidBody>(null!);
@@ -510,7 +516,7 @@ function Badge({ assets }: { assets: BadgeAssets }) {
   // 기준점이 바뀔 때 감싼 group을 옮기면 카드 그림만 밀리고 물리 위치(끈이 따라가는 값)는 남아 둘이 어긋난다
   const [startX] = useState(anchorX);
   const startJoint = (i: number): [number, number, number] => [
-    startX + i * START_LEAN,
+    startX,
     ANCHOR_Y - i * START_DROP,
     0,
   ];
@@ -575,6 +581,10 @@ function Badge({ assets }: { assets: BadgeAssets }) {
     const bodies = [fixed, j1, j2, j3, card].map((ref) => ref.current);
     const [fixedBody, b1, b2, b3, cardBody] = bodies;
     if (!fixedBody || !b1 || !b2 || !b3 || !cardBody) return;
+    if (!readySent.current) {
+      readySent.current = true;
+      onReady();
+    }
 
     if (dragOffset) {
       pointerWorld
@@ -702,11 +712,7 @@ function Badge({ assets }: { assets: BadgeAssets }) {
       <RigidBody
         ref={card}
         // 카드 고리(윗변 가운데)가 마지막 마디에 닿도록 그 아래에 둔다
-        position={[
-          startX + 3 * START_LEAN,
-          ANCHOR_Y - 3 * START_DROP - CASE_TOP,
-          0,
-        ]}
+        position={[startX, ANCHOR_Y - 3 * START_DROP - CASE_TOP, 0]}
         {...SEGMENT_PROPS}
         type={dragOffset ? "kinematicPosition" : "dynamic"}
       >
@@ -732,7 +738,8 @@ function Badge({ assets }: { assets: BadgeAssets }) {
               clearcoatRoughness={0.15}
             />
           </mesh>
-          {/* 카드를 케이스에 끼운 것처럼 보이게 앞뒤에 얇은 투명 광택 면을 덮는다 */}
+          {/* 카드를 케이스에 끼운 것처럼 보이게 앞뒤에 얇은 투명 광택 면을 덮는다. 색은 검정에 더하기 혼합이라
+              비친 빛만 얹힌다: 흰색으로 반투명하게 덮으면 사진 전체가 뿌옇게 밝아진다 */}
           {[1, -1].map((side) => (
             <mesh
               key={side}
@@ -741,7 +748,8 @@ function Badge({ assets }: { assets: BadgeAssets }) {
             >
               <planeGeometry args={[COVER_W, COVER_H]} />
               <meshPhysicalMaterial
-                color="#ffffff"
+                color="#000000"
+                blending={AdditiveBlending}
                 transparent
                 opacity={0.12}
                 roughness={0.05}
@@ -782,7 +790,12 @@ function Badge({ assets }: { assets: BadgeAssets }) {
   );
 }
 
-export default function BadgeScene() {
+interface BadgeSceneProps {
+  // 카드가 처음 그려질 때 한 번 부른다. BadgeCanvas가 이때 자리채움 카드를 걷는다
+  onReady: () => void;
+}
+
+export default function BadgeScene({ onReady }: BadgeSceneProps) {
   const assets = useBadgeAssets();
 
   return (
@@ -800,19 +813,18 @@ export default function BadgeScene() {
         intensity={1.5}
         color="#fff4e6"
       />
-      {assets && (
-        <Suspense fallback={null}>
-          {/* 물리 계산과 카드 보간을 다른 프레임 작업보다 먼저 끝내, Badge가 이번 프레임에 그려질 카드 위치를 읽게 한다 */}
-          <Physics
-            gravity={[0, GRAVITY_Y, 0]}
-            timeStep={PHYSICS_STEP}
-            interpolate
-            updatePriority={-1}
-          >
-            <Badge assets={assets} />
-          </Physics>
-        </Suspense>
-      )}
+      {/* 물리 엔진 WASM 초기화는 텍스처를 기다리지 않고 바로 시작한다. 둘을 차례로 기다리면 첫 화면이 그만큼 늦다 */}
+      <Suspense fallback={null}>
+        {/* 물리 계산과 카드 보간을 다른 프레임 작업보다 먼저 끝내, Badge가 이번 프레임에 그려질 카드 위치를 읽게 한다 */}
+        <Physics
+          gravity={[0, GRAVITY_Y, 0]}
+          timeStep={PHYSICS_STEP}
+          interpolate
+          updatePriority={-1}
+        >
+          {assets && <Badge assets={assets} onReady={onReady} />}
+        </Physics>
+      </Suspense>
     </Canvas>
   );
 }

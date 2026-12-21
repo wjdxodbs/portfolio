@@ -31,17 +31,16 @@ portfolio/
         ├── _components/      # 홈페이지 전용 컴포넌트
         │   ├── Hero.tsx
         │   ├── HeroStats.tsx
-        │   ├── Skills.tsx
-        │   ├── SkillCard.tsx
+        │   ├── Stack.tsx
         │   ├── Experience.tsx
         │   ├── ExperienceList.tsx
         │   ├── SectionDots.tsx   # 우측 섹션 도트 네비게이션
         │   └── SectionDots.module.css
         ├── _constants/       # 홈페이지 전용 정적 데이터
-        │   ├── skills.ts
+        │   ├── stack.ts
         │   └── experiences.ts
         ├── _types/           # 홈페이지 전용 타입 정의
-        │   ├── skill.ts
+        │   ├── stack.ts
         │   └── experience.ts
         ├── (withHeader)/     # 헤더 포함 라우트 그룹
         │   ├── layout.tsx

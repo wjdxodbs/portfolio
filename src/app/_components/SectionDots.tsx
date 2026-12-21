@@ -5,7 +5,7 @@ import styles from "./SectionDots.module.css";
 
 const SECTIONS = [
   { id: "hero", label: "Hero" },
-  { id: "skills", label: "Skills" },
+  { id: "stack", label: "Stack" },
   { id: "experience", label: "Experience" },
 ];
 
@@ -31,13 +31,14 @@ export default function SectionDots() {
   }, []);
 
   return (
-    <nav className={styles.dots} aria-label="섹션 네비게이션">
+    <nav className={styles.dots} aria-label="섹션">
       {SECTIONS.map(({ id, label }) => (
         <a
           key={id}
           href={`#${id}`}
           className={`${styles.dot} ${activeId === id ? styles.active : ""}`}
           aria-label={`${label} 섹션으로 이동`}
+          aria-current={activeId === id ? "location" : undefined}
         >
           <span className={styles.label}>{label}</span>
         </a>

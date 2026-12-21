@@ -45,7 +45,7 @@ Shared components live in `src/components/` (layout, ui, common, icons).
 ### Styling
 
 - **CSS Modules only** — one `.module.css` per component.
-- CSS class names use **camelCase** (e.g., `.skillCard`) for dot-notation access (`styles.skillCard`).
+- CSS class names use **camelCase** (e.g., `.groupLabel`) for dot-notation access (`styles.groupLabel`).
 - Design tokens (colors, spacing, etc.) are defined as CSS variables in `globals.css`. Use `var(--token-name)` whenever a token exists — never re-type a value that is already tokenized.
 - A value used in exactly one place is **not** a token. Write it inline at the use site. `globals.css` holds values shared across components or whose meaning is global (z-index order, radius/transition scales); a component-specific one-off (`--close-btn-bg-hover`) belongs in that component's `.module.css`, not in `:root`. The rule bans magic numbers, not local values.
 - Badge/chip padding uses `--badge-padding-sm` (3px 8px) or `--badge-padding-md` (4px 10px). Pick the appropriate size — don't hardcode.
@@ -59,7 +59,7 @@ Shared components live in `src/components/` (layout, ui, common, icons).
 - **Default approach**: use `@media` breakpoints for responsive values (font-size, padding, gap). Discrete step changes match industry standard and align with designer-spec workflows.
 - **Body text rule**: do not shrink body/clickable text (`~14-16px`) on mobile — only large display/heading text needs to shrink. Touch targets must stay ≥ 44px.
 - **Fluid `clamp()` token**: `--section-padding` is the only `clamp()` token left in `globals.css`; it is retained for section-level spacing where fluid scaling is intentional. Do **not** introduce new `clamp()` values in components — use `@media` instead (headings use discrete size steps).
-- **Discrete layout changes** (grid columns, flex-basis 100%, flex direction, show/hide, hover-capability) use `@media`. A non-standard breakpoint (e.g., 480px) is allowed **only** when the change is genuinely discrete and the standard 640px branch would degrade UX — current examples: `Skills.module.css`, `ProjectModalInfoGrid.module.css`, and `ProjectModalSection.module.css` each keep a 480px branch for grid/flex layout changes.
+- **Discrete layout changes** (grid columns, flex-basis 100%, flex direction, show/hide, hover-capability) use `@media`. A non-standard breakpoint (e.g., 480px) is allowed **only** when the change is genuinely discrete and the standard 640px branch would degrade UX — current examples: `ProjectModalInfoGrid.module.css` and `ProjectModalSection.module.css` each keep a 480px branch for grid/flex layout changes.
 - **Container size limit** (e.g., modal width) uses `min(100vw - n, max)`. ProjectModal demonstrates the canonical pattern: `width: 100%; max-width: 960px;` on the modal lets the overlay's `padding: clamp(...)` handle the breathing room automatically.
 - **No `html` font-size scaling**: the root font-size is not adjusted via `@media`. `rem` values are stable across viewports, and component-level fonts use `@media` for responsive adjustment.
 
@@ -74,7 +74,7 @@ border-radius: var(--radius-full);
 backdrop-filter: blur(20px);
 background: var(--glass-bg-subtle);
 border: 1px solid var(--glass-bg);
-box-shadow: 0 4px 24px var(--shadow-color);
+box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
 ```
 
 - `max-width: var(--container-width)` with `margin: 0 24px` (not centered with `auto` — uses left/right margin)
@@ -87,22 +87,22 @@ box-shadow: 0 4px 24px var(--shadow-color);
 
 #### Glassmorphism Card Pattern
 
-Cards use a consistent glassmorphism treatment:
+Only the Projects card (`ProjectCardGrid.module.css`) is a glass card now (Contact moved to the ledger), so its values live in that module, not in `globals.css`:
 
 ```css
-background: var(--glass-card-bg);
+background: rgba(17, 17, 17, 0.45);
 backdrop-filter: blur(12px);
 border: 1px solid var(--border-subtle);
-box-shadow: var(--glass-highlight); /* inset 0 1px 0 rgba(255,255,255,0.05) */
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05); /* glass top-edge reflection */
 ```
 
-On hover, respond with motion and line (lift, `--accent-border-hover` border), not an accent glow — see the no-neon policy above. The `var(--glass-highlight)` token simulates a glass surface top-edge reflection.
+On hover, respond with motion and line (lift, a 45% accent border via `color-mix`), not an accent glow — see the no-neon policy above. If a second glass card appears, promote these back to tokens.
 
 #### Section Background Pattern
 
-Home page sections are separated by color, not by a divider line or a glow. Rhythm comes from alternating section backgrounds: Hero and Experience sit on `--background`, Skills on `--background-alt` (one subtle step lighter). Boundaries are blended, not hard: each section's top `--section-blend` (160px) fades from the previous section's color into its own via the `--section-fade-alt` / `--section-fade-base` tokens (use `--section-fade-alt` for an alt section, `--section-fade-base` for a base section; no `border-top`). A new home section continues the alternation and uses the matching token.
+Home page sections are separated by color, not by a divider line or a glow. Rhythm comes from alternating section backgrounds: Hero and Experience sit on `--background`, Stack on `--background-alt` (one subtle step lighter). Boundaries are blended, not hard: an alt section uses `--section-fade-alt`, which fades from `--background` over `--section-blend` (160px) at **both** its top and bottom edge; base sections need no background of their own (no `border-top`). Because the alt section owns both edges, the space above and below its content looks symmetric however short the section is — a top-only fade made a short section look top-light and bottom-heavy. A new home section continues the alternation: alt sections use the token, base sections stay plain.
 
-Home order is Hero → Skills → Experience (kept deliberately: with a single short career entry, skills lead). When reordering or adding a section, update together: the `SectionHeader` `index` numbers, the `SECTIONS` array in `SectionDots.tsx`, and the alt/base background + fade token alternation.
+Home order is Hero → Stack → Experience (kept deliberately: with a single short career entry, the stack leads). When reordering or adding a section, update together: the `SectionHeader` `index` numbers, the `SECTIONS` array in `SectionDots.tsx`, and the alt/base background + fade token alternation.
 
 #### CSS Keyframe Rule — Critical
 
@@ -131,12 +131,12 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 ### Component Patterns
 
 - **`CtaButton`** requires an `as` prop (polymorphic) — renders as any element or component. `as` is mandatory (no default element) so a CTA never silently renders as a non-interactive `<div>`. Use `as="a"`, `as="button"`, or `as={Link}` for Next.js navigation. **Never wrap `<CtaButton>` in a `<button>`, `<a>`, or `<Link>` tag** — `Link` renders as `<a>`, which is the same violation.
-- **`SectionHeader`** accepts an `as` prop to control the heading level (`as="h1"` on page-level sections).
+- **`SectionHeader`** accepts an `as` prop to control the heading level (`as="h1"` on page-level sections). Its uppercase index/label caption (0.75rem, letter-spacing 0.15em) is the spec for the home page and page headers — Hero `.statLabel` uses the same size and tracking (lighter weight only). The Projects card meta keys (`.metaKey`, mono 0.62rem) and modal `.infoLabel` are separate, older specs not yet aligned.
 - **`AnimateOnScroll`** (`src/components/common/AnimateOnScroll.tsx`) — `"use client"` wrapper that triggers `fadeUp` transition when the element enters the viewport via `IntersectionObserver`. Accepts `className` and `delay` (ms) props for stagger effects. Use in Server Components to add scroll-triggered animations without converting them to client components.
 - **`ProjectThumbnail`** renders the modal thumbnail (fixed height, rounded top). It takes `project` and `sizes` only. The project card grid draws its own thumbnail inline (`ProjectCardGrid`), so this component is intentionally modal-scoped — do not re-add a `variant` prop for a second consumer that doesn't exist.
 - Icons use **lucide-react**. Import named exports directly: `import { Mail, X } from "lucide-react"`. Always pass `size` and `aria-hidden="true"` props (e.g., `<Mail size={16} aria-hidden="true" />`). Do not create custom SVG icon components or inline SVGs.
-- **`SectionDots`** (`src/app/_components/SectionDots.tsx`) — `"use client"` fixed-position dot navigation on the right side of the home page. Uses `IntersectionObserver` to track active section and anchor links (`<a href="#section">`) for navigation. Hidden on mobile (768px). Only rendered on the home page, not on Projects/Contact.
-- Static data (projects, skills, experience, Hero notes in `heroNotes.ts`) lives in `_constants/` and is imported directly — no props drilling.
+- **`SectionDots`** (`src/app/_components/SectionDots.tsx`) — `"use client"` fixed-position dot navigation on the right side of the home page. Uses `IntersectionObserver` to track active section and anchor links (`<a href="#section">`) for navigation. Hidden at 1024px and below (`display: none`), so its hover rules only matter on wide screens — they still sit inside `@media (hover: hover)`. `page.tsx` renders it **after** the last section (it is `position: fixed`, so the position doesn't change) so Tab reaches the Hero CTAs first — keep it last when adding sections. The active dot carries `aria-current="location"`. Only rendered on the home page, not on Projects/Contact.
+- Static data (projects, stack groups, experience, Hero notes in `heroNotes.ts`) lives in `_constants/` and is imported directly — no props drilling.
 - Shared UI strings (labels, button text) live in `src/app/_constants/labels.ts`.
 - Data consumed by more than one page is promoted out of the page folder into `src/app/_constants/` + `src/app/_types/` — `contact.ts` is shared by the Contact page, the Hero resume CTA and the ID badge (`BadgeCard`/`BadgeScene` render the email). `resume` holds the PDF path and download file name so both download the same file under the same name. Never re-type a contact value inline.
 
@@ -144,11 +144,11 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 
 - `html` has `scroll-behavior: smooth` in `globals.css` for smooth anchor navigation.
 - `layout.tsx` has `data-scroll-behavior="smooth"` on `<html>` — this is a Next.js 16 attribute that temporarily sets `scroll-behavior: auto` during page navigation to prevent smooth scroll-to-top on route changes, then restores smooth. **Do not remove** — without it, navigating from a scrolled page causes a visible smooth scroll to top before the new page loads.
-- All sections have `scroll-margin-top: var(--header-height)` via `section[id]` selector in `globals.css` to account for the fixed floating nav.
+- All sections have `scroll-margin-top: calc(var(--header-height) + 16px)` via `section[id]` selector in `globals.css` to account for the fixed floating nav.
 
 ### Contact Ledger
 
-- The Contact page uses the same ledger grammar as the home Experience section (group label column in amber, `dl` rows, baseline alignment, 1px rules) instead of glass cards. The group column width and group label style mirror `ExperienceList.module.css` — change them together; the row name column is intentionally narrower (112px, 96px at 1024) than Experience's.
+- The Contact page uses the same ledger grammar as the home Experience section (group label column in amber, `dl` rows, baseline alignment, 1px rules) instead of glass cards. Its `.group`/`.groupLabel` compose the shared `Ledger.module.css` (see Stack Ledger). The row name column is intentionally narrower (112px, 96px at 1024) than Experience's and is not a token.
 - Ledger links override the global `a:hover` amber (`.link:hover { color: inherit }`); hover responds with the underline and icon turning amber, inside `@media (hover: hover)`.
 - `CopyButton` takes `value` and `label` (`aria-label` becomes "`label` 복사"). Copy success and failure both show a toast (failure on a neutral surface, not amber) and the toast itself is the announcement: it renders inside an always-mounted `role="status"` span (no separate screen-reader text). The toast sits right of the button; at 640px it moves above the button so it never causes horizontal scroll.
 
@@ -157,8 +157,10 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - `Hero.tsx` renders `<section id="hero" className={styles.stage}>` containing the Hero block (`.hero`: status, h1, lead, `HeroStats`, CTAs), the notes band below it (`.notes`, 3 columns from `heroNotes.ts`; 1 column with a 40px label cell at 768px), and `BadgeCanvas`. The canvas covers both the Hero and the notes band, so the badge can be dragged over the notes and is clipped at the section bottom.
 - `--hero-min-height` on `.stage` (760px, 640px at 1024px, 0 at 768px) sets the Hero height **and** the badge size: `BadgeScene` reads it with `getComputedStyle` and uses `camera.setViewOffset` so the frustum is Hero-high while the canvas extends lower. Changing the Hero height resizes the badge.
 - Text sits above the canvas (`z-index: 1`) with `pointer-events: none` on containers and `auto` only on the text children, so empty space passes through to the badge. Keep that pattern when adding Hero content.
-- `BadgeCanvas` loads `BadgeScene` (three.js + rapier) via `next/dynamic` `ssr: false`, only when `WEBGL_QUERY` (`not all and (max-width: 768px)`) matches — phones get no badge. That query must stay the exact inverse of the 768px block in `Hero.module.css`.
-- If WebGL, the physics WASM or the chunk fails, `FallbackBoundary` swaps in `BadgeCard` (CSS badge, click to flip). Its position in `BadgeCanvas.module.css` mirrors `ANCHOR_X_RATIO` / `ANCHOR_X_MAX_RATIO` in `BadgeScene.tsx` — update both together.
+- `BadgeCanvas` loads `BadgeScene` (three.js + rapier) via `next/dynamic` `ssr: false`, only when `WEBGL_QUERY` (`not all and (max-width: 768px)`) matches — phones get no badge. That query must stay the exact inverse of the 768px blocks in `Hero.module.css` and `BadgeCanvas.module.css`.
+- While the ~1MB 3D chunk loads, `public/badge-poster.webp` fills the spot from first paint: a transparent screenshot of the resting 3D badge (cords included), so it looks identical. It fades out when `BadgeScene` calls `onReady` (first frame `Badge` draws). The 3D card starts in that same resting pose (straight cord, `START_DROP` = measured stretched segment length, no sideways lean), so nothing moves at the swap. Hidden at 768px and lazy, so phones don't download it; a `<link rel="preload" media={WEBGL_QUERY}>` (hoisted to `<head>` by React) fetches it early on wider screens, since a lazy image isn't requested until layout. `START_DROP` is measured too — re-measure it when gravity, segment length, damping or the physics step change. `<Physics>` mounts without waiting for the textures so the rapier WASM initializes in parallel.
+- **Re-capture the poster** whenever the badge's look changes (`badge.ts` text or photo, texture drawing, materials, lights, cord/case shape, gravity, segment length, camera, anchor ratios). At 1440×900, DPR 2: let the 3D badge come to rest, hide everything but `#hero canvas` with a transparent page background (`Emulation.setDefaultBackgroundColorOverride` alpha 0), and capture x = anchor ± 150, y = 0–666 → 600×1332, saved as WebP. The anchor is measured on the `#hero` width, not the window: with the 15px scrollbar the section is 1425px, so the anchor is 712.5 + 0.22 × 1425 = 1026 — centering on 1036.8 (window width) shifts the poster ~11px. If the size changes, update `width`/`height` in `BadgeCanvas.tsx` and the `300 / 760` ratio in `.poster`.
+- If WebGL, the physics WASM or the chunk fails (`FallbackBoundary` → `failed`), the poster is removed and `BadgeCard` (CSS badge, click to flip) takes its place. Its position in `BadgeCanvas.module.css` mirrors `ANCHOR_X_RATIO` / `ANCHOR_X_MAX_RATIO` in `BadgeScene.tsx` — update both together.
 - Badge text and image paths live in `src/app/_constants/badge.ts`, shared by `BadgeScene` (3D) and `BadgeCard` (fallback) so both cards always match. Hero doesn't use `.container`; it re-builds the same width with `--container-padding`, so its left edge lines up with the sections below.
 - `HeroStats` uses `Hero.module.css` (`.stats`, `.statNum`, `.statLabel`).
 
@@ -168,15 +170,15 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - Rendered as one ledger, not tabs (tabs hide content from recruiters who skim): each category is a group with its label in a left column (the section's only amber), career renders company → projects, the others render one-line rows (period | name, sub, org pushed right). DOM order stays name → org → sub; `order` rearranges it. At 768px rows break into two lines (period · org · sub, then name) via `display: contents` + `order`.
 - Separators (`·`) between fields are CSS `::after` only — never type them in data or JSX. A `·` inside one field's text (e.g. `sub: "학사 졸업 · 학점 …"`) is content, not a separator. Periods render as `<time>`; the `—` between dates is added at render, data keeps `" - "` because `parsePeriod` splits on it.
 - Body text uses `\u00A0` only to keep a proper noun from breaking at a line end (`App\u00A0Router`). Keep it as the escape text in data strings, not a literal NBSP character — the literal is invisible and gets lost on edit.
-- All ledger classes live in `ExperienceList.module.css` (descendant selectors need one module). Each group is wrapped in `AnimateOnScroll` with `delay={idx * 100}`, same as Skills.
+- All ledger classes live in `ExperienceList.module.css` (descendant selectors need one module); `.group`/`.groupLabel` compose the shared `Ledger.module.css`, and the career group overrides its padding as `.group.career` so it doesn't depend on CSS load order. Each group is wrapped in `AnimateOnScroll` with `delay={idx * 100}`, same as Stack.
 - `Experience.tsx` sorts **within each category** and **within each company's projects**, so career always stays on top; items are never date-mixed across categories.
 - Sort key is the **end date**, ties broken by later start. `period` formats: `"YYYY.MM - YYYY.MM"`; a single date `"YYYY.MM"` (certificates, awards) counts as start = end; ongoing is `"YYYY.MM - 현재"` — the literal string `현재` sorts first.
 
-### Skills Grid
+### Stack Ledger
 
-- Uses `display: grid; grid-template-columns: repeat(3, 1fr); align-items: stretch` for consistent row heights.
-- `SkillCard` has `height: 100%` to fill the grid cell completely.
-- Each `Skill` carries its own `category` field (a `SkillCategory` union derived from `SKILL_CATEGORIES` in `_types/skill.ts`). `Skills.tsx` renders by iterating `SKILL_CATEGORIES` (which also fixes category display order) and filtering skills by `s.category` — no separate name-list mapping.
+- `Stack.tsx` (`01 Stack`) lists technology **names only** — no descriptions, level scores, "can do / tried" tiers, expand/collapse or logos. Evidence of use lives in Experience and Projects; this section is a keyword index for recruiters who skim.
+- Data is `stackGroups` (`{ label, names }[]`) in `src/app/_constants/stack.ts`. **Array order is display order.** A new name is one string; a new group is one object — no CSS change. Spell names exactly as in `projects.ts` `techStack` and `experiences.ts` `stack` (e.g. `TanStack Query`, not `Tanstack`).
+- Same ledger grammar as Experience: amber group label column `var(--ledger-label-col)` and gap `var(--ledger-col-gap)` (112px/24px, 88px/16px at 1024, set in `globals.css`; stacked at 768). The gap token is every column gap inside a ledger (label↔content, period↔title, contact name↔value), not only the label gap. Never re-type the label column or column gap as raw px. The common row rules — grid, baseline, group padding (24px, 16px at 768), border, amber `.groupLabel`, and the stacked label `padding-bottom: 4px` at 768 — live once in `src/components/common/Ledger.module.css`; Stack, Experience and Contact pull them in with `composes: group from "…/Ledger.module.css"` (relative path). Change shared ledger rules there; a module that overrides a Ledger property must use a more specific selector, since composed-module load order isn't guaranteed. Each module adds the first item's 10px top so the stacked label→content gap matches. Contact keeps 44px link rows; between 641–768px its rows are still two columns, so the first row drops its top padding there (restored at 640). That brings label→first link text to ≈10–15px, close to the home ledgers' 13–16px (the 22px email link sits a little tighter). Names sit one step above the 16px rows of the other ledgers and well below the company name (1.125rem, 1.0625rem at 768, 1rem at 640). Unlike Experience/Contact, every Stack name is the same weight (no single lead item), so a bigger size makes the whole list outweigh the career evidence below it — 20px was tried and read louder than its neighbors. Separators `·` are CSS `::after` on the preceding item, so a wrapped line never starts with a dot.
 
 ### Modal Pattern
 
@@ -191,7 +193,6 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 
 ### WAI-ARIA Patterns
 
-- **Accordion** (`SkillCard`): toggle button has `aria-expanded={isOpen}` and a descriptive `aria-label`.
 - **Dialog** (`ProjectModal`): the modal content div carries `role="dialog"`, `aria-modal="true"`, and `aria-labelledby` pointing to the visible `<h2 id="modal-title">` inside the modal. Do **not** put `role="dialog"` on the backdrop/overlay div.
 
 ### Metadata

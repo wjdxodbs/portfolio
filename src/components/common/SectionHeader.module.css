@@ -6,7 +6,7 @@
 }
 
 .index {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--foreground-secondary);
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -15,9 +15,9 @@
 }
 
 .label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--foreground-secondary);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: 600;
   flex-shrink: 0;

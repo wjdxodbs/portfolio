@@ -6,7 +6,8 @@ export const badge = {
   role: "Frontend Developer",
   noteLines: ["이 카드를 습득하신 분은", "아래로 연락 바랍니다."],
   qrCaption: "GitHub",
-  photoSrc: "/id_photo.jpg",
+  // 3D 사원증이 텍스처로 받아야 뜨므로 가벼운 WebP로 둔다(원본 JPG 263KB → 21KB, 같은 크기)
+  photoSrc: "/id_photo.webp",
   // contact.ts socials.github.href를 `npx qrcode`로 한 번 만든 정적 이미지. 주소가 바뀌면 다시 생성해야 한다
   qrSrc: "/github-qr.svg",
 } as const;

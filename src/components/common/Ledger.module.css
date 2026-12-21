@@ -1,0 +1,31 @@
+/* 장부 문법(Stack·Experience·Contact 공통): [분류 라벨 | 내용] 한 행. 각 모듈이 composes로 가져온다.
+   모듈 쪽에서 padding 등을 덮어쓸 때는 로드 순서에 기대지 말고 선택자를 한 단계 높인다(.group.career 등) */
+.group {
+  display: grid;
+  grid-template-columns: var(--ledger-label-col) 1fr;
+  column-gap: var(--ledger-col-gap);
+  /* 라벨을 첫 항목 글자와 같은 기준선에 둔다 */
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* 섹션 안 amber는 이 라벨뿐 */
+.groupLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  word-break: keep-all;
+}
+
+/* 폰: 라벨을 위에 한 줄로 쌓는다. 라벨 아래 4px에 더할 첫 항목 위 간격은 각 모듈이 정한다(Stack·Experience 10px, Contact 8px) */
+@media (max-width: 768px) {
+  .group {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+
+  .groupLabel {
+    padding-bottom: 4px;
+  }
+}

@@ -1,7 +1,7 @@
 :root {
   /* ── Background ── */
   --background: #0e0e0f;
-  /* 홈 섹션 교차 배경 (Skills) — 빛 효과 없이 구간을 나누는 은은한 한 단계 */
+  /* 홈 섹션 교차 배경 (Stack) — 빛 효과 없이 구간을 나누는 은은한 한 단계 */
   --background-alt: #141415;
   --background-secondary: #1a1a1b;
   --background-tertiary: #242426;
@@ -16,7 +16,6 @@
   --accent-hover: #c48f45;
   --accent-tint: rgba(217, 165, 91, 0.12);
   --accent-border: rgba(217, 165, 91, 0.25);
-  --accent-border-hover: rgba(217, 165, 91, 0.45);
 
   /* ── Borders: structure (opaque) ── */
   --border: #242426;
@@ -32,11 +31,6 @@
   /* ── Glass ── */
   --glass-bg: rgba(255, 255, 255, 0.1);
   --glass-bg-subtle: rgba(255, 255, 255, 0.05);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --glass-card-bg: rgba(17, 17, 17, 0.45);
-
-  /* ── Shadow ── */
-  --shadow-color: rgba(0, 0, 0, 0.3);
 
   /* ── Z-index ── */
   --z-floating: 900;
@@ -55,7 +49,8 @@
   --header-nav-height: 64px;
   --header-height: calc(var(--header-top) + var(--header-nav-height));
   --section-padding: clamp(60px, calc(10.42vw - 6.67px), 100px);
-  /* 홈 구간 경계: 각 구간 윗부분에서 앞 구간 색이 자기 색으로 서서히 바뀐다 (구분선 대신) */
+  /* 홈 구간 경계(구분선 대신): alt 구간이 위·아래 끝에서 기본 배경색과 섞인다.
+     양 끝을 alt 구간이 같이 가져서, 구간 길이와 상관없이 내용 위아래가 대칭으로 보인다 */
   --section-blend: 160px;
   --section-fade-alt:
     linear-gradient(
@@ -63,17 +58,19 @@
       var(--background),
       transparent var(--section-blend)
     ),
-    var(--background-alt);
-  --section-fade-base:
     linear-gradient(
-      to bottom,
-      var(--background-alt),
+      to top,
+      var(--background),
       transparent var(--section-blend)
     ),
-    var(--background);
+    var(--background-alt);
   --container-width: 1200px;
   /* .container 밖에서 같은 폭을 다시 짜는 곳(Hero)도 좌우 정렬선을 맞추게 공유한다 */
   --container-padding: 24px;
+  /* 장부(Stack·Experience·Contact)의 분류 라벨 열과, 장부 안 모든 열 간격(라벨↔내용, 기간↔제목, 항목명↔값).
+     세 장부가 같은 선에 서도록 공유한다 */
+  --ledger-label-col: 112px;
+  --ledger-col-gap: 24px;
 
   /* ── Transitions ── */
   --transition-fast: 0.15s ease;
@@ -167,6 +164,13 @@ img {
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  :root {
+    --ledger-label-col: 88px;
+    --ledger-col-gap: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --header-top: 12px;

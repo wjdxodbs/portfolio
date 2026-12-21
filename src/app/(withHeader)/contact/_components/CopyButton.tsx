@@ -32,9 +32,9 @@ export default function CopyButton({ value, label }: CopyButtonProps) {
       >
         <Copy size={16} aria-hidden="true" />
       </CtaButton>
-      {/* 토스트가 곧 안내: 감싸는 status는 항상 DOM에 있어야 aria-live가 변경을 감지한다.
+      {/* 토스트가 곧 안내: role="status"(암묵적 aria-live="polite")는 항상 DOM에 있어야 변경을 감지한다.
           key로 다시 붙여야 같은 결과가 연달아 나와도 애니메이션과 낭독이 다시 일어난다 */}
-      <span role="status" aria-live="polite">
+      <span role="status">
         {status !== "idle" && (
           <span
             key={attempt}

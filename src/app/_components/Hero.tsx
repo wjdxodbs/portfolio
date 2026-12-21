@@ -14,7 +14,7 @@ export default function Hero() {
         <div className={styles.inner}>
           <div className={styles.text}>
             <p className={styles.status}>
-              <span className={styles.statusDot} aria-hidden="true" />
+              <span className={styles.statusDot} />
               즉시 입사 가능
             </p>
             <h1 className={styles.headline}>

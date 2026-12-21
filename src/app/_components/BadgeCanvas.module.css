@@ -4,6 +4,25 @@
   inset: 0;
 }
 
+/* 3D가 뜨기 전 자리를 채우는 이미지. 760px Hero에서 기준점 좌우 150px, Hero 위끝부터 찍었다(300×666).
+   3D 장면은 크기가 Hero 높이에 비례하므로 폭을 Hero 높이에 맞춰 늘이고 줄인다.
+   가로 기준점은 BadgeScene의 ANCHOR_X_RATIO(0.22)·ANCHOR_X_MAX_RATIO(0.35)와 같은 식이다 */
+.poster {
+  position: absolute;
+  top: 0;
+  left: calc(50% + min(22%, var(--container-width) * 0.35));
+  width: calc(var(--hero-min-height) * 300 / 760);
+  height: auto;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+/* 3D 카드가 그려지면 걷는다. 3D 카드도 같은 자세로 시작해서 바뀌는 순간 움직임이 없다 */
+.posterHidden {
+  opacity: 0;
+}
+
 /* 3D가 실패했을 때 CSS 사원증을 3D 카드가 매달리던 자리에 둔다.
    BadgeScene의 ANCHOR_X_RATIO(0.22)·ANCHOR_X_MAX_RATIO(0.35)와 같은 식이다.
    --hero-min-height는 Hero.module.css의 .stage가 정한다 */
@@ -12,4 +31,11 @@
   top: calc(var(--hero-min-height) / 2 + var(--header-height) / 2);
   left: calc(50% + min(22%, var(--container-width) * 0.35));
   transform: translate(-50%, -50%);
+}
+
+/* 폰은 3D를 띄우지 않으므로(BadgeCanvas의 WEBGL_QUERY) 자리채움도 없다. 숨겨진 이미지는 lazy라 받지 않는다 */
+@media (max-width: 768px) {
+  .poster {
+    display: none;
+  }
 }

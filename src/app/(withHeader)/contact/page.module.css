@@ -43,28 +43,20 @@
   border-top: 1px solid var(--border);
 }
 
+/* 행·라벨 규칙은 홈 장부와 같은 Ledger.module.css. 라벨은 항목 이름(13px·400·회색)과 굵기·색으로 갈린다 */
 .group {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  column-gap: 24px;
-  /* 라벨을 첫 행 글자와 같은 기준선에 둔다 */
-  align-items: baseline;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border);
+  composes: group from "../../../components/common/Ledger.module.css";
 }
 
-/* 홈 Experience .groupLabel과 같은 값. 항목 이름(13px·400·회색)과는 굵기·색으로 갈린다 */
 .groupLabel {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
+  composes: groupLabel from "../../../components/common/Ledger.module.css";
 }
 
 /* 항목 이름 열은 홈(168px)보다 좁다. 이름이 두세 글자라 넓히면 이름과 값 사이가 멀어진다 */
 .row {
   display: grid;
   grid-template-columns: 112px 1fr;
-  column-gap: 24px;
+  column-gap: var(--ledger-col-gap);
   align-items: baseline;
   padding: 8px 0;
 }
@@ -166,14 +158,8 @@
     font-size: 2rem;
   }
 
-  .group {
-    grid-template-columns: 88px 1fr;
-    column-gap: 16px;
-  }
-
   .row {
     grid-template-columns: 96px 1fr;
-    column-gap: 16px;
   }
 }
 
@@ -182,14 +168,10 @@
     padding-bottom: 32px;
   }
 
-  .group {
-    grid-template-columns: 1fr;
-    padding: 16px 0;
-  }
-
-  /* ExperienceList.module.css와 같은 값. 바꾸면 함께 바꾼다 */
-  .groupLabel {
-    padding-bottom: 4px;
+  /* 641~768은 행이 아직 2열이라 항목 이름이 44px 링크 글자 기준선까지 내려간다.
+     첫 행 위 여백을 빼 라벨→첫 행 간격을 홈 장부와 맞춘다(640 이하에서 되돌림) */
+  .row:first-child {
+    padding-top: 0;
   }
 }
 
@@ -201,6 +183,11 @@
   /* 좁은 폭: 항목 이름을 값 위로 */
   .row {
     grid-template-columns: 1fr;
+  }
+
+  /* 쌓인 행은 라벨 4px + 첫 행 8px로 이미 홈 장부와 같은 간격이다 */
+  .row:first-child {
+    padding-top: 8px;
   }
 
   /* 폰에서도 다른 값(16px)과 차이가 분명하게. 18px은 실수처럼 보였다 */
