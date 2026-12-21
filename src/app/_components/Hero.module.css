@@ -127,6 +127,45 @@
   color: var(--foreground-bright);
 }
 
+/* HeroStats 카운트업. 정수로 등록한 --stat-n을 0에서 최종값(--stat-end)까지 올려 카운터로 그린다.
+   헤드라인 줄 올림(lineUp)과 같은 시간·곡선이라 같이 끝난다. 모션 줄이기면 애니메이션 없이 최종값이다 */
+@property --stat-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.statCount {
+  --stat-n: var(--stat-end);
+  counter-reset: stat var(--stat-n);
+}
+
+.statCount::after {
+  content: counter(stat) "+";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .statCount {
+    animation: statCount var(--transition-slower) both;
+  }
+}
+
+@keyframes statCount {
+  from {
+    --stat-n: 0;
+  }
+}
+
+/* 화면 낭독기용 최종값. 세는 숫자는 aria-hidden이다 */
+.statFinal {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* 영문 대문자 캡션이라 SectionHeader .index와 같은 12px·자간. 굵기만 낮춰 숫자를 앞세운다 */
 .statLabel {
   display: block;

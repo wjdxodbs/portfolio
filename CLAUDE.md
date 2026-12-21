@@ -38,7 +38,7 @@ Shared components live in `src/components/` (layout, ui, common, icons).
 ### Server vs Client Components
 
 - Default to **React Server Components**. Add `"use client"` only for components with event handlers or hooks.
-- When a section needs interactivity, split it: keep the outer section as a Server Component and extract only the interactive part into a separate Client Component (e.g., `Hero.tsx` stays server; `HeroStats.tsx` (counter animation) and `BadgeCanvas.tsx` (3D badge) are `"use client"` components).
+- When a section needs interactivity, split it: keep the outer section as a Server Component and extract only the interactive part into a separate Client Component (e.g., `Hero.tsx` stays server; `BadgeCanvas.tsx` (3D badge) is a `"use client"` component). Prefer CSS when it can do the job without JS — the `HeroStats` count-up is pure CSS, so it stays a Server Component.
 - All interactive components (modals, cards with toggle, copy buttons, typewriter) are client components.
 - Heavy client-only components (e.g., `ProjectModal`) use `next/dynamic` with `ssr: false` to exclude them from the initial bundle.
 
@@ -155,7 +155,7 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 - **Re-capture the poster** whenever the badge's look changes (`badge.ts` text or photo, texture drawing, materials, lights, cord/case shape, gravity, segment length, camera, anchor ratios). At 1440×900, DPR 2: let the 3D badge come to rest, hide everything but `#hero canvas` with a transparent page background (`Emulation.setDefaultBackgroundColorOverride` alpha 0), and capture x = anchor ± 150, y = 0–666 → 600×1332, saved as WebP. The anchor is measured on the `#hero` width, not the window: with the 15px scrollbar the section is 1425px, so the anchor is 712.5 + 0.22 × 1425 = 1026 — centering on 1036.8 (window width) shifts the poster ~11px. If the size changes, update `width`/`height` in `BadgeCanvas.tsx` and the `300 / 760` ratio in `.poster`.
 - If WebGL, the physics WASM or the chunk fails (`FallbackBoundary` → `failed`), the poster is removed and `BadgeCard` (CSS badge, click to flip) takes its place. Its position in `BadgeCanvas.module.css` mirrors `ANCHOR_X_RATIO` / `ANCHOR_X_MAX_RATIO` in `BadgeScene.tsx` — update both together.
 - Badge text and image paths live in `src/app/_constants/badge.ts`, shared by `BadgeScene` (3D) and `BadgeCard` (fallback) so both cards always match. Hero doesn't use `.container`; it re-builds the same width with `--container-padding`, so its left edge lines up with the sections below.
-- `HeroStats` uses `Hero.module.css` (`.stats`, `.statNum`, `.statLabel`).
+- `HeroStats` uses `Hero.module.css` (`.stats`, `.statNum`, `.statLabel`, `.statCount`, `.statFinal`). It is a Server Component: the count-up is pure CSS — `--stat-n` is registered with `@property` as `<integer>` and animated from 0 to the number in `--stat-end` (inline style), drawn by `counter()` in `.statCount::after` (`aria-hidden`), on `--transition-slower` like the headline `lineUp`. It runs without JS; under reduced motion there is no animation, so the final value shows at once. Screen readers read the visually hidden `.statFinal` text instead. Values live in `STATS` in `HeroStats.tsx`.
 
 ### Experience Ledger
 
