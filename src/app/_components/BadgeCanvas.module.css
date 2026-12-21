@@ -13,7 +13,7 @@
   left: calc(50% + min(22%, var(--container-width) * 0.35));
   width: calc(var(--hero-min-height) * 300 / 760);
   height: auto;
-  transform: translateX(-50%);
+  translate: -50%;
   pointer-events: none;
   transition: opacity var(--transition-normal);
 }
@@ -30,7 +30,7 @@
   position: absolute;
   top: calc(var(--hero-min-height) / 2 + var(--header-height) / 2);
   left: calc(50% + min(22%, var(--container-width) * 0.35));
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
 }
 
 /* 폰은 3D를 띄우지 않으므로(BadgeCanvas의 WEBGL_QUERY) 자리채움도 없다. <picture>가 폰에서 빈 이미지를 골라 poster는 받지 않는다 */

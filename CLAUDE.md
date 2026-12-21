@@ -181,7 +181,7 @@ If no existing token matches, add a named variable to `globals.css` and referenc
 1. Loaded via `next/dynamic` with `ssr: false` (excludes from initial bundle).
 2. Rendered via `createPortal` into `document.body`.
 3. **Structure**: `.modal` uses `display: flex; flex-direction: column`. The close button sits at `position: absolute` inside `.modal`, and `.scrollArea` (`flex: 1; overflow-y: auto`) wraps the thumbnail + body so the button stays visible while content scrolls.
-4. **Focus trap**: `useFocusTrap({ isActive, containerRef, initialFocusRef, onEscape })` — traps Tab/Shift+Tab within the container and calls `onEscape` on Escape key. The hook stores `onEscape` in a `useRef` internally to avoid stale closure; do **not** add it to the effect's dependency array.
+4. **Focus trap**: `useFocusTrap({ isActive, containerRef, initialFocusRef, onEscape })` — traps Tab/Shift+Tab within the container and calls `onEscape` on Escape key. The hook wraps `onEscape` in React 19.2 `useEffectEvent`, so the handler always calls the latest callback; do **not** add it to the effect's dependency array.
 5. **Focus restore**: the opener element (`triggerElement`) is stored in parent state. On close, call `triggerElement?.focus()` before clearing state so keyboard users return to where they were.
 6. **Exit animation**: `isClosing` state drives CSS exit classes on both the **overlay** (`.overlayClosing` → `fadeOut`) and the **modal** (`.modalClosing` → `scale + fadeOut`). A `setTimeout` matching `MODAL_CLOSE_DURATION` (synced with `var(--transition-normal)`) delays the actual unmount.
 

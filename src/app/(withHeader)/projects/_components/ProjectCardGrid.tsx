@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { projects } from "@/app/(withHeader)/projects/_constants/projects";
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
 import { PROJECT_TYPE_LABEL } from "@/app/_constants/labels";
@@ -42,7 +42,7 @@ export default function ProjectCardGrid() {
               cardRefs.current[idx] = el;
             }}
             className={styles.card}
-            style={{ "--card-idx": idx } as React.CSSProperties}
+            style={{ "--card-idx": idx } as CSSProperties}
             role="button"
             tabIndex={0}
             aria-label={`${idx + 1} / ${projects.length}, ${PROJECT_TYPE_LABEL[project.type]} ${project.title} 자세히 보기`}

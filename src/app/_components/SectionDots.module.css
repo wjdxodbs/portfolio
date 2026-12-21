@@ -2,7 +2,7 @@
   position: fixed;
   right: 24px;
   top: 50%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -59,7 +59,7 @@
   position: absolute;
   right: 20px;
   top: 50%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   font-size: 0.75rem;
   color: var(--foreground-secondary);
   white-space: nowrap;

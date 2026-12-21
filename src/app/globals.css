@@ -14,8 +14,8 @@
   /* ── Accent (amber) ── */
   --accent: #d9a55b;
   --accent-hover: #c48f45;
-  --accent-tint: rgba(217, 165, 91, 0.12);
-  --accent-border: rgba(217, 165, 91, 0.25);
+  --accent-tint: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 25%, transparent);
 
   /* ── Borders: structure (opaque) ── */
   --border: #242426;

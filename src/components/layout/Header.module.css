@@ -1,9 +1,7 @@
 /* 화면 위 전체 폭에 붙은 단색 바. 아래 1px 선이 홈 장부의 가로 선과 같은 문법이다 */
 .header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: var(--z-header);
   height: var(--header-height);
   background: var(--background);

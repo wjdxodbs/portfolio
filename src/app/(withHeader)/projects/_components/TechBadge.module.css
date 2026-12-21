@@ -47,7 +47,7 @@
   position: absolute;
   bottom: calc(100% + 8px);
   left: 50%;
-  transform: translateX(-50%) translateY(4px);
+  translate: -50% 4px;
   background: var(--background-tertiary);
   border: 1px solid var(--border-raised);
   color: var(--foreground);
@@ -62,7 +62,7 @@
   transition:
     opacity var(--transition-fast),
     visibility var(--transition-fast),
-    transform var(--transition-fast);
+    translate var(--transition-fast);
   z-index: 10;
 }
 
@@ -71,7 +71,7 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50%;
   border: 5px solid transparent;
   border-top-color: var(--border-raised);
 }
@@ -79,14 +79,14 @@
 .icon .techItem:focus-within .tooltip {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
+  translate: -50% 0;
 }
 
 @media (hover: hover) {
   .icon .techItem:hover .tooltip {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0);
+    translate: -50% 0;
   }
 }
 

@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/app/_constants/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {

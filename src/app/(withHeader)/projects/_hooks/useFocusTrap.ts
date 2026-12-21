@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { useEffect, useEffectEvent, type RefObject } from "react";
 
 const FOCUSABLE_SELECTOR =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -24,13 +24,8 @@ export function useFocusTrap({
   initialFocusRef,
   onEscape,
 }: UseFocusTrapOptions) {
-  // onEscape를 ref에 보관해 항상 최신 콜백을 호출합니다.
-  // 이렇게 하면 useEffect 의존성 배열에 함수를 추가하지 않아도
-  // stale closure 없이 안전하게 사용할 수 있습니다.
-  const onEscapeRef = useRef(onEscape);
-  useLayoutEffect(() => {
-    onEscapeRef.current = onEscape;
-  });
+  // Escape는 늘 최신 onEscape를 부르되, onEscape가 바뀐다고 effect(포커스 이동·리스너)를 다시 돌리지 않는다
+  const handleEscape = useEffectEvent(onEscape);
 
   useEffect(() => {
     if (!isActive) return;
@@ -42,7 +37,7 @@ export function useFocusTrap({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onEscapeRef.current();
+        handleEscape();
         return;
       }
 
