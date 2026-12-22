@@ -4,7 +4,17 @@
   gap: 8px;
   border-radius: var(--radius-sm);
   font-weight: 500;
-  transition: all var(--transition-normal);
+  transition:
+    background-color var(--transition-normal),
+    border-color var(--transition-normal),
+    color var(--transition-normal);
+}
+
+.button svg {
+  flex-shrink: 0;
+  transition:
+    color var(--transition-normal),
+    transform var(--transition-normal);
 }
 
 /* size */
@@ -36,6 +46,7 @@
 .primary {
   background: var(--accent);
   color: var(--background);
+  font-weight: 600;
 }
 
 /* secondary */
@@ -45,23 +56,24 @@
   border: 1px solid var(--border);
 }
 
-/* outline */
+/* outline: 투명 대신 배경색으로 채워 사원증이 버튼 뒤로 지나가도 글자가 읽힌다.
+   테두리는 Contact 링크 밑줄과 같은 색 */
 .outline {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
+  background: var(--background);
   color: var(--foreground);
-  border: 1px solid var(--border-strong);
+  border: 1px solid
+    color-mix(in srgb, var(--foreground-secondary) 60%, transparent);
 }
 
-/* 터치 기기는 탭한 버튼에 :hover가 남아 확대·amber가 붙어 있으므로 hover 가능한 기기에서만 */
+/* 터치 기기는 탭한 버튼에 :hover가 남아 amber가 붙어 있으므로 hover 가능한 기기에서만 */
 @media (hover: hover) {
-  .button:hover {
-    transform: scale(1.04);
-  }
-
   .primary:hover {
     background: var(--accent-hover);
     color: var(--background);
+  }
+
+  .primary:hover svg {
+    transform: translateX(2px);
   }
 
   .secondary:hover {
@@ -69,9 +81,27 @@
     color: var(--accent);
   }
 
+  /* 색을 지정하지 않으면 globals.css의 a:hover가 글자까지 amber로 바꾼다 */
   .outline:hover {
     border-color: var(--accent);
+    color: var(--foreground);
+  }
+
+  /* outline은 다운로드 버튼이라 Contact의 다운로드 링크처럼 아이콘이 아래로 움직인다 */
+  .outline:hover svg {
     color: var(--accent);
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button svg {
+    transition: none;
+  }
+
+  .primary:hover svg,
+  .outline:hover svg {
+    transform: none;
   }
 }
 

@@ -304,12 +304,12 @@
 
   /* 320px 폰(내용 폭 288px)에서 웹폰트가 뜨기 전 대체 글꼴로도 두 버튼이 한 줄에 들어가게 여백만 줄인다. 글자·아이콘 크기는 그대로 둔다.
      (0,1,1) 특이성으로 CtaButton의 .lg를 CSS 로드 순서와 무관하게 이긴다 */
-  .ctas {
-    gap: 6px;
-  }
-
   .ctas > a {
-    padding-inline: 8px;
+    /* 5px는 최소값이다. 화면이 넓어지면 남는 폭만큼 커져 여백이 늘고, 641px의 이력서 버튼 폭에서 멈춘다 */
+    flex: 1 1 auto;
+    justify-content: center;
+    max-width: 173px;
+    padding-inline: 5px;
     gap: 6px;
   }
 }

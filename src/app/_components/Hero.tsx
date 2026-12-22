@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Monitor, Download } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import CtaButton from "@/components/ui/CtaButton";
 import { heroNotes } from "@/app/_constants/heroNotes";
 import { resume } from "@/app/_constants/contact";
@@ -35,8 +35,8 @@ export default function Hero() {
             <HeroStats />
             <div className={styles.ctas}>
               <CtaButton as={Link} href="/projects" variant="primary" size="lg">
-                <Monitor size={16} aria-hidden="true" />
                 프로젝트 보기
+                <ArrowRight size={16} aria-hidden="true" />
               </CtaButton>
               <CtaButton
                 as="a"
@@ -45,8 +45,8 @@ export default function Hero() {
                 variant="outline"
                 size="lg"
               >
-                <Download size={16} aria-hidden="true" />
                 이력서 다운로드
+                <Download size={16} aria-hidden="true" />
               </CtaButton>
             </div>
           </div>
