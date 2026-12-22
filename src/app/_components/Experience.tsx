@@ -1,9 +1,8 @@
 import styles from "./Experience.module.css";
 import SectionHeader from "@/components/common/SectionHeader";
 import ExperienceList from "./ExperienceList";
+import { PRESENT } from "@/components/common/Period";
 import { categories } from "@/app/_constants/experiences";
-
-const PRESENT = "현재";
 
 function parseYearMonth(value: string): number {
   const [year, month = "01"] = value.trim().split(".");

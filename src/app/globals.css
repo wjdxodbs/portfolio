@@ -19,7 +19,6 @@
 
   /* ── Borders: structure (opaque) ── */
   --border: #242426;
-  --border-raised: #2c2c2e;
 
   /* ── Borders: hairline (white-alpha) ── */
   --border-subtle: rgba(255, 255, 255, 0.07);
@@ -66,8 +65,8 @@
   --container-width: 1200px;
   /* .container 밖에서 같은 폭을 다시 짜는 곳(Hero)도 좌우 정렬선을 맞추게 공유한다 */
   --container-padding: 24px;
-  /* 장부(Stack·Experience·Contact)의 분류 라벨 열과, 장부 안 모든 열 간격(라벨↔내용, 기간↔제목, 항목명↔값).
-     세 장부가 같은 선에 서도록 공유한다 */
+  /* 장부(Stack·Experience·Projects·Contact)의 분류 라벨 열과, 장부 안 모든 열 간격(라벨↔내용, 기간↔제목, 항목명↔값).
+     네 장부가 같은 선에 서도록 공유한다 */
   --ledger-label-col: 112px;
   --ledger-col-gap: 24px;
 
@@ -79,7 +78,6 @@
   --transition-loop: 2s ease;
 
   /* ── Badge Padding ── */
-  --badge-padding-sm: 3px 8px;
   --badge-padding-md: 4px 10px;
 
   /* ── Scale ── */

@@ -1,5 +1,6 @@
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
 
+// 배열 순서가 타입 안의 표시 순서. 개인은 Portfolio를 맨 위에 두고 그 아래 최신순
 export const projects: Project[] = [
   {
     id: "project-1",
@@ -7,12 +8,13 @@ export const projects: Project[] = [
     description: "위치 기반 음악 공유 서비스",
     period: "2024.04 - 2024.05",
     duration: "총 6주",
-    thumbnailUrl: "/throwng.png",
+    thumbnailUrl: "/throwng.webp",
     techStack: ["React", "Vite", "TypeScript", "Recoil", "SCSS"],
     type: "team",
     teamSize: "프론트엔드 3명, 백엔드 3명",
     role: "프론트엔드",
     achievements: ["SSAFY 자율 프로젝트 우수상 수상", "회원 수 211명"],
+    award: "SSAFY 자율 프로젝트 우수상",
     tasks: [
       {
         title: "사용자 위치 기반 음악 조회",
@@ -124,12 +126,13 @@ export const projects: Project[] = [
     description: "MZ세대 초보자를 위한 낚시 입문 서비스",
     period: "2023.12 - 2024.02",
     duration: "총 6주",
-    thumbnailUrl: "/fish.png",
+    thumbnailUrl: "/fish.webp",
     techStack: ["React", "Vite", "JavaScript", "Recoil", "SCSS"],
     type: "team",
     teamSize: "프론트엔드 3명, 백엔드 3명",
     role: "프론트엔드",
     achievements: ["SSAFY 공통 프로젝트 최우수상 수상"],
+    award: "SSAFY 공통 프로젝트 최우수상",
     tasks: [
       {
         title: "Teachable Machine을 이용해 약 50여 종의 물고기를 분류",
@@ -238,7 +241,7 @@ export const projects: Project[] = [
     description: "개인 포트폴리오 웹사이트 (현재 사이트)",
     period: "2025.11 - 현재",
     duration: "지속 개선 중",
-    thumbnailUrl: "/portfolio.png",
+    thumbnailUrl: "/portfolio.webp",
     techStack: ["Next.js", "TypeScript", "CSS"],
     type: "personal",
     teamSize: "프론트엔드 1명",
@@ -327,215 +330,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "project-4",
-    title: "CINEMA",
-    githubUrl: "https://github.com/wjdxodbs/cinema",
-    liveUrl: "https://wjdxodbs-cinema.vercel.app/",
-    description: "TMDB API 기반 영화/TV 탐색 서비스",
-    period: "2026.02 - 2026.02",
-    duration: "총 2주",
-    thumbnailUrl: "/cinema.png",
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "TanStack Query",
-      "Zustand",
-      "Tailwind CSS",
-      "shadcn/ui",
-    ],
-    type: "personal",
-    teamSize: "프론트엔드 1명",
-    role: "프론트엔드",
-    achievements: [],
-    overview: [
-      {
-        title: "콘텐츠 탐색",
-        details: [
-          "이번 주 트렌딩 영화/TV를 홈에서 빠르게 탐색할 수 있도록 구성",
-          "영화/TV 목록에서 장르 필터와 무한 스크롤을 통해 연속 탐색 경험 제공",
-        ],
-      },
-      {
-        title: "상세 정보 제공",
-        details: [
-          "영화/TV 상세 페이지에서 출연진, 예고편, 유사 콘텐츠를 함께 제공",
-          "검색 결과에서 영화/TV를 통합 조회해 콘텐츠 발견 동선을 단순화",
-        ],
-      },
-      {
-        title: "찜 목록 관리",
-        details: [
-          "찜 목록 추가/삭제 기능을 제공",
-          "새로고침 이후에도 사용자 선택 상태가 유지되도록 구성",
-        ],
-      },
-    ],
-    tasks: [
-      {
-        title: "TMDB API 키 보안 처리",
-        details: [
-          "TMDB API 키를 클라이언트에 노출하지 않기 위해 Route Handler를 통해 서버에서 프록시 호출하도록 구성했습니다.",
-          "API 키는 서버 전용(server-only) 모듈에서만 참조하도록 분리해, 클라이언트 접근 가능성을 차단했습니다.",
-        ],
-      },
-      {
-        title: "데이터 패칭 및 캐시 최적화",
-        details: [
-          "홈/목록 페이지에서 서버 프리패치와 클라이언트 하이드레이션을 적용해 초기 로딩 지연을 줄였습니다.",
-          "Next.js fetch 캐시와 TanStack Query 캐시 정책을 조합해 불필요한 API 호출을 줄였습니다.",
-        ],
-      },
-      {
-        title: "무한 스크롤 목록 로딩 구현",
-        details: [
-          "영화/TV 목록 데이터에 TanStack Query의 무한 쿼리 패턴을 적용해 페이지 단위 응답을 누적 렌더링하도록 구성했습니다.",
-          "Intersection Observer로 하단 진입 시점을 감지해 다음 페이지 요청을 트리거하고, 별도 클릭 없이 목록을 연속 탐색할 수 있도록 구성했습니다.",
-        ],
-      },
-      {
-        title: "shadcn/ui 기반 컴포넌트 구조화",
-        details: [
-          "shadcn/ui 컴포넌트를 요구사항에 맞게 조합해 UI 일관성과 재사용성을 높였습니다.",
-          "Tailwind의 mobile-first 기준으로 기본 스타일을 설계하고 브레이크포인트에서 점진 확장해 반응형 레이아웃을 구성했습니다.",
-        ],
-      },
-    ],
-    concerns: [
-      {
-        title: "보안과 개발 편의성의 균형",
-        details: [
-          "TMDB API를 클라이언트에서 직접 호출하면 구현 속도는 빠르지만, API 키 노출로 인한 오남용 위험이 있어 안정성이 떨어질 수 있었습니다.",
-          "초기 개발 비용이 늘더라도 Route Handler 중심 구조를 선택해 API 키 노출 가능성을 줄이고, 요청 흐름을 서버에서 통제할 수 있도록 설계했습니다.",
-        ],
-      },
-      {
-        title: "SSR/클라이언트 데이터 패칭 경계",
-        details: [
-          "모든 페이지를 클라이언트 패칭으로 처리하면 초기 로딩이 느려지고, 모든 페이지를 서버 렌더링으로 고정하면 상호작용 유연성이 낮아질 수 있었습니다.",
-          "페이지 성격에 맞춰 홈·목록은 서버 프리패치/하이드레이션을 적용하고, 검색·찜 목록은 클라이언트 중심으로 분리해 렌더링 전략의 균형을 맞췄습니다.",
-        ],
-      },
-    ],
-    retrospect: [
-      "서버 프리패치와 클라이언트 하이드레이션을 함께 적용할 때는 Query Key와 캐시 복원 범위를 먼저 맞춰야 중복 요청 없이 일관된 데이터 흐름을 유지할 수 있다는 점을 배웠습니다.",
-      "shadcn/ui를 처음 적용하며 화면별 커스터마이징을 하다 보니 스타일 편차가 생겼고, 이를 줄이기 위해 공통 컴포넌트 조합 기준을 정리했습니다. 이 과정을 통해 초기 기준 정리가 이후 UI 확장과 일관성 유지에 중요한 역할을 한다는 점을 배웠습니다.",
-    ],
-  },
-  {
-    id: "project-5",
-    title: "Fillit",
-    githubUrl: "https://github.com/wjdxodbs/fillit",
-    description:
-      "GitHub 잔디 형식으로 연도 진행률과 목표 달성률을 시각화하는 모바일 앱",
-    period: "2026.02 - 현재",
-    duration: "지속 개선 중",
-    thumbnailUrl: "/fillit.png",
-    techStack: ["React Native", "Expo", "TypeScript", "Zustand"],
-    type: "personal",
-    teamSize: "개인 프로젝트",
-    role: "프론트엔드",
-    achievements: [],
-    overview: [
-      {
-        title: "연도 잔디 그리드",
-        details: [
-          "1월 1일부터 오늘까지의 날짜를 GitHub 잔디 형식의 그리드로 시각화",
-          "연도 전체 대비 현재 날짜의 진행률을 퍼센트로 표시",
-        ],
-      },
-      {
-        title: "목표일 관리",
-        details: [
-          "제목·시작일·목표일로 목표를 등록·수정·삭제 및 상세 조회",
-          "목표 기간에 해당하는 잔디 그리드를 별도로 시각화하여 진행 상황 확인",
-        ],
-      },
-      {
-        title: "Android 홈 화면 위젯",
-        details: [
-          "현재 연도 진행률을 Android 홈 화면 위젯으로 제공",
-          "자정(KST) 기준으로 위젯이 자동 갱신되어 항상 최신 진행률 표시",
-        ],
-      },
-      {
-        title: "다크 테마",
-        details: ["시스템 설정에 따라 다크/라이트 테마를 자동 적용"],
-      },
-    ],
-    tasks: [
-      {
-        title: "연도 잔디 그리드 구현",
-        images: ["/projects/fillit/main-1.jpg"],
-        details: [
-          "자정 이후 화면 재진입 시 오늘 날짜를 갱신해 항상 정확한 진행률이 표시되도록 했습니다.",
-          "윤년 여부에 따라 365/366일을 분기 처리하고, useMemo와 React.memo로 불필요한 재렌더링을 방지했습니다.",
-        ],
-      },
-      {
-        title: "목표일 관리 구현",
-        images: [
-          "/projects/fillit/objective-1.jpg",
-          "/projects/fillit/objective-2.jpg",
-          "/projects/fillit/objective-3.jpg",
-        ],
-        details: [
-          "AsyncStorage로 목표 CRUD를 구현하고, useRef로 콜백 내 stale closure를 방지해 항상 최신 데이터를 참조하도록 했습니다.",
-          "기준일·목표일 유효성 검사로 잘못된 날짜 입력을 방지하고, 목표 기간을 잔디 그리드에 별도 시각화했습니다.",
-          "expo-notifications로 목표 등록·수정 시 알림을 자동 등록하고, 삭제 시 취소했습니다.",
-        ],
-      },
-      {
-        title: "Android 홈 화면 위젯 구현",
-        images: ["/projects/fillit/widget-1.jpg"],
-        details: [
-          "react-native-android-widget으로 연도 모드·목표 모드 두 가지 위젯을 구현했습니다.",
-          "자정(KST) 자동 갱신을 Kotlin BroadcastReceiver와 AlarmManager로 처리하고, 재부팅 후에도 알람이 복원되도록 했습니다.",
-          "딥링크 스킴으로 위젯 클릭 시 앱 내 해당 화면으로 이동하고, 목표 삭제 시 해당 위젯을 자동으로 연도 모드로 전환했습니다.",
-        ],
-      },
-      {
-        title: "테마 시스템 구현",
-        images: [
-          "/projects/fillit/theme-1.jpg",
-          "/projects/fillit/theme-2.jpg",
-          "/projects/fillit/theme-3.jpg",
-        ],
-        details: [
-          "Zustand persist 미들웨어와 AsyncStorage를 조합해 light·dark·system 세 가지 테마 모드를 전역 관리하고 선택값을 유지했습니다.",
-          "system 모드에서는 useColorScheme으로 OS 설정을 읽어 자동 적용하고, useTheme 훅으로 색상 토큰을 컴포넌트에 전달했습니다.",
-        ],
-      },
-    ],
-    concerns: [
-      {
-        title: "위젯 자정 자동 갱신",
-        details: [
-          "React Native에서 앱이 백그라운드 상태일 때 JS 코드 실행에 제약이 있어, 자정에 위젯을 자동 갱신하는 로직을 구현하기 어려웠습니다.",
-          "Kotlin BroadcastReceiver와 AlarmManager로 자정(KST) 알람을 등록하고, BOOT_COMPLETED 이벤트를 수신해 재부팅 후에도 알람이 복원되도록 해결했습니다.",
-        ],
-      },
-      {
-        title: "AsyncStorage 콜백의 stale closure",
-        details: [
-          "AsyncStorage 기반 CRUD 콜백 내부에서 오래된 state를 참조하는 stale closure 문제가 발생해, 목표 삭제·수정 후 목록이 올바르게 반영되지 않았습니다.",
-          "state와 동기화된 useRef로 콜백에서 항상 최신 데이터를 참조하도록 수정해 해결했습니다.",
-        ],
-      },
-      {
-        title: "Expo 환경에서 native Android 모듈 통합",
-        details: [
-          "react-native-android-widget은 AndroidManifest 수정 등 native 설정이 필요한데, Expo managed workflow에서는 이를 직접 편집할 수 없었습니다.",
-          "Expo config plugin을 직접 작성해 빌드 시 native 설정이 자동으로 주입되도록 해결했습니다.",
-        ],
-      },
-    ],
-    retrospect: [
-      "처음으로 React Native로 모바일 앱을 개발하며 웹과 다른 빌드 환경과 네이티브 모듈 통합 방식을 경험했습니다. JS 레이어만으로 해결할 수 없는 문제에서 플랫폼에 맞는 도구를 선택하는 것이 중요하다는 점을 배웠습니다.",
-      "네이티브 설정을 수동으로 관리하면 환경이 달라질 때 누락이 생기기 쉽다는 것을 느꼈습니다. config plugin으로 빌드 시 자동 주입하면서, 빌드 환경의 재현성을 코드로 보장하는 것이 더 안정적이라는 점을 배웠습니다.",
-      "직접 매일 사용하는 앱이다 보니 실사용 중 발견한 불편함을 바로 개선할 수 있었습니다. 사용자 입장에서 기능을 바라보는 시각이 설계 결정에 도움이 되었습니다.",
-    ],
-  },
-  {
     id: "project-6",
     title: "Craftkit",
     githubUrl: "https://github.com/wjdxodbs/craftkit",
@@ -543,7 +337,7 @@ export const projects: Project[] = [
     description: "가입 없이 브라우저에서 바로 쓰는 개발자용 웹 도구 모음",
     period: "2026.03 - 현재",
     duration: "지속 개선 중",
-    thumbnailUrl: "/craftkit.png",
+    thumbnailUrl: "/craftkit.webp",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
     type: "personal",
     teamSize: "개인 프로젝트",
@@ -668,6 +462,215 @@ export const projects: Project[] = [
       "서버 없이 클라이언트 단에서 이미지 처리를 완결하는 구조를 설계하면서, Canvas API와 Blob 기반 파일 처리에 대한 이해가 깊어졌습니다. 브라우저가 제공하는 API만으로도 충분히 유의미한 도구를 만들 수 있다는 점을 배웠습니다.",
       "이전 프로젝트에서 base64 변환 방식의 한계를 느끼고 이번에 URL.createObjectURL()을 적용해봤는데, 변환 없이 Blob을 직접 다운로드 링크로 연결할 수 있어 더 간결했습니다.",
       "OKLCH 변환을 직접 구현하면서 색상 공간의 동작 원리를 코드 수준에서 이해하게 됐습니다. CSS에서 색상을 다루는 것과 실제로 색상 공간 간 변환이 어떻게 이루어지는지는 다른 문제였고, 감마 인코딩·행렬 변환·극좌표 변환을 직접 다루면서 그 차이를 체감했습니다.",
+    ],
+  },
+  {
+    id: "project-5",
+    title: "Fillit",
+    githubUrl: "https://github.com/wjdxodbs/fillit",
+    description:
+      "GitHub 잔디 형식으로 연도 진행률과 목표 달성률을 시각화하는 모바일 앱",
+    period: "2026.02 - 현재",
+    duration: "지속 개선 중",
+    thumbnailUrl: "/fillit.webp",
+    techStack: ["React Native", "Expo", "TypeScript", "Zustand"],
+    type: "personal",
+    teamSize: "개인 프로젝트",
+    role: "프론트엔드",
+    achievements: [],
+    overview: [
+      {
+        title: "연도 잔디 그리드",
+        details: [
+          "1월 1일부터 오늘까지의 날짜를 GitHub 잔디 형식의 그리드로 시각화",
+          "연도 전체 대비 현재 날짜의 진행률을 퍼센트로 표시",
+        ],
+      },
+      {
+        title: "목표일 관리",
+        details: [
+          "제목·시작일·목표일로 목표를 등록·수정·삭제 및 상세 조회",
+          "목표 기간에 해당하는 잔디 그리드를 별도로 시각화하여 진행 상황 확인",
+        ],
+      },
+      {
+        title: "Android 홈 화면 위젯",
+        details: [
+          "현재 연도 진행률을 Android 홈 화면 위젯으로 제공",
+          "자정(KST) 기준으로 위젯이 자동 갱신되어 항상 최신 진행률 표시",
+        ],
+      },
+      {
+        title: "다크 테마",
+        details: ["시스템 설정에 따라 다크/라이트 테마를 자동 적용"],
+      },
+    ],
+    tasks: [
+      {
+        title: "연도 잔디 그리드 구현",
+        images: ["/projects/fillit/main-1.jpg"],
+        details: [
+          "자정 이후 화면 재진입 시 오늘 날짜를 갱신해 항상 정확한 진행률이 표시되도록 했습니다.",
+          "윤년 여부에 따라 365/366일을 분기 처리하고, useMemo와 React.memo로 불필요한 재렌더링을 방지했습니다.",
+        ],
+      },
+      {
+        title: "목표일 관리 구현",
+        images: [
+          "/projects/fillit/objective-1.jpg",
+          "/projects/fillit/objective-2.jpg",
+          "/projects/fillit/objective-3.jpg",
+        ],
+        details: [
+          "AsyncStorage로 목표 CRUD를 구현하고, useRef로 콜백 내 stale closure를 방지해 항상 최신 데이터를 참조하도록 했습니다.",
+          "기준일·목표일 유효성 검사로 잘못된 날짜 입력을 방지하고, 목표 기간을 잔디 그리드에 별도 시각화했습니다.",
+          "expo-notifications로 목표 등록·수정 시 알림을 자동 등록하고, 삭제 시 취소했습니다.",
+        ],
+      },
+      {
+        title: "Android 홈 화면 위젯 구현",
+        images: ["/projects/fillit/widget-1.jpg"],
+        details: [
+          "react-native-android-widget으로 연도 모드·목표 모드 두 가지 위젯을 구현했습니다.",
+          "자정(KST) 자동 갱신을 Kotlin BroadcastReceiver와 AlarmManager로 처리하고, 재부팅 후에도 알람이 복원되도록 했습니다.",
+          "딥링크 스킴으로 위젯 클릭 시 앱 내 해당 화면으로 이동하고, 목표 삭제 시 해당 위젯을 자동으로 연도 모드로 전환했습니다.",
+        ],
+      },
+      {
+        title: "테마 시스템 구현",
+        images: [
+          "/projects/fillit/theme-1.jpg",
+          "/projects/fillit/theme-2.jpg",
+          "/projects/fillit/theme-3.jpg",
+        ],
+        details: [
+          "Zustand persist 미들웨어와 AsyncStorage를 조합해 light·dark·system 세 가지 테마 모드를 전역 관리하고 선택값을 유지했습니다.",
+          "system 모드에서는 useColorScheme으로 OS 설정을 읽어 자동 적용하고, useTheme 훅으로 색상 토큰을 컴포넌트에 전달했습니다.",
+        ],
+      },
+    ],
+    concerns: [
+      {
+        title: "위젯 자정 자동 갱신",
+        details: [
+          "React Native에서 앱이 백그라운드 상태일 때 JS 코드 실행에 제약이 있어, 자정에 위젯을 자동 갱신하는 로직을 구현하기 어려웠습니다.",
+          "Kotlin BroadcastReceiver와 AlarmManager로 자정(KST) 알람을 등록하고, BOOT_COMPLETED 이벤트를 수신해 재부팅 후에도 알람이 복원되도록 해결했습니다.",
+        ],
+      },
+      {
+        title: "AsyncStorage 콜백의 stale closure",
+        details: [
+          "AsyncStorage 기반 CRUD 콜백 내부에서 오래된 state를 참조하는 stale closure 문제가 발생해, 목표 삭제·수정 후 목록이 올바르게 반영되지 않았습니다.",
+          "state와 동기화된 useRef로 콜백에서 항상 최신 데이터를 참조하도록 수정해 해결했습니다.",
+        ],
+      },
+      {
+        title: "Expo 환경에서 native Android 모듈 통합",
+        details: [
+          "react-native-android-widget은 AndroidManifest 수정 등 native 설정이 필요한데, Expo managed workflow에서는 이를 직접 편집할 수 없었습니다.",
+          "Expo config plugin을 직접 작성해 빌드 시 native 설정이 자동으로 주입되도록 해결했습니다.",
+        ],
+      },
+    ],
+    retrospect: [
+      "처음으로 React Native로 모바일 앱을 개발하며 웹과 다른 빌드 환경과 네이티브 모듈 통합 방식을 경험했습니다. JS 레이어만으로 해결할 수 없는 문제에서 플랫폼에 맞는 도구를 선택하는 것이 중요하다는 점을 배웠습니다.",
+      "네이티브 설정을 수동으로 관리하면 환경이 달라질 때 누락이 생기기 쉽다는 것을 느꼈습니다. config plugin으로 빌드 시 자동 주입하면서, 빌드 환경의 재현성을 코드로 보장하는 것이 더 안정적이라는 점을 배웠습니다.",
+      "직접 매일 사용하는 앱이다 보니 실사용 중 발견한 불편함을 바로 개선할 수 있었습니다. 사용자 입장에서 기능을 바라보는 시각이 설계 결정에 도움이 되었습니다.",
+    ],
+  },
+  {
+    id: "project-4",
+    title: "CINEMA",
+    githubUrl: "https://github.com/wjdxodbs/cinema",
+    liveUrl: "https://wjdxodbs-cinema.vercel.app/",
+    description: "TMDB API 기반 영화/TV 탐색 서비스",
+    period: "2026.02 - 2026.02",
+    duration: "총 2주",
+    thumbnailUrl: "/cinema.webp",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "TanStack Query",
+      "Zustand",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    type: "personal",
+    teamSize: "프론트엔드 1명",
+    role: "프론트엔드",
+    achievements: [],
+    overview: [
+      {
+        title: "콘텐츠 탐색",
+        details: [
+          "이번 주 트렌딩 영화/TV를 홈에서 빠르게 탐색할 수 있도록 구성",
+          "영화/TV 목록에서 장르 필터와 무한 스크롤을 통해 연속 탐색 경험 제공",
+        ],
+      },
+      {
+        title: "상세 정보 제공",
+        details: [
+          "영화/TV 상세 페이지에서 출연진, 예고편, 유사 콘텐츠를 함께 제공",
+          "검색 결과에서 영화/TV를 통합 조회해 콘텐츠 발견 동선을 단순화",
+        ],
+      },
+      {
+        title: "찜 목록 관리",
+        details: [
+          "찜 목록 추가/삭제 기능을 제공",
+          "새로고침 이후에도 사용자 선택 상태가 유지되도록 구성",
+        ],
+      },
+    ],
+    tasks: [
+      {
+        title: "TMDB API 키 보안 처리",
+        details: [
+          "TMDB API 키를 클라이언트에 노출하지 않기 위해 Route Handler를 통해 서버에서 프록시 호출하도록 구성했습니다.",
+          "API 키는 서버 전용(server-only) 모듈에서만 참조하도록 분리해, 클라이언트 접근 가능성을 차단했습니다.",
+        ],
+      },
+      {
+        title: "데이터 패칭 및 캐시 최적화",
+        details: [
+          "홈/목록 페이지에서 서버 프리패치와 클라이언트 하이드레이션을 적용해 초기 로딩 지연을 줄였습니다.",
+          "Next.js fetch 캐시와 TanStack Query 캐시 정책을 조합해 불필요한 API 호출을 줄였습니다.",
+        ],
+      },
+      {
+        title: "무한 스크롤 목록 로딩 구현",
+        details: [
+          "영화/TV 목록 데이터에 TanStack Query의 무한 쿼리 패턴을 적용해 페이지 단위 응답을 누적 렌더링하도록 구성했습니다.",
+          "Intersection Observer로 하단 진입 시점을 감지해 다음 페이지 요청을 트리거하고, 별도 클릭 없이 목록을 연속 탐색할 수 있도록 구성했습니다.",
+        ],
+      },
+      {
+        title: "shadcn/ui 기반 컴포넌트 구조화",
+        details: [
+          "shadcn/ui 컴포넌트를 요구사항에 맞게 조합해 UI 일관성과 재사용성을 높였습니다.",
+          "Tailwind의 mobile-first 기준으로 기본 스타일을 설계하고 브레이크포인트에서 점진 확장해 반응형 레이아웃을 구성했습니다.",
+        ],
+      },
+    ],
+    concerns: [
+      {
+        title: "보안과 개발 편의성의 균형",
+        details: [
+          "TMDB API를 클라이언트에서 직접 호출하면 구현 속도는 빠르지만, API 키 노출로 인한 오남용 위험이 있어 안정성이 떨어질 수 있었습니다.",
+          "초기 개발 비용이 늘더라도 Route Handler 중심 구조를 선택해 API 키 노출 가능성을 줄이고, 요청 흐름을 서버에서 통제할 수 있도록 설계했습니다.",
+        ],
+      },
+      {
+        title: "SSR/클라이언트 데이터 패칭 경계",
+        details: [
+          "모든 페이지를 클라이언트 패칭으로 처리하면 초기 로딩이 느려지고, 모든 페이지를 서버 렌더링으로 고정하면 상호작용 유연성이 낮아질 수 있었습니다.",
+          "페이지 성격에 맞춰 홈·목록은 서버 프리패치/하이드레이션을 적용하고, 검색·찜 목록은 클라이언트 중심으로 분리해 렌더링 전략의 균형을 맞췄습니다.",
+        ],
+      },
+    ],
+    retrospect: [
+      "서버 프리패치와 클라이언트 하이드레이션을 함께 적용할 때는 Query Key와 캐시 복원 범위를 먼저 맞춰야 중복 요청 없이 일관된 데이터 흐름을 유지할 수 있다는 점을 배웠습니다.",
+      "shadcn/ui를 처음 적용하며 화면별 커스터마이징을 하다 보니 스타일 편차가 생겼고, 이를 줄이기 위해 공통 컴포넌트 조합 기준을 정리했습니다. 이 과정을 통해 초기 기준 정리가 이후 UI 확장과 일관성 유지에 중요한 역할을 한다는 점을 배웠습니다.",
     ],
   },
 ];

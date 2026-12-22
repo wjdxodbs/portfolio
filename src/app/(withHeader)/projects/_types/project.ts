@@ -20,6 +20,8 @@ export interface Project {
   teamSize: string;
   role: string;
   achievements: string[];
+  /** 목록에서 제목 옆에 보이는 수상 이름 */
+  award?: string;
   overview: OverviewItem[];
   tasks: OverviewItem[];
   concerns: OverviewItem[];

@@ -1,0 +1,246 @@
+/* 홈 Experience와 같은 문법의 장부 [타입 | 로고 | 제목·설명·스택 | 기간].
+   행·라벨·기간·스택 규칙은 Ledger.module.css 공통 */
+.group {
+  composes: group from "../../../../components/common/Ledger.module.css";
+}
+
+.group:first-child {
+  padding-top: 0;
+}
+
+.groupLabel {
+  composes: groupLabel from "../../../../components/common/Ledger.module.css";
+}
+
+.item {
+  padding: 20px 0;
+}
+
+/* 그룹 경계가 행 경계보다 넓게 보이도록 양 끝 행에 홈 장부 행(12px, 768 이하 10px)과 같은 여백을 남긴다 */
+.item:first-child {
+  padding-top: 12px;
+}
+
+.item:last-child {
+  padding-bottom: 12px;
+}
+
+.group:first-child .item:first-child {
+  padding-top: 0;
+}
+
+.item + .item {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* 로고 열은 Experience의 기간 열과 같은 폭(168px, 1024 이하 148px)이라 제목이 홈과 같은 선에서 시작한다 */
+.project {
+  position: relative;
+  display: grid;
+  grid-template:
+    "thumb text period" auto
+    "thumb stack arrow" 1fr / 168px 1fr auto;
+  column-gap: var(--ledger-col-gap);
+}
+
+.thumb {
+  grid-area: thumb;
+  position: relative;
+  align-self: start;
+  aspect-ratio: 16 / 10;
+  background: var(--background-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  /* hover 테두리(2px). border를 두껍게 하면 로고 크기가 변해서 그 위에 outline으로 겹친다 */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color var(--transition-normal);
+}
+
+/* 가로로 긴 로고는 폭, 정사각 로고는 높이에서 멈춰 크기가 비슷해 보인다 */
+.image {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 84%;
+  max-height: 60%;
+  border-radius: var(--radius-sm);
+}
+
+/* 제목 기준선이 곧 행의 기준선이라 왼쪽 타입 라벨과 오른쪽 기간이 제목에 맞는다 */
+.text,
+.project .period {
+  align-self: baseline;
+}
+
+.text {
+  grid-area: text;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground-bright);
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  /* Shift+Tab으로 올라갈 때 제목이 고정 헤더에 가려지지 않게 한다 */
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+/* 버튼은 제목이지만 로고부터 기간까지 전체가 눌리고, 포커스 링도 전체를 두른다 */
+.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.title:focus-visible {
+  outline: none;
+}
+
+.title:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 아이콘이 아니라 글자가 제목과 기준선을 맞춘다 */
+.award {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.875rem;
+  word-break: keep-all;
+}
+
+.award svg {
+  flex-shrink: 0;
+  /* 수상명이 두 줄이 되어도 첫 줄에 붙는다 */
+  align-self: flex-start;
+  margin-top: 3px;
+  color: var(--foreground-secondary);
+}
+
+.description {
+  composes: description from "../../../../components/common/Ledger.module.css";
+}
+
+.period {
+  composes: period from "../../../../components/common/Ledger.module.css";
+  grid-area: period;
+  text-align: right;
+}
+
+.stack {
+  composes: stack from "../../../../components/common/Ledger.module.css";
+  grid-area: stack;
+  align-self: start;
+}
+
+.arrow {
+  grid-area: arrow;
+  justify-self: end;
+  /* 위는 스택 줄과 같게, 오른쪽은 아이콘 안쪽 여백만큼 내어 화살표 끝을 기간 끝에 맞춘다 */
+  margin: 8px -6px 0 0;
+  color: var(--foreground-secondary);
+  transition:
+    color var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+@media (hover: hover) {
+  .project:hover .thumb {
+    outline-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .project:hover .arrow {
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .project {
+    grid-template-columns: 148px 1fr auto;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 기간을 설명 아래로 옮기고 화살표만 오른쪽에 남긴다 */
+  .project {
+    grid-template:
+      "thumb text arrow" auto
+      "thumb period arrow" auto
+      "thumb stack arrow" 1fr / 148px 1fr auto;
+  }
+
+  .project .period {
+    margin-top: 2px;
+    text-align: left;
+  }
+
+  .arrow {
+    align-self: center;
+    margin-top: 0;
+  }
+
+  .item {
+    padding: 16px 0;
+  }
+
+  /* 라벨 아래 4px(Ledger)에 더해 라벨→첫 항목 간격을 홈 장부(10px)와 같게 */
+  .item:first-child,
+  .group:first-child .item:first-child {
+    padding-top: 10px;
+  }
+
+  .item:last-child {
+    padding-bottom: 10px;
+  }
+}
+
+/* 폰: 글자 폭이 좁아 스택은 로고 아래 전체 폭으로 내린다 */
+@media (max-width: 640px) {
+  .project {
+    grid-template:
+      "thumb text arrow" auto
+      "thumb period arrow" 1fr
+      "stack stack stack" auto / 104px 1fr auto;
+  }
+
+  /* 글자 폭이 아주 좁으면(확대 400% 등) 기간을 줄바꿈해 행이 밀리지 않게 한다 */
+  .project .period {
+    white-space: normal;
+  }
+
+  /* 칸이 좁아 정사각 로고가 작아지지 않게 높이를 늘린다 */
+  .thumb {
+    aspect-ratio: 4 / 3;
+  }
+
+  .title {
+    font-size: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .arrow {
+    transition: none;
+  }
+
+  .project:hover .arrow {
+    transform: none;
+  }
+}

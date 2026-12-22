@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProjectCardGrid from "./_components/ProjectCardGrid";
+import ProjectList from "./_components/ProjectList";
 import SectionHeader from "@/components/common/SectionHeader";
 import { OG_IMAGE, SITE_URL } from "@/app/_constants/site";
 
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
       <div className="container">
         <SectionHeader label="Projects" as="h1" />
 
-        <ProjectCardGrid />
+        <ProjectList />
       </div>
     </div>
   );

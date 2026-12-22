@@ -1,32 +1,12 @@
+import Period from "@/components/common/Period";
 import type { CategoryData, ExperienceItem } from "@/app/_types/experience";
 import styles from "./ExperienceList.module.css";
-
-const toDateTime = (date: string) => date.trim().replace(".", "-");
-
-// 데이터는 "YYYY.MM - YYYY.MM"(정렬이 이 형식에 의존), 화면에는 "—"로 표시
-function Period({ period }: { period: string }) {
-  const [start, end] = period.split(" - ");
-  if (!end) {
-    return (
-      <time className={styles.period} dateTime={toDateTime(start)}>
-        {start}
-      </time>
-    );
-  }
-  return (
-    <span className={styles.period}>
-      <time dateTime={toDateTime(start)}>{start}</time>
-      {" — "}
-      <time dateTime={toDateTime(end)}>{end}</time>
-    </span>
-  );
-}
 
 function Company({ item }: { item: ExperienceItem }) {
   return (
     <>
       <div className={styles.company}>
-        <Period period={item.period} />
+        <Period period={item.period} className={styles.period} />
         <div>
           <span className={styles.name}>{item.title}</span>{" "}
           {item.sub && <span className={styles.role}>{item.sub}</span>}
@@ -36,7 +16,7 @@ function Company({ item }: { item: ExperienceItem }) {
         <ol className={styles.projects}>
           {item.projects.map((project) => (
             <li key={project.title} className={styles.project}>
-              <Period period={project.period} />
+              <Period period={project.period} className={styles.period} />
               <div>
                 <h4 className={styles.projectTitle}>{project.title}</h4>
                 <p className={styles.description}>{project.description}</p>
@@ -58,7 +38,7 @@ function Company({ item }: { item: ExperienceItem }) {
 function Row({ item }: { item: ExperienceItem }) {
   return (
     <li className={styles.row}>
-      <Period period={item.period} />
+      <Period period={item.period} className={styles.period} />
       <div className={styles.line}>
         <span className={styles.name}>{item.title}</span>
         {item.organization && (

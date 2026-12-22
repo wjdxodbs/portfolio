@@ -1,13 +1,8 @@
 /* 장부: [분류 | 기간 | 이름 · 부가 | 기관]. 장부 위 가로선은 SectionHeader 선이 대신한다.
    자손 선택자(.row .name 등)가 많아 장부 클래스는 이 모듈 하나에 둔다 */
 
-/* 기간 래퍼. 날짜 하나는 <time> 자체에, 범위는 <time> 두 개를 감싼 span에 붙는다 */
 .period {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--foreground-secondary);
-  white-space: nowrap;
+  composes: period from "../../components/common/Ledger.module.css";
 }
 
 /* 행·라벨 규칙은 Ledger.module.css 공통. 라벨이 첫 항목(회사명·행 이름) 기준선에 맞아 회사명 크기가 폭마다 달라도 맞는다 */
@@ -115,35 +110,11 @@
 }
 
 .description {
-  max-width: 62ch;
-  margin-top: 6px;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--foreground-secondary);
-  word-break: keep-all;
-  text-wrap: pretty;
+  composes: description from "../../components/common/Ledger.module.css";
 }
 
-/* JSX는 <li> 사이 공백이 없어 inline이면 한 덩어리로 붙는다. flex-wrap으로 항목 사이에서 줄바꿈 */
 .stack {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.5em;
-  margin-top: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--foreground-secondary);
-}
-
-/* 구분점은 앞 항목 뒤에 붙여 새 줄이 점으로 시작하지 않게 한다. 대체 텍스트 ""로 스크린리더는 읽지 않는다 */
-.stack li {
-  white-space: nowrap;
-}
-
-.stack li:not(:last-child)::after {
-  content: "·";
-  content: "·" / "";
-  margin-left: 0.5em;
+  composes: stack from "../../components/common/Ledger.module.css";
 }
 
 @media (max-width: 1024px) {

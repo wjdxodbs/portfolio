@@ -5,47 +5,29 @@ import styles from "./TechBadge.module.css";
 
 interface TechBadgeProps {
   techStack: TechName[];
-  variant?: "icon" | "chip";
 }
 
-export default function TechBadge({
-  techStack,
-  variant = "icon",
-}: TechBadgeProps) {
+export default function TechBadge({ techStack }: TechBadgeProps) {
   return (
-    <ul className={`${styles.techStack} ${styles[variant]}`}>
+    <ul className={styles.techStack}>
       {techStack.map((tech) => {
         const icon = getTechIcon(tech);
-        const iconContent = icon.iconUrl ? (
-          <Image
-            src={icon.iconUrl}
-            alt=""
-            width={16}
-            height={16}
-            className={styles.techIcon}
-          />
-        ) : (
-          <span className={styles.fallback}>{icon.abbr ?? tech[0]}</span>
-        );
         return (
           <li key={tech} className={styles.techItem} aria-label={tech}>
-            {variant === "icon" ? (
-              <div className={styles.iconWrapper} aria-hidden="true">
-                {iconContent}
-              </div>
+            {icon.iconUrl ? (
+              <Image
+                src={icon.iconUrl}
+                alt=""
+                width={16}
+                height={16}
+                className={styles.techIcon}
+              />
             ) : (
-              iconContent
+              <span className={styles.fallback}>{icon.abbr ?? tech[0]}</span>
             )}
-            {variant === "chip" && (
-              <span className={styles.label} aria-hidden="true">
-                {tech}
-              </span>
-            )}
-            {variant === "icon" && (
-              <span className={styles.tooltip} aria-hidden="true">
-                {tech}
-              </span>
-            )}
+            <span className={styles.label} aria-hidden="true">
+              {tech}
+            </span>
           </li>
         );
       })}

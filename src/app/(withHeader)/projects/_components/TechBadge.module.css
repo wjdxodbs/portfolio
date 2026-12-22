@@ -11,94 +11,7 @@
   object-fit: contain;
 }
 
-/* ── variant: icon ── */
-
-.icon .techItem {
-  position: relative;
-  display: inline-flex;
-}
-
-.icon .iconWrapper {
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--background-tertiary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition:
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
-}
-
-.icon .techItem:hover .iconWrapper {
-  border-color: var(--border-raised);
-  transform: scale(var(--scale-md));
-}
-
-.icon .fallback {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--foreground-secondary);
-}
-
-.icon .tooltip {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  translate: -50% 4px;
-  background: var(--background-tertiary);
-  border: 1px solid var(--border-raised);
-  color: var(--foreground);
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: var(--badge-padding-sm);
-  border-radius: var(--radius-sm);
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity var(--transition-fast),
-    visibility var(--transition-fast),
-    translate var(--transition-fast);
-  z-index: 10;
-}
-
-.icon .tooltip::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  translate: -50%;
-  border: 5px solid transparent;
-  border-top-color: var(--border-raised);
-}
-
-.icon .techItem:focus-within .tooltip {
-  opacity: 1;
-  visibility: visible;
-  translate: -50% 0;
-}
-
-@media (hover: hover) {
-  .icon .techItem:hover .tooltip {
-    opacity: 1;
-    visibility: visible;
-    translate: -50% 0;
-  }
-}
-
-@media (max-width: 768px) {
-  .icon .tooltip {
-    display: none;
-  }
-}
-
-/* ── variant: chip ── */
-
-.chip .techItem {
+.techItem {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -108,13 +21,13 @@
   border-radius: var(--radius-sm);
 }
 
-.chip .fallback {
+.fallback {
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--foreground-secondary);
 }
 
-.chip .label {
+.label {
   font-size: 0.9rem;
   color: var(--foreground-secondary);
   font-weight: 500;

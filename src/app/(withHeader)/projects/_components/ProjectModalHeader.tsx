@@ -52,7 +52,7 @@ export default function ProjectModalHeader({ project }: ProjectModalHeaderProps)
         )}
       </div>
       <p className={styles.description}>{project.description}</p>
-      <TechBadge techStack={project.techStack} variant="chip" />
+      <TechBadge techStack={project.techStack} />
     </div>
   );
 }
