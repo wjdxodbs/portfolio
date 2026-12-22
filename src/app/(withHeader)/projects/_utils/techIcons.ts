@@ -49,6 +49,9 @@ const TECH_ICONS = {
     iconUrl:
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
   },
+  "Three.js": {
+    iconUrl: "/icons/threejs.svg",
+  },
   "React Native": {
     iconUrl:
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
