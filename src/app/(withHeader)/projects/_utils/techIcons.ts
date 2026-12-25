@@ -60,6 +60,9 @@ const TECH_ICONS = {
     iconUrl:
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
   },
+  "React Native Skia": {
+    iconUrl: "/icons/skia.svg",
+  },
 };
 
 export type TechName = keyof typeof TECH_ICONS;

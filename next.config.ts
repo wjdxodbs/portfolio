@@ -3,6 +3,8 @@ import { resume } from "./src/app/_constants/contact";
 
 const nextConfig: NextConfig = {
   images: {
+    // Vercel 이미지 최적화는 무료 한도를 넘으면 402를 반환해 이미지가 보이지 않는다
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
