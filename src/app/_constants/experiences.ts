@@ -22,7 +22,7 @@ export const categories: CategoryData[] = [
             title: "표시심의시스템 유지보수·기능 개발",
             period: "2024.10 - 2025.06",
             description:
-              "OCR 좌표를 이미지 위에 겹쳐 보여 주는 SVG 뷰어와 포장지 버전 비교 기능을 설계하고 구현해, 실무자가 눈으로 찾던 내용을 화면에서 바로 볼 수 있게 했습니다. 사용하던 Node.js 버전이 지원 종료(EOL)되자 새 버전과 호환되지 않는 라이브러리를 찾아 업그레이드하고, 주요 기능을 직접 점검해 정상 동작을 확인했습니다.",
+              "OCR 좌표를 이미지 위에 겹쳐 보여 주는 SVG 뷰어와 포장지 버전 비교 기능을 설계하고 구현해, 실무자가 눈으로 찾던 내용을 화면에서 바로 볼 수 있게 했습니다. 사용하던 Node.js 버전의 지원 종료(EOL)를 앞두고 새 버전과 호환되지 않는 라이브러리를 찾아 업그레이드하고, 주요 기능을 직접 점검해 정상 동작을 확인했습니다.",
             stack: ["Next.js(Pages Router)", "TypeScript", "Recoil", "MUI"],
           },
           {
@@ -33,6 +33,7 @@ export const categories: CategoryData[] = [
             stack: [
               "Next.js(App Router)",
               "TypeScript",
+              "TanStack Query",
               "Zustand",
               "Tailwind CSS",
             ],
