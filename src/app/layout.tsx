@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_KR, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { OG_IMAGE, SITE_URL } from "@/app/_constants/site";
+import { OG_IMAGE, OG_SITE, SITE_URL } from "@/app/_constants/site";
 
 const ibmPlexSansKR = IBM_Plex_Sans_KR({
   subsets: ["latin"],
@@ -43,20 +43,14 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
+    ...OG_SITE,
     title: "정태윤 | Frontend Developer Portfolio",
     description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
     url: SITE_URL,
-    siteName: "정태윤 포트폴리오",
-    locale: "ko_KR",
-    type: "website",
     images: [OG_IMAGE],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "정태윤 | Frontend Developer Portfolio",
-    description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
-    images: [OG_IMAGE.url],
-  },
+  // 제목·설명·이미지를 여기 적으면 모든 페이지가 홈 값을 물려받는다. 비워 두면 Next가 각 페이지의 openGraph로 채운다
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -71,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0e0e0f",
 };
 
 export default function RootLayout({

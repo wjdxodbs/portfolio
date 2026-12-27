@@ -4,13 +4,14 @@ import type { Metadata } from "next";
 import CopyButton from "./_components/CopyButton";
 import { ArrowUpRight, Download } from "lucide-react";
 import SectionHeader from "@/components/common/SectionHeader";
-import { OG_IMAGE, SITE_URL } from "@/app/_constants/site";
+import { OG_IMAGE, OG_SITE, SITE_URL } from "@/app/_constants/site";
 
 export const metadata: Metadata = {
   title: "Contact | 정태윤 포트폴리오",
   description: "프론트엔드 개발자 정태윤의 연락처와 이력서를 안내합니다.",
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
+    ...OG_SITE,
     title: "Contact | 정태윤 포트폴리오",
     description: "프론트엔드 개발자 정태윤의 연락처와 이력서를 안내합니다.",
     url: `${SITE_URL}/contact`,
