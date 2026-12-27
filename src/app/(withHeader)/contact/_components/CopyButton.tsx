@@ -13,7 +13,7 @@ interface CopyButtonProps {
 
 const STATUS_MESSAGE = {
   copied: "복사됨!",
-  failed: "복사 실패",
+  failed: "직접 복사해 주세요",
 } as const;
 
 export default function CopyButton({ value, label }: CopyButtonProps) {

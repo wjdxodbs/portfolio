@@ -30,7 +30,7 @@ export default function Hero() {
             </h1>
             <p className={styles.lead}>
               겪은 버그는 작업 규칙으로 남겨, 같은 실수를 반복하지 않게 하는{" "}
-              <span className={styles.nowrap}>프론트엔드 개발자입니다.</span>
+              <span className={styles.phrase}>프론트엔드 개발자입니다.</span>
             </p>
             <HeroStats />
             <div className={styles.ctas}>

@@ -15,7 +15,6 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--accent);
-  word-break: keep-all;
 }
 
 /* 기간 래퍼. 날짜 하나는 <time> 자체에, 범위는 <time> 두 개를 감싼 span에 붙는다 */
@@ -29,12 +28,11 @@
 }
 
 .description {
-  max-width: 62ch;
+  max-width: 56ch;
   margin-top: 6px;
   font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--foreground-secondary);
-  word-break: keep-all;
   text-wrap: pretty;
 }
 
@@ -50,10 +48,6 @@
 }
 
 /* 구분점은 앞 항목 뒤에 붙여 새 줄이 점으로 시작하지 않게 한다. 대체 텍스트 ""로 스크린리더는 읽지 않는다 */
-.stack li {
-  white-space: nowrap;
-}
-
 .stack li:not(:last-child)::after {
   content: "·";
   content: "·" / "";

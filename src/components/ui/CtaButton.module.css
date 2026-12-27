@@ -5,16 +5,16 @@
   border-radius: var(--radius-sm);
   font-weight: 500;
   transition:
-    background-color var(--transition-normal),
-    border-color var(--transition-normal),
-    color var(--transition-normal);
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .button svg {
   flex-shrink: 0;
   transition:
-    color var(--transition-normal),
-    transform var(--transition-normal);
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 /* size */
@@ -26,7 +26,7 @@
 
 .md {
   padding: 11px 22px;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   gap: 7px;
 }
 
@@ -92,6 +92,19 @@
     color: var(--accent);
     transform: translateY(2px);
   }
+}
+
+/* 눌림 표시. 터치에서도 보이게 hover 블록 밖에, 마우스에서 hover를 이기게 그 뒤에 둔다 */
+.primary:active {
+  background: color-mix(in srgb, var(--accent-hover) 85%, var(--background));
+}
+
+.secondary:active {
+  background: var(--background-tertiary);
+}
+
+.outline:active {
+  background: var(--background-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -16,7 +16,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 10.5rem 1fr;
   column-gap: var(--ledger-col-gap);
   align-items: baseline;
   padding: 12px 0;
@@ -36,7 +36,6 @@
 .name {
   font-weight: 600;
   color: var(--foreground-bright);
-  word-break: keep-all;
 }
 
 .sub {
@@ -61,7 +60,7 @@
 
 .company {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 10.5rem 1fr;
   column-gap: var(--ledger-col-gap);
   align-items: baseline;
 }
@@ -83,7 +82,7 @@
 
 .project {
   display: grid;
-  grid-template-columns: 168px 1fr;
+  grid-template-columns: 10.5rem 1fr;
   column-gap: var(--ledger-col-gap);
   /* 기간을 제목 첫 줄과 같은 기준선에 둔다 */
   align-items: baseline;
@@ -92,7 +91,7 @@
 }
 
 .project .period {
-  transition: color var(--transition-normal);
+  transition: color var(--transition-fast);
 }
 
 /* 링크가 아니므로 밑줄 대신 읽고 있는 행의 기간만 밝힌다. 터치에서 탭한 뒤 밝게 남지 않도록 hover 기기만 */
@@ -106,7 +105,6 @@
   font-size: 1rem;
   font-weight: 600;
   color: var(--foreground-bright);
-  word-break: keep-all;
 }
 
 .description {
@@ -121,7 +119,7 @@
   .row,
   .company,
   .project {
-    grid-template-columns: 148px 1fr;
+    grid-template-columns: 9.25rem 1fr;
   }
 
   .company .name {
@@ -137,15 +135,22 @@
 
   /* 경력도 다른 그룹처럼 라벨과 첫 항목 사이를 띄운다 */
   .company {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 2px;
     padding-top: 10px;
   }
 
   /* 기간을 제목에 붙여 한 묶음으로 읽히게 (교육·자격증·수상 행의 메타→이름 간격과 맞춤) */
   .project {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 16px 0;
+  }
+
+  /* 기간이 한 줄을 다 쓰므로 글자를 크게 키웠을 때만 줄이 바뀐다 */
+  .row .period,
+  .company .period,
+  .project .period {
+    white-space: normal;
   }
 
   /* 교육·자격증·수상: "기간 · 기관 · 부가" 한 줄 + 이름 한 줄 */

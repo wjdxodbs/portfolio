@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import styles from "./SectionDots.module.css";
 
 const SECTIONS = [
-  { id: "hero", label: "Hero" },
+  { id: "hero", label: "Intro" },
   { id: "stack", label: "Stack" },
   { id: "experience", label: "Experience" },
 ];

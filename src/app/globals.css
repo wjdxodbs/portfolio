@@ -34,7 +34,6 @@
   /* ── Z-index ── */
   --z-floating: 900;
   --z-header: 950;
-  --z-modal: 1000;
 
   /* ── Border Radius ── */
   --radius-sm: 6px;
@@ -80,9 +79,6 @@
   /* ── Badge Padding ── */
   --badge-padding-md: 4px 10px;
 
-  /* ── Scale ── */
-  --scale-md: 1.08;
-
   /* ── Alpha Step Guide (신규 값 추가 시 참고용 — 기존 값 재조정 목적 아님) ──
      새 rgba 투명도가 필요하면 아래 기존 스텝과 ±2%p 이내인지 먼저 확인:
      흰색 0.05 / 0.07 / 0.1 / 0.2, 강조색(amber) 0.12 / 0.25 / 0.45, 검정 0.3 / 0.55 */
@@ -98,6 +94,8 @@ html {
   scroll-behavior: smooth;
   /* 스크롤바 자리를 늘 비워 둔다. 모달이 스크롤을 막거나 짧은 페이지로 옮겨도 헤더·본문이 옆으로 밀리지 않는다 */
   scrollbar-gutter: stable;
+  /* 앵커 이동과 키보드 포커스 이동에서 대상이 고정 헤더에 가려지지 않게 한다 */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 /* 모션 줄이기 설정이면 앵커 이동도 미끄러지지 않고 바로 간다 */
@@ -112,11 +110,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   overflow-x: hidden;
-}
-
-section[id] {
-  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 a {
@@ -164,9 +160,10 @@ img {
 
 /* Page Layout */
 .page-layout {
-  min-height: 100dvh;
-  /* 헤더 바 아래 64px. 헤더 높이가 바뀌어도 제목까지 간격이 같다 */
-  padding-top: calc(var(--header-height) + 64px);
+  min-height: 100svh;
+  /* 헤더 바 아래 64px. 헤더 높이가 바뀌어도 제목까지 간격이 같다.
+     글자를 크게 키우면 헤더가 두 줄이 되므로 rem으로 함께 늘린다 */
+  padding-top: calc(var(--header-height) + 4rem);
   padding-bottom: var(--section-padding);
 }
 

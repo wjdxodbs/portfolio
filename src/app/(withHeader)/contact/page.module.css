@@ -12,7 +12,6 @@
   letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--foreground-bright);
-  word-break: keep-all;
   /* 두 줄로 꺾일 때 줄 길이를 고르게 */
   text-wrap: balance;
 }
@@ -23,7 +22,6 @@
   font-size: 1rem;
   line-height: 1.7;
   color: var(--foreground-secondary);
-  word-break: keep-all;
   /* 좁은 폭에서 마지막 줄에 한 단어만 남지 않게 */
   text-wrap: pretty;
 }
@@ -54,7 +52,7 @@
   composes: groupLabel from "../../../components/common/Ledger.module.css";
 }
 
-/* 항목 이름 열은 홈(168px)보다 좁다. 이름이 두세 글자라 넓히면 이름과 값 사이가 멀어진다 */
+/* 항목 이름 열은 홈(10.5rem)보다 좁다. 이름이 두세 글자라 넓히면 이름과 값 사이가 멀어진다 */
 .row {
   display: grid;
   grid-template-columns: 112px 1fr;
@@ -80,7 +78,6 @@
   min-width: 0;
   font-weight: 600;
   color: var(--foreground-bright);
-  word-break: keep-all;
 }
 
 /* 보조 설명은 링크 바로 아래. 오른쪽 끝에 두면 짧은 설명이 링크와 멀어진다 */
@@ -99,6 +96,7 @@
   gap: 4px;
   min-height: 44px;
   min-width: 0;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-color: color-mix(
     in srgb,
@@ -107,7 +105,7 @@
   );
   text-underline-offset: 5px;
   font-variant-numeric: tabular-nums;
-  transition: text-decoration-color var(--transition-normal);
+  transition: text-decoration-color var(--transition-fast);
 }
 
 /* globals.css의 a:hover(글자 amber)를 막는다. 이 페이지 amber는 그룹 라벨과 밑줄뿐 */
@@ -119,8 +117,8 @@
   flex-shrink: 0;
   color: var(--foreground-secondary);
   transition:
-    color var(--transition-normal),
-    transform var(--transition-normal);
+    color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 @media (hover: hover) {
@@ -137,6 +135,11 @@
   .download:hover svg {
     transform: translateY(2px);
   }
+}
+
+/* 글자는 회색으로만 눌림을 알린다(amber는 라벨과 밑줄뿐) */
+.link:active {
+  color: var(--foreground-secondary);
 }
 
 /* 대표 연락처라 다른 값(16px)보다 한 단계 크게 */

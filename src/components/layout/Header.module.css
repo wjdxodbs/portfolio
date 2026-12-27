@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: var(--z-header);
-  height: var(--header-height);
+  min-height: var(--header-height);
   background: var(--background);
   border-bottom: 1px solid var(--border);
 }
@@ -11,10 +11,11 @@
 /* 로고 왼끝과 마지막 링크 글자 오른끝이 본문 컨테이너 양 끝(장부 선 끝)에 맞는다 */
 .nav {
   max-width: var(--container-width);
-  height: 100%;
   margin: 0 auto;
   padding: 0 var(--container-padding);
   display: flex;
+  /* 폰에서 글자를 크게 키우면 링크를 다음 줄로 내린다. 고정 바라 넘친 메뉴는 밀어서도 볼 수 없다 */
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
 }
@@ -42,6 +43,10 @@
   }
 }
 
+.logo:active {
+  opacity: 0.6;
+}
+
 /* 0.94em = SVG 윤곽선 상자 높이(글자 윗끝~'/' 아랫끝). 같은 font-size의 글자와 같은 크기가 된다 */
 .logoImage {
   display: block;
@@ -55,9 +60,9 @@
   }
 }
 
-/* 320px 폰(내용 폭 288px)에서도 로고와 링크 3개가 한 줄에 들어가게 로고를 줄인다(링크 여백은 NavLinks 640 블록) */
+/* 320px 폭에서 스크롤바가 15px를 차지해도(내용 폭 273px) 로고와 링크 3개가 한 줄에 들어가게 로고를 줄인다(링크 여백은 NavLinks 640 블록) */
 @media (max-width: 640px) {
   .logo {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
 }

@@ -46,7 +46,6 @@
   /* 라벨 아래 4px(Ledger)에 더해 라벨→이름 간격을 Experience(첫 항목 10px)와 같게 */
   .names {
     padding-top: 10px;
-    font-size: 1.0625rem;
   }
 }
 

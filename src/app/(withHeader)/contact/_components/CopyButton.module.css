@@ -20,6 +20,10 @@
   }
 }
 
+.copyWrapper .iconButton:active {
+  background: var(--background-tertiary);
+}
+
 .toast {
   position: absolute;
   /* status span 안에 있어 flex 가운데 정렬을 못 받으므로 직접 세로 가운데에 둔다.
