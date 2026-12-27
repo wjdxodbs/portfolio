@@ -69,6 +69,8 @@ const START_DROP = SEGMENT * 1.047;
 const JOINT_RADIUS = 0.1;
 // 천장 고정점. 카메라 시야 위쪽 밖이라 줄이 화면 위에서 내려오는 것처럼 보인다
 const ANCHOR_Y = 4;
+// 카드 고리(윗변 가운데)가 마지막 마디에 닿도록 그 아래에 둔다
+const CARD_START_Y = ANCHOR_Y - 3 * START_DROP - CASE_TOP;
 // 캔버스가 화면 폭 전체를 덮으므로, 카드를 화면 폭의 이 비율만큼 오른쪽으로 옮겨 텍스트 옆에 건다
 const ANCHOR_X_RATIO = 0.22;
 // 넓은 모니터에서 카드가 글과 멀어지지 않게, 중심에서의 거리를 콘텐츠 폭(--container-width)의 이 비율로 제한한다.
@@ -94,6 +96,7 @@ const HERO_VIEW_H = 2 * Math.tan(MathUtils.degToRad(CAMERA_FOV / 2)) * CAMERA_Z;
 const GRAVITY_Y = -40;
 const PHYSICS_STEP = 1 / 60;
 const MAX_DPR = 1.5;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 const SEGMENT_PROPS = {
   canSleep: true,
@@ -657,6 +660,29 @@ function Badge({ assets, onReady }: BadgeProps) {
     );
   });
 
+  // 움직임 줄이기에서는 도는 모습과 흔들림 없이, 보여야 할 면으로 멈춘 자세에 바로 놓는다
+  const settleIfReducedMotion = () => {
+    const fixedBody = fixed.current;
+    if (!fixedBody || !window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+    const { x } = fixedBody.translation();
+    const still = { x: 0, y: 0, z: 0 };
+    [j1, j2, j3, card].forEach((ref, i) => {
+      const body = ref.current;
+      if (!body) return;
+      const isCard = ref === card;
+      const y = isCard ? CARD_START_Y : ANCHOR_Y - (i + 1) * START_DROP;
+      const turned = isCard && flipped.current;
+      body.setTranslation({ x, y, z: 0 }, true);
+      body.setRotation(
+        { x: 0, y: turned ? 1 : 0, z: 0, w: turned ? 0 : 1 },
+        true,
+      );
+      body.setLinvel(still, true);
+      body.setAngvel(still, true);
+    });
+    yaw.current = flipped.current ? Math.PI : 0;
+  };
+
   const flip = () => {
     flipped.current = !flipped.current;
     [fixed, j1, j2, j3, card].forEach((ref) => ref.current?.wakeUp());
@@ -684,13 +710,19 @@ function Badge({ assets, onReady }: BadgeProps) {
   const tap = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     if (e.nativeEvent.pointerType === "mouse") return;
-    if (movedSincePress(e.nativeEvent) < CLICK_SLOP) flip();
+    if (movedSincePress(e.nativeEvent) >= CLICK_SLOP) return;
+    flip();
+    settleIfReducedMotion();
   };
 
   // 손을 떼는 것은 카드가 아니라 창 전체에서 듣는다. 빠르게 끌다 떼면 카드가 아직 커서 밑에
   // 오지 못해 카드의 pointerup이 오지 않고, 그러면 카드가 커서에 붙은 채 풀리지 않는다
   useEffect(() => {
-    if (!dragOffset) return;
+    if (!dragOffset) {
+      // 놓을 때 RigidBody가 자기 effect에서 위치와 종류를 다시 쓰므로, 그 뒤에 도는 여기서 자세를 잡는다
+      settleIfReducedMotion();
+      return;
+    }
 
     const release = () => {
       setDragOffset(null);
@@ -728,8 +760,7 @@ function Badge({ assets, onReady }: BadgeProps) {
       </RigidBody>
       <RigidBody
         ref={card}
-        // 카드 고리(윗변 가운데)가 마지막 마디에 닿도록 그 아래에 둔다
-        position={[startX, ANCHOR_Y - 3 * START_DROP - CASE_TOP, 0]}
+        position={[startX, CARD_START_Y, 0]}
         {...SEGMENT_PROPS}
         type={dragOffset ? "kinematicPosition" : "dynamic"}
       >
