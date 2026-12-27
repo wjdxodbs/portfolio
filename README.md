@@ -1,6 +1,6 @@
 # 정태윤 | Frontend Developer Portfolio
 
-프론트엔드 개발자 정태윤의 포트폴리오 사이트입니다. Next.js App Router와 Server Component 중심으로 만들었고, Hero의 3D 사원증(three.js·Rapier)은 필요한 화면에서만 불러옵니다.
+프론트엔드 개발자 정태윤의 포트폴리오 사이트입니다. Next.js App Router와 Server Component 중심으로 만들었고, Hero의 3D 사원증(Three.js·Rapier)은 필요한 화면에서만 불러옵니다.
 
 **[wjdxodbs-portfolio.vercel.app](https://wjdxodbs-portfolio.vercel.app)**
 
@@ -16,17 +16,17 @@
 | 프레임워크 | Next.js 16 (App Router), React 19   |
 | 언어       | TypeScript 5                        |
 | 스타일     | CSS Modules                         |
-| 3D·물리    | three.js, React Three Fiber, Rapier |
+| 3D·물리    | Three.js, React Three Fiber, Rapier |
 | 아이콘     | lucide-react                        |
 | 배포       | Vercel                              |
 
 ## 설계 판단
 
-- **3D 사원증은 필요한 곳에만 불러온다**: three.js와 Rapier가 든 3D 청크는 `next/dynamic`으로 분리하고, 768px 이하에서는 불러오지 않습니다. 사원증이 화면 밖으로 나가면 렌더링과 물리 연산을 멈춥니다.
+- **3D 사원증은 필요한 곳에만 불러온다**: Three.js와 Rapier가 든 3D 청크는 `next/dynamic`으로 분리하고, 768px 이하에서는 불러오지 않습니다. 사원증이 화면 밖으로 나가면 렌더링과 물리 연산을 멈춥니다.
 - **로딩 중에도 같은 화면을 유지한다**: 3D가 준비되기 전에는 멈춘 사원증을 캡처한 poster 이미지를 띄웁니다. 3D 카드는 poster와 같은 자세에서 시작하므로 바뀌는 순간 화면이 움직이지 않습니다. 폰은 `<picture>`의 `media` 조건으로 poster도 내려받지 않습니다. WebGL이나 3D 청크 로드가 실패하면 CSS로 만든 사원증으로 대체합니다.
 - **JS 없이도 숫자가 보인다**: Hero 숫자 카운트업은 `@property`와 `counter()`로 만든 CSS 애니메이션이라 Server Component로 둡니다. JS가 꺼져 있어도 동작하고, `prefers-reduced-motion`이 켜져 있으면 최종값이 바로 나타납니다.
 - **훑어보는 사람을 기준으로 정리한다**: 경력·스택·프로젝트·연락처는 탭이나 카드 대신 같은 표 형식(ledger)으로 펼쳐 둡니다. 스크롤에 맞춰 글자가 나타나는 효과는 넣었다가 뺐습니다. 빠르게 훑거나 링크로 바로 들어온 사람에게 키워드가 가려졌기 때문입니다.
-- **키보드와 보조기기 사용자도 쓸 수 있게 한다**: 프로젝트 모달은 포커스 트랩을 걸고 Esc로 닫히며, 닫으면 모달을 연 프로젝트로 포커스가 돌아갑니다. 복사 결과는 `role="status"`로 알립니다.
+- **키보드와 보조기기 사용자도 쓸 수 있게 한다**: 프로젝트 모달은 네이티브 `<dialog>`로 열어 포커스가 뒤 페이지로 나가지 않고 Esc로 닫히며, 닫으면 해당 프로젝트로 포커스가 돌아갑니다. 프로젝트마다 주소(`?project=`)가 있어 링크로 바로 열고, 목록에서 열었을 때는 뒤로 가기로 닫을 수 있습니다. 복사 결과는 `role="status"`로 알립니다.
 
 컴포넌트 규칙과 결정 배경은 [CLAUDE.md](./CLAUDE.md)에 정리했습니다.
 

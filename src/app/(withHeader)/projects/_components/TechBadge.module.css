@@ -14,21 +14,20 @@
 .techItem {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: var(--badge-padding-md);
   background: var(--background-tertiary);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
 
 .fallback {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--foreground-secondary);
 }
 
 .label {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--foreground-secondary);
   font-weight: 500;
 }

@@ -1,47 +1,32 @@
 .infoGrid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   background: var(--background-tertiary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.infoRow {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.infoRow:last-child {
-  border-bottom: none;
 }
 
 .infoItem {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px 18px;
-  flex: 1 1 200px;
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: -1px;
+  padding: 16px;
+  overflow-wrap: anywhere;
 }
 
-.infoItem:last-child {
-  border-right: none;
+.infoItem + .infoItem {
+  border-left: 1px solid var(--border-subtle);
 }
 
 .infoItem.full {
-  flex: 1 1 100%;
-  border-right: none;
+  grid-column: 1 / -1;
+  border-left: none;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .infoLabel {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--foreground-secondary);
 }
 
@@ -55,30 +40,34 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 2px;
 }
 
 .achievementItem {
   font-size: 1rem;
   color: var(--foreground-bright);
   line-height: 1.6;
-  padding-left: 14px;
+  padding-left: 16px;
   position: relative;
   font-weight: 500;
 }
 
 .achievementItem::before {
   content: "✦";
+  content: "✦" / "";
   position: absolute;
   left: 0;
   color: var(--accent);
-  font-size: 0.6rem;
+  font-size: 0.625rem;
   top: 4px;
 }
 
 @media (max-width: 480px) {
-  .infoItem {
-    flex: 1 1 100%;
-    border-right: none;
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .infoItem + .infoItem {
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
   }
 }

@@ -5,60 +5,50 @@ export interface TechIcon {
 
 const TECH_ICONS = {
   React: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    iconUrl: "/icons/react.svg",
   },
   "Next.js": {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+    iconUrl: "/icons/nextjs.svg",
   },
   TypeScript: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+    iconUrl: "/icons/typescript.svg",
   },
   JavaScript: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    iconUrl: "/icons/javascript.svg",
   },
   Vite: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg",
+    iconUrl: "/icons/vitejs.svg",
   },
   Recoil: {
     iconUrl: "/icons/recoil.svg",
   },
   Zustand: {
-    iconUrl: "/icons/zustand.svg",
+    iconUrl: "/icons/zustand.webp",
     abbr: "ZS",
   },
   "TanStack Query": {
-    iconUrl: "/icons/tanstack-query.png",
+    iconUrl: "/icons/tanstack-query.webp",
   },
   SCSS: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
+    iconUrl: "/icons/sass.svg",
   },
   "Tailwind CSS": {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+    iconUrl: "/icons/tailwindcss.svg",
   },
   "shadcn/ui": {
     iconUrl: "/icons/shadcn.svg",
   },
   CSS: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+    iconUrl: "/icons/css3.svg",
   },
   "Three.js": {
     iconUrl: "/icons/threejs.svg",
   },
   "React Native": {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    iconUrl: "/icons/react.svg",
   },
   Expo: {
-    iconUrl:
-      "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
+    iconUrl: "/icons/expo.svg",
   },
   "React Native Skia": {
     iconUrl: "/icons/skia.svg",

@@ -1,9 +1,16 @@
 import type { TechName } from "@/app/(withHeader)/projects/_utils/techIcons";
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface OverviewItem {
   title: string;
   details: string[];
-  images?: string[];
+  images?: ProjectImage[];
 }
 
 export interface Project {

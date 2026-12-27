@@ -7,13 +7,18 @@
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
 }
 
+.image {
+  object-fit: contain;
+  padding: 16px;
+}
+
 @media (max-width: 768px) {
   .wrapper {
     height: 140px;
   }
-}
 
-.image {
-  object-fit: contain;
-  padding: 16px;
+  /* 가로로 긴 로고가 오른쪽 위 닫기 버튼에 닿지 않게 한다 */
+  .image {
+    padding: 16px 60px;
+  }
 }

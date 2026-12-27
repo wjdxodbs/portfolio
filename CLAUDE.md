@@ -39,11 +39,11 @@ npm run lint     # ESLint
 
 - **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`에, 공용 컴포넌트는 `src/components`에 둔다.
 - **여러 곳에서 쓰는 값은 한 파일에서 가져온다.** 연락처와 이력서 경로는 `_constants/contact.ts`, 사이트 주소는 `_constants/site.ts`의 `SITE_URL`에 있다. 이메일은 두 곳, 사이트 주소는 여섯 곳에 따로 적혀 있어 한쪽만 고치면 어긋날 수 있었다. (f9c4edd, 420c3f8)
-- **`"use client"`는 상호작용이 필요한 부분만 떼어 붙인다.** 무겁고 브라우저에서만 도는 것은 `next/dynamic`과 `ssr: false`로 분리한다. 예: `ProjectModal`, `BadgeScene`.
+- **`"use client"`는 상호작용이 필요한 부분만 떼어 붙인다.** 무겁고 브라우저에서만 도는 것은 `next/dynamic`과 `ssr: false`로 분리한다. 예: `BadgeScene`. `ProjectModal`은 약 3KB라 분리하지 않는다. 따로 받게 두면 첫 클릭이 늦고, 받지 못했을 때 페이지 전체가 오류 화면이 된다.
 - **성능 문제를 측정하기 전에는 `memo`, `useCallback`, `useMemo`를 쓰지 않는다.** 이 사이트는 대부분 정적인 데이터라 코드만 복잡해진다.
 - **아이콘은 `lucide-react`를 쓰고 `size`와 `aria-hidden="true"`를 넣는다.** 브랜드와 기술 로고는 이미지로 쓰고, 기술 로고는 `techIcons.ts`에 등록한다.
 - **`CtaButton`의 아이콘은 글자 뒤에 둔다.** hover에서는 아이콘만 움직이고 버튼 크기는 바꾸지 않는다.
-- **새 페이지의 `metadata`에는 `alternates.canonical`과 `openGraph.images`(`OG_IMAGE`)를 넣는다.** canonical이 빠지면 layout에 적힌 홈 주소를 물려받는다. `openGraph`는 layout의 값과 합쳐지지 않고 통째로 바뀌어, 이미지를 빼면 공유 이미지가 사라진다. `sitemap.ts`에도 주소를 추가한다.
+- **새 페이지의 `metadata`에는 `alternates.canonical`과 `openGraph`의 `...OG_SITE`, `images: [OG_IMAGE]`를 넣는다.** canonical이 빠지면 layout에 적힌 홈 주소를 물려받는다. `openGraph`는 layout의 값과 합쳐지지 않고 통째로 바뀌어, 빼면 공유 이미지와 사이트 이름이 사라진다. `sitemap.ts`에도 주소를 추가한다.
 
 ## 스타일
 
@@ -72,7 +72,12 @@ npm run lint     # ESLint
 
 ## 모달
 
-새 모달은 `ProjectModal`을 본보기로 만듭니다. 닫을 때 모달을 연 버튼으로 포커스를 돌려주는 것은 `useFocusTrap`이 아니라 `ProjectModal`이 하므로, 훅만 가져다 쓰면 빠집니다.
+새 모달은 `ProjectModal`을 본보기로 만듭니다.
+
+- **네이티브 `<dialog>`를 `showModal()`로 연다.** 포커스를 가두는 것과 닫은 뒤 연 버튼으로 돌려주는 것은 브라우저가 한다. 배경 스크롤을 막는 것과, 주소로 바로 들어왔거나 Safari에서 열었을 때 목록 버튼으로 포커스를 옮기는 것은 `ProjectModal`이 한다.
+- **첫 포커스는 스크롤 영역에 둔다.** 닫기 버튼에 두면 화살표와 PageDown으로 본문을 내릴 수 없다.
+- **열린 프로젝트는 state가 아니라 주소(`/projects?project=<id>`)가 정한다.** 그래서 뒤로 가기로 닫히고 링크로 공유된다. `projects.ts`의 `id`가 곧 공유 주소이므로 바꾸지 않는다.
+- **`useSearchParams`는 `ProjectModalFromUrl`에서만 쓴다.** 목록에서 쓰면 목록이 정적 HTML에서 빠진다.
 
 ## 목록(ledger)
 

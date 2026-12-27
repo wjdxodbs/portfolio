@@ -15,21 +15,21 @@ export default function ProjectModalSection({
 
   return (
     <div className={styles.overviewSection}>
-      <span className={styles.overviewLabel}>{label}</span>
+      <h3 className={styles.overviewLabel}>{label}</h3>
       <div className={styles.overviewList}>
         {items.map((item, idx) => (
           <div key={idx} className={styles.overviewItem}>
-            <span className={styles.overviewTitle}>{item.title}</span>
+            <h4 className={styles.overviewTitle}>{item.title}</h4>
             {item.images && item.images.length > 0 && (
               <div className={styles.itemImages}>
-                {item.images.map((src, idx) => (
-                  <div key={idx} className={styles.itemImageWrapper}>
+                {item.images.map((image) => (
+                  <div key={image.src} className={styles.itemImageWrapper}>
                     <Image
-                      src={src}
-                      alt={`${item.title} 이미지 ${idx + 1}`}
-                      width={0}
-                      height={0}
-                      sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw"
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      sizes="(max-width: 480px) 100vw, (max-width: 640px) 50vw, 33vw"
                       className={styles.itemImage}
                     />
                   </div>

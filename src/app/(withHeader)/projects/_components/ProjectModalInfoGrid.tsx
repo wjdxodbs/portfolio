@@ -7,21 +7,19 @@ interface ProjectModalInfoGridProps {
 
 export default function ProjectModalInfoGrid({ project }: ProjectModalInfoGridProps) {
   return (
-    <div className={styles.infoGrid}>
-      <div className={styles.infoRow}>
-        <div className={styles.infoItem}>
-          <span className={styles.infoLabel}>개발 인원</span>
-          <span className={styles.infoValue}>{project.teamSize}</span>
-        </div>
-        <div className={styles.infoItem}>
-          <span className={styles.infoLabel}>역할</span>
-          <span className={styles.infoValue}>{project.role}</span>
-        </div>
+    <dl className={styles.infoGrid}>
+      <div className={styles.infoItem}>
+        <dt className={styles.infoLabel}>개발 인원</dt>
+        <dd className={styles.infoValue}>{project.teamSize}</dd>
+      </div>
+      <div className={styles.infoItem}>
+        <dt className={styles.infoLabel}>역할</dt>
+        <dd className={styles.infoValue}>{project.role}</dd>
       </div>
       {project.achievements.length > 0 && (
-        <div className={styles.infoRow}>
-          <div className={`${styles.infoItem} ${styles.full}`}>
-            <span className={styles.infoLabel}>성과</span>
+        <div className={`${styles.infoItem} ${styles.full}`}>
+          <dt className={styles.infoLabel}>성과</dt>
+          <dd>
             <ul className={styles.achievementList}>
               {project.achievements.map((item, idx) => (
                 <li key={idx} className={styles.achievementItem}>
@@ -29,9 +27,9 @@ export default function ProjectModalInfoGrid({ project }: ProjectModalInfoGridPr
                 </li>
               ))}
             </ul>
-          </div>
+          </dd>
         </div>
       )}
-    </div>
+    </dl>
   );
 }

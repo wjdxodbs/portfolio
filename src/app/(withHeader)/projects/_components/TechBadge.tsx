@@ -13,7 +13,7 @@ export default function TechBadge({ techStack }: TechBadgeProps) {
       {techStack.map((tech) => {
         const icon = getTechIcon(tech);
         return (
-          <li key={tech} className={styles.techItem} aria-label={tech}>
+          <li key={tech} className={styles.techItem}>
             {icon.iconUrl ? (
               <Image
                 src={icon.iconUrl}
@@ -23,11 +23,11 @@ export default function TechBadge({ techStack }: TechBadgeProps) {
                 className={styles.techIcon}
               />
             ) : (
-              <span className={styles.fallback}>{icon.abbr ?? tech[0]}</span>
+              <span className={styles.fallback} aria-hidden="true">
+                {icon.abbr ?? tech[0]}
+              </span>
             )}
-            <span className={styles.label} aria-hidden="true">
-              {tech}
-            </span>
+            <span className={styles.label}>{tech}</span>
           </li>
         );
       })}

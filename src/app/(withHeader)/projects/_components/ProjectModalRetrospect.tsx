@@ -11,7 +11,7 @@ export default function ProjectModalRetrospect({
 
   return (
     <div className={styles.section}>
-      <span className={styles.label}>프로젝트 회고</span>
+      <h3 className={styles.label}>프로젝트 회고</h3>
       <ul className={styles.list}>
         {items.map((item, idx) => (
           <li key={idx} className={styles.item}>

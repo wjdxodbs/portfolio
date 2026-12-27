@@ -1,16 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { Award, ChevronRight } from "lucide-react";
 import { projects } from "@/app/(withHeader)/projects/_constants/projects";
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
 import { PROJECT_TYPE_LABEL } from "@/app/_constants/labels";
 import Period from "@/components/common/Period";
+import ProjectModal from "./ProjectModal";
 import styles from "./ProjectList.module.css";
-
-const ProjectModal = dynamic(() => import("./ProjectModal"), { ssr: false });
 
 // 첫 화면에 드는 앞쪽 로고는 lazy로 늦게 뜨지 않게 바로 받는다(나머지는 기본 lazy)
 const EAGER_THUMBNAIL_COUNT = 5;
@@ -22,22 +21,45 @@ const groups = Object.entries(PROJECT_TYPE_LABEL).map(([type, label]) => ({
   items: projects.filter((project) => project.type === type),
 }));
 
-export default function ProjectList() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [triggerElement, setTriggerElement] = useState<HTMLElement | null>(
-    null,
+const getTriggerId = (project: Project) => `project-${project.id}`;
+
+const isProjectInUrl = (id: string) =>
+  new URLSearchParams(window.location.search).get("project") === id;
+
+const openProject = (id: string) => {
+  // 주소는 바로 바뀌고 모달은 조금 뒤에 뜬다. 그사이 어느 행이든 또 누르면 기록이 두 번 쌓인다
+  if (projects.some((project) => isProjectInUrl(project.id))) return;
+  // 표시는 새로고침이나 앞으로 가기 뒤에도 남아, 바로 앞 기록이 목록임을 알려 준다
+  window.history.pushState({ openedFromList: true }, "", `?project=${id}`);
+};
+
+const leaveProject = (id: string) => {
+  // 닫히는 동안 뒤로 가기를 눌렀으면 이미 나갔으므로 또 이동하지 않는다
+  if (!isProjectInUrl(id)) return;
+  if (window.history.state?.openedFromList) {
+    window.history.back();
+  } else {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+};
+
+// useSearchParams를 쓰는 부분은 정적 HTML에서 빠지므로 목록과 떼어 둔다
+function ProjectModalFromUrl() {
+  const id = useSearchParams().get("project");
+  const project = projects.find((project) => project.id === id);
+  if (!project) return null;
+
+  return (
+    <ProjectModal
+      key={project.id}
+      project={project}
+      triggerId={getTriggerId(project)}
+      onClose={() => leaveProject(project.id)}
+    />
   );
+}
 
-  const openModal = (project: Project, trigger: HTMLElement) => {
-    setTriggerElement(trigger);
-    setSelectedProject(project);
-  };
-
-  const handleClose = () => {
-    setSelectedProject(null);
-    setTriggerElement(null);
-  };
-
+export default function ProjectList() {
   return (
     <>
       <div>
@@ -68,9 +90,10 @@ export default function ProjectList() {
                         <h3>
                           <button
                             type="button"
+                            id={getTriggerId(project)}
                             className={styles.title}
                             aria-haspopup="dialog"
-                            onClick={(e) => openModal(project, e.currentTarget)}
+                            onClick={() => openProject(project.id)}
                           >
                             {project.title}
                           </button>
@@ -108,11 +131,9 @@ export default function ProjectList() {
         ))}
       </div>
 
-      <ProjectModal
-        project={selectedProject}
-        triggerElement={triggerElement}
-        onClose={handleClose}
-      />
+      <Suspense fallback={null}>
+        <ProjectModalFromUrl />
+      </Suspense>
     </>
   );
 }

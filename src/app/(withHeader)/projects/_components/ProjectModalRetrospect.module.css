@@ -1,41 +1,44 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   padding-top: 24px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .label {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: var(--foreground);
+  line-height: 1.4;
+  color: var(--foreground-bright);
   letter-spacing: -0.01em;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .item {
-  font-size: 0.95rem;
+  max-width: 34em;
+  font-size: 0.9375rem;
   color: var(--foreground-secondary);
   line-height: 1.6;
-  padding-left: 14px;
+  padding-left: 16px;
   position: relative;
+  overflow-wrap: anywhere;
 }
 
 .item::before {
   content: "–";
+  content: "–" / "";
   position: absolute;
   left: 0;
-  color: var(--foreground-secondary);
 }
 
 @media (max-width: 768px) {
   .label {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
   }
 }

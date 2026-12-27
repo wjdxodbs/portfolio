@@ -1,95 +1,118 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .headerMeta {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .typeBadge {
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   padding: var(--badge-padding-md);
   border-radius: var(--radius-full);
   background: var(--accent-tint);
   border: 1px solid var(--accent-border);
   color: var(--accent);
-  letter-spacing: 0.03em;
+}
+
+.period,
+.duration {
+  font-size: 0.9375rem;
+  color: var(--foreground-secondary);
 }
 
 .period {
-  font-size: 0.95rem;
-  color: var(--foreground-secondary);
-  font-family: var(--font-mono);
+  /* 고정폭 글꼴에 한글이 없어 "현재"는 본문 글꼴로 */
+  font-family: var(--font-mono), var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 줄이 바뀌어도 점이 줄 앞에 오지 않게 기간 뒤에 붙인다. 대체 텍스트 ""로 스크린리더는 읽지 않는다 */
+.period::after {
+  content: "·";
+  content: "·" / "";
+  margin-left: 8px;
 }
 
 .titleRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
+  gap: 8px 16px;
 }
 
 .title {
-  font-size: 1.6rem;
+  font-size: 1.625rem;
   font-weight: 700;
-  color: var(--foreground);
+  color: var(--foreground-bright);
   letter-spacing: -0.02em;
   line-height: 1.3;
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-.iconButton {
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link {
+  /* .srOnly가 스크롤 영역 밖이 아니라 링크 안에 놓이게 한다 */
   position: relative;
-  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: var(--glass-bg-subtle);
-  line-height: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--foreground);
-  transition: all var(--transition-fast);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
 }
 
-/* 겉모습은 32px로 두고 누르는 영역만 44px로 넓힌다(테두리 1px 안쪽 기준이라 -7px).
-   .titleRow의 gap이 12px보다 좁으면 옆 아이콘과 겹친다 */
-.iconButton::after {
-  content: "";
-  position: absolute;
-  inset: -7px;
+@media (hover: hover) {
+  /* 색을 지정하지 않으면 globals.css의 a:hover가 글자만 amber로 바꾼다 */
+  .link:hover {
+    background: var(--glass-bg);
+    color: var(--foreground);
+  }
 }
 
-.iconButton:hover {
-  border-color: var(--border-strong);
+.link:active {
+  border-color: var(--accent);
   background: var(--glass-bg);
-  color: var(--foreground);
-  transform: scale(var(--scale-md));
 }
 
-.githubIcon {
-  width: 18px;
-  height: 18px;
-  display: block;
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .description {
+  max-width: 34em;
   font-size: 1rem;
   color: var(--foreground-secondary);
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 768px) {
   .title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 }
