@@ -96,12 +96,11 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--foreground-bright);
-  text-align: left;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
-/* 버튼은 제목이지만 로고부터 기간까지 전체가 눌리고, 포커스 링도 전체를 두른다 */
+/* 링크는 제목이지만 로고부터 기간까지 전체가 눌리고, 포커스 링도 전체를 두른다 */
 .title::after {
   content: "";
   position: absolute;
@@ -174,6 +173,11 @@
 }
 
 @media (hover: hover) {
+  /* globals.css의 a:hover(글자 amber)를 막는다. hover는 로고 테두리와 화살표로만 알린다 */
+  .title:hover {
+    color: var(--foreground-bright);
+  }
+
   .project:hover .thumb {
     outline-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }

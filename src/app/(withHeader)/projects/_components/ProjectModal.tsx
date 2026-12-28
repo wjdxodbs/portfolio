@@ -14,7 +14,7 @@ const MODAL_CLOSE_DURATION = 300;
 
 interface ProjectModalProps {
   project: Project;
-  /** 닫힌 뒤 포커스를 돌려줄 목록 버튼의 id */
+  /** 닫힌 뒤 포커스를 돌려줄 목록 링크의 id */
   triggerId: string;
   onClose: () => void;
 }
@@ -42,7 +42,7 @@ export default function ProjectModal({
     return () => {
       document.body.style.overflow = "";
       dialog.close();
-      // 연 버튼으로는 브라우저가 스크롤 없이 돌려준다. 주소로 바로 들어왔거나 Safari에서 눌러 열었을 때만 직접 옮긴다
+      // 연 링크로는 브라우저가 스크롤 없이 돌려준다. 주소로 바로 들어왔거나 Safari에서 눌러 열었을 때만 직접 옮긴다
       const trigger = document.getElementById(triggerId);
       if (!trigger || document.activeElement === trigger) return;
       trigger.focus({ preventScroll: true });
