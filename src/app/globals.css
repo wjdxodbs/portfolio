@@ -65,8 +65,8 @@
   /* .container 밖에서 같은 폭을 다시 짜는 곳(Hero)도 좌우 정렬선을 맞추게 공유한다 */
   --container-padding: 24px;
   /* 장부(Stack·Experience·Projects·Contact)의 분류 라벨 열과, 장부 안 모든 열 간격(라벨↔내용, 기간↔제목, 항목명↔값).
-     네 장부가 같은 선에 서도록 공유한다 */
-  --ledger-label-col: 112px;
+     네 장부가 같은 선에 서도록 공유한다. 라벨 열은 글자를 크게 키워도 라벨이 끊기지 않게 rem으로 둔다 */
+  --ledger-label-col: 7rem;
   --ledger-col-gap: 24px;
 
   /* ── Transitions ── */
@@ -91,6 +91,8 @@
 }
 
 html {
+  /* 어두운 화면 하나뿐이다. 없으면 밝은 테마의 Windows에서 스크롤바가 흰 띠로 보인다 */
+  color-scheme: dark;
   scroll-behavior: smooth;
   /* 스크롤바 자리를 늘 비워 둔다. 모달이 스크롤을 막거나 짧은 페이지로 옮겨도 헤더·본문이 옆으로 밀리지 않는다 */
   scrollbar-gutter: stable;
@@ -170,7 +172,7 @@ img {
 /* Responsive */
 @media (max-width: 1024px) {
   :root {
-    --ledger-label-col: 88px;
+    --ledger-label-col: 5.5rem;
     --ledger-col-gap: 16px;
   }
 }

@@ -3,7 +3,7 @@ import type { Project } from "@/app/(withHeader)/projects/_types/project";
 import styles from "./ProjectThumbnail.module.css";
 
 interface ProjectThumbnailProps {
-  project: Pick<Project, "thumbnailUrl" | "title">;
+  project: Pick<Project, "thumbnailUrl">;
   sizes: string;
 }
 
@@ -15,7 +15,7 @@ export default function ProjectThumbnail({
     <div className={styles.wrapper}>
       <Image
         src={project.thumbnailUrl}
-        alt={project.title}
+        alt=""
         fill
         sizes={sizes}
         className={styles.image}

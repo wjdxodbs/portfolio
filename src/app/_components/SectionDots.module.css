@@ -84,6 +84,19 @@
   inset: -17px -7px -17px -27px; /* 44×44px. 오른쪽은 화면 끝까지, 위아래는 이웃 점과 맞닿게 */
 }
 
+/* 고대비 모드는 배경색을 바탕색으로 바꿔 점이 사라지므로 시스템 색으로 그린다 */
+@media (forced-colors: active) {
+  .dot::before,
+  .dot:hover::before,
+  .dot:active::before {
+    background: CanvasText;
+  }
+
+  .dot.active::before {
+    background: Highlight;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dot::before {
     transition: none;

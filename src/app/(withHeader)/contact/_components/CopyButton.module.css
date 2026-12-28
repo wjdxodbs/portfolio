@@ -43,8 +43,9 @@
   animation: fadeInOut var(--transition-loop) forwards;
 }
 
-/* 실패는 성공색(amber)과 갈리게 중립 면에 둔다 */
+/* 실패는 성공색(amber)과 갈리게 중립 면에 두고, 사라지지 않고 남는다(useCopyToClipboard) */
 .toastFailed {
+  animation: none;
   background: var(--background-tertiary);
   color: var(--foreground);
   border: 1px solid var(--border-strong);

@@ -70,6 +70,13 @@
   transform: scaleX(1);
 }
 
+/* 고대비 모드는 배경색을 바탕색으로 바꿔 밑줄이 사라지므로 시스템 색으로 그린다 */
+@media (forced-colors: active) {
+  .navLink.active::after {
+    background: Highlight;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .navLink::after {
     transition: none;

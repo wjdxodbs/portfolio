@@ -116,10 +116,18 @@
 }
 
 @media (max-width: 1024px) {
+  /* 20vw는 글자를 크게 키웠을 때만 걸린다. 기간 열이 함께 커져 내용이 화면 밖으로 밀리지 않게 한다 */
   .row,
   .company,
   .project {
-    grid-template-columns: 9.25rem 1fr;
+    grid-template-columns: min(9.25rem, 20vw) 1fr;
+  }
+
+  /* 그때는 기간이 열보다 길어지므로 줄을 바꾼다 */
+  .row .period,
+  .company .period,
+  .project .period {
+    white-space: normal;
   }
 
   .company .name {
@@ -144,13 +152,6 @@
   .project {
     grid-template-columns: minmax(0, 1fr);
     padding: 16px 0;
-  }
-
-  /* 기간이 한 줄을 다 쓰므로 글자를 크게 키웠을 때만 줄이 바뀐다 */
-  .row .period,
-  .company .period,
-  .project .period {
-    white-space: normal;
   }
 
   /* 교육·자격증·수상: "기간 · 기관 · 부가" 한 줄 + 이름 한 줄 */

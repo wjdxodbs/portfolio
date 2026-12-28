@@ -27,6 +27,8 @@ export function useCopyToClipboard() {
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
     }
+    // 실패는 직접 복사하라는 안내라, 읽기 전에 사라지지 않게 다시 누를 때까지 남긴다
+    if (next === "failed") return;
     timerRef.current = setTimeout(() => setStatus("idle"), TOAST_DURATION);
   };
 

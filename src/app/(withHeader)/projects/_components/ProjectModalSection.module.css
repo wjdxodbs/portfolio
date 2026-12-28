@@ -43,7 +43,7 @@
 .overviewDetail {
   /* 한글 한 글자가 1em보다 좁아 34em이 한 줄 약 40자다 */
   max-width: 34em;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--foreground-secondary);
   line-height: 1.6;
   padding-left: 16px;

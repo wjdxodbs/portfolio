@@ -91,6 +91,8 @@
 
 /* 값이 곧 링크. 밑줄이 링크의 유일한 단서라 배경 대비 3:1 이상, hover엔 선만 amber */
 .link {
+  /* 바로 아래 .desc가 위로 6px 올라와 링크를 덮으므로, 링크를 그 위에 둬 44px가 모두 눌리게 한다 */
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;

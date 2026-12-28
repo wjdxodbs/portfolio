@@ -210,10 +210,10 @@
   color: var(--foreground);
 }
 
-/* lead(1.125rem)보다 작고 강조도 없이 두어, 시선이 CTA에서 끝나게 한다 */
+/* lead처럼 강조 없는 회색으로 두어, 시선이 CTA에서 끝나게 한다 */
 .noteText {
   margin-top: 8px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   /* 문장 끝에 한 어절만 남는 줄을 막는다 */
   text-wrap: pretty;
@@ -273,7 +273,8 @@
 
   .noteRow {
     display: grid;
-    grid-template-columns: 40px 1fr;
+    /* 글자를 크게 키워도 라벨이 단어 중간에서 끊기지 않게 rem으로 둔다 */
+    grid-template-columns: 2.5rem 1fr;
     align-items: baseline;
   }
 

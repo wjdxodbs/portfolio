@@ -189,8 +189,9 @@
 }
 
 @media (max-width: 1024px) {
+  /* 20vw는 글자를 크게 키웠을 때만 걸린다. 로고 열이 함께 커져 기간이 화면 밖으로 밀리지 않게 한다 */
   .project {
-    grid-template-columns: 9.25rem 1fr auto;
+    grid-template-columns: min(9.25rem, 20vw) 1fr auto;
   }
 }
 

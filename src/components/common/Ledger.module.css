@@ -30,7 +30,7 @@
 .description {
   max-width: 56ch;
   margin-top: 6px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--foreground-secondary);
   text-wrap: pretty;
@@ -43,7 +43,7 @@
   column-gap: 0.5em;
   margin-top: 8px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--foreground-secondary);
 }
 

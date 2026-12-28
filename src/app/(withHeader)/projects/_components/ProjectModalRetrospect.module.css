@@ -22,7 +22,7 @@
 
 .item {
   max-width: 34em;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--foreground-secondary);
   line-height: 1.6;
   padding-left: 16px;
