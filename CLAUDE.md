@@ -7,7 +7,7 @@
 
 ```bash
 npm run dev      # 개발 서버
-npm run build    # 프로덕션 빌드
+npm run build    # 린트 뒤 프로덕션 빌드. NEXT_PUBLIC_SITE_URL이 없으면 멈춘다
 npm run lint     # ESLint
 ```
 

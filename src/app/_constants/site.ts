@@ -1,5 +1,13 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+// 없는 채로 배포되면 화면은 멀쩡한데 canonical·sitemap·공유 이미지 주소만 localhost가 되므로 빌드를 멈춘다
+if (!siteUrl && process.env.NODE_ENV === "production") {
+  throw new Error(
+    "NEXT_PUBLIC_SITE_URL이 없습니다. 빌드 환경에 사이트 주소를 넣어 주세요.",
+  );
+}
+
+export const SITE_URL = siteUrl || "http://localhost:3000";
 
 export const OG_SITE = {
   siteName: "정태윤 포트폴리오",

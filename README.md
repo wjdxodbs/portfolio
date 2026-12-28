@@ -52,8 +52,8 @@ Node.js 20.9 이상이 필요합니다.
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build
+npm run build    # ESLint 검사 후 빌드
 npm run lint
 ```
 
-배포 환경(빌드 시점)에 `NEXT_PUBLIC_SITE_URL`로 사이트 주소를 설정합니다. 설정하지 않으면 canonical, sitemap, robots, OG 주소가 `http://localhost:3000`으로 들어갑니다.
+배포 환경(Production과 Preview, 빌드 시점)에 `NEXT_PUBLIC_SITE_URL`로 사이트 주소를 설정합니다. canonical, sitemap, robots, OG 주소에 쓰이며, 설정하지 않으면 `npm run build`가 오류를 내고 멈춥니다.
