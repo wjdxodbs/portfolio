@@ -1,7 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_KR, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { OG_IMAGE, OG_SITE, SITE_URL } from "@/app/_constants/site";
+import {
+  OG_IMAGE,
+  OG_SITE,
+  SITE_URL,
+  THEME_COLOR,
+} from "@/app/_constants/site";
 
 const ibmPlexSansKR = IBM_Plex_Sans_KR({
   subsets: ["latin"],
@@ -44,8 +49,6 @@ export const metadata: Metadata = {
   },
   openGraph: {
     ...OG_SITE,
-    title: "정태윤 | Frontend Developer Portfolio",
-    description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
     url: SITE_URL,
     images: [OG_IMAGE],
   },
@@ -65,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e0f",
+  themeColor: THEME_COLOR,
 };
 
 export default function RootLayout({

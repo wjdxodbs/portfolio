@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { THEME_COLOR } from "@/app/_constants/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -7,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0e0e0f",
-    theme_color: "#0e0e0f",
+    background_color: THEME_COLOR,
+    theme_color: THEME_COLOR,
     icons: [
       {
         src: "/icons/icon-192x192.png",

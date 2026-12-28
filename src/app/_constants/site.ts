@@ -9,6 +9,9 @@ if (!siteUrl && process.env.NODE_ENV === "production") {
 
 export const SITE_URL = siteUrl || "http://localhost:3000";
 
+// globals.css의 --background와 같은 값. metadata와 manifest는 CSS 변수를 읽지 못해 따로 적는다
+export const THEME_COLOR = "#0e0e0f";
+
 export const OG_SITE = {
   siteName: "정태윤 포트폴리오",
   locale: "ko_KR",

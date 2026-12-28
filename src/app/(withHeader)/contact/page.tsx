@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
     ...OG_SITE,
-    title: "Contact | 정태윤 포트폴리오",
-    description: "프론트엔드 개발자 정태윤의 연락처와 이력서를 안내합니다.",
     url: `${SITE_URL}/contact`,
     images: [OG_IMAGE],
   },
