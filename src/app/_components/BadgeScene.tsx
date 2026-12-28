@@ -481,6 +481,23 @@ function PauseWhenOffscreen() {
   return null;
 }
 
+interface ContextLossWatcherProps {
+  onContextLost: () => void;
+}
+
+// 뜬 뒤에 GPU가 재설정되면 캔버스가 흰색으로 남는다. 렌더 오류가 아니라 FallbackBoundary가 잡지 못하므로 직접 듣는다.
+// r3f도 언마운트 뒤 컨텍스트를 일부러 해제하므로, 그 이벤트는 듣지 않게 cleanup에서 뗀다
+function ContextLossWatcher({ onContextLost }: ContextLossWatcherProps) {
+  const canvas = useThree((state) => state.gl.domElement);
+
+  useEffect(() => {
+    canvas.addEventListener("webglcontextlost", onContextLost);
+    return () => canvas.removeEventListener("webglcontextlost", onContextLost);
+  }, [canvas, onContextLost]);
+
+  return null;
+}
+
 // Hero 높이짜리 화면을 기준 시야로 두고, 캔버스의 나머지(노트 띠)는 그 아래로 이어 보여 준다.
 // 그래서 캔버스가 길어져도 카드가 커지거나 내려가지 않고, 아래로 끌면 노트 위까지 따라온다
 function HeroCamera() {
@@ -841,9 +858,14 @@ function Badge({ assets, onReady }: BadgeProps) {
 interface BadgeSceneProps {
   // 카드가 처음 그려질 때 한 번 부른다. BadgeCanvas가 이때 자리채움 카드를 걷는다
   onReady: () => void;
+  // 뜬 뒤 WebGL 컨텍스트를 잃으면 부른다. BadgeCanvas가 이때 CSS 사원증으로 바꾼다
+  onContextLost: () => void;
 }
 
-export default function BadgeScene({ onReady }: BadgeSceneProps) {
+export default function BadgeScene({
+  onReady,
+  onContextLost,
+}: BadgeSceneProps) {
   const assets = useBadgeAssets();
 
   return (
@@ -853,6 +875,7 @@ export default function BadgeScene({ onReady }: BadgeSceneProps) {
     >
       <HeroCamera />
       <PauseWhenOffscreen />
+      <ContextLossWatcher onContextLost={onContextLost} />
       {/* 환경 반사로 케이스 광택을, 뒤쪽 보조광으로 케이스 윤곽을 살린다 */}
       <StudioEnvironment />
       <ambientLight intensity={0.8} />

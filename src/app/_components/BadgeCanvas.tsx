@@ -95,10 +95,13 @@ export default function BadgeCanvas() {
           />
         </picture>
       )}
-      {isWide && (
+      {isWide && status !== "failed" && (
         <FallbackBoundary onError={() => setStatus("failed")}>
           <div className={styles.canvas} aria-hidden="true">
-            <BadgeScene onReady={() => setStatus("ready")} />
+            <BadgeScene
+              onReady={() => setStatus("ready")}
+              onContextLost={() => setStatus("failed")}
+            />
           </div>
         </FallbackBoundary>
       )}
