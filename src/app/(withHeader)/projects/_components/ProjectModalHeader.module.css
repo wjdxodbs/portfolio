@@ -11,19 +11,10 @@
   flex-wrap: wrap;
 }
 
-.typeBadge {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  padding: var(--badge-padding-md);
-  border-radius: var(--radius-full);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-border);
-  color: var(--accent);
-}
-
 .period,
 .duration {
-  font-size: 0.9375rem;
+  /* 목록의 기간(Ledger .period)과 같은 크기 */
+  font-size: 0.8125rem;
   color: var(--foreground-secondary);
 }
 
@@ -57,41 +48,11 @@
 }
 
 .links {
+  /* .srOnly가 스크롤 영역 밖이 아니라 이 안에 놓이게 한다 */
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.link {
-  /* .srOnly가 스크롤 영역 밖이 아니라 링크 안에 놓이게 한다 */
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--glass-bg-subtle);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--foreground);
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
-}
-
-@media (hover: hover) {
-  /* 색을 지정하지 않으면 globals.css의 a:hover가 글자만 amber로 바꾼다 */
-  .link:hover {
-    background: var(--glass-bg);
-    color: var(--foreground);
-  }
-}
-
-.link:active {
-  border-color: var(--accent);
-  background: var(--glass-bg);
 }
 
 .srOnly {

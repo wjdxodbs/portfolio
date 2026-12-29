@@ -3,6 +3,8 @@ import { Globe } from "lucide-react";
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
 import { PROJECT_TYPE_LABEL } from "@/app/_constants/labels";
 import Period from "@/components/common/Period";
+import Button from "@/components/ui/Button";
+import Pill from "@/components/ui/Pill";
 import TechBadge from "./TechBadge";
 import styles from "./ProjectModalHeader.module.css";
 
@@ -14,9 +16,7 @@ export default function ProjectModalHeader({ project }: ProjectModalHeaderProps)
   return (
     <div className={styles.header}>
       <div className={styles.headerMeta}>
-        <span className={styles.typeBadge}>
-          {PROJECT_TYPE_LABEL[project.type]}
-        </span>
+        <Pill>{PROJECT_TYPE_LABEL[project.type]}</Pill>
         <Period period={project.period} className={styles.period} />
         <span className={styles.duration}>{project.duration}</span>
       </div>
@@ -25,28 +25,32 @@ export default function ProjectModalHeader({ project }: ProjectModalHeaderProps)
         {(project.githubUrl || project.liveUrl) && (
           <div className={styles.links}>
             {project.githubUrl && (
-              <a
+              <Button
+                as="a"
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.link}
+                variant="secondary"
+                size="sm"
               >
                 <Image src="/icons/github.svg" alt="" width={18} height={18} />
                 GitHub
                 <span className={styles.srOnly}>(새 탭)</span>
-              </a>
+              </Button>
             )}
             {project.liveUrl && (
-              <a
+              <Button
+                as="a"
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.link}
+                variant="secondary"
+                size="sm"
               >
                 <Globe size={18} aria-hidden="true" />
                 사이트
                 <span className={styles.srOnly}>(새 탭)</span>
-              </a>
+              </Button>
             )}
           </div>
         )}

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 
 // globals.css의 --transition-loop(2s)와 맞춘다. 토스트 애니메이션 길이와 같다
-const TOAST_DURATION = 2000;
+const TOAST_DURATION_MS = 2000;
 
 type CopyStatus = "idle" | "copied" | "failed";
 
@@ -29,7 +29,7 @@ export function useCopyToClipboard() {
     }
     // 실패는 직접 복사하라는 안내라, 읽기 전에 사라지지 않게 다시 누를 때까지 남긴다
     if (next === "failed") return;
-    timerRef.current = setTimeout(() => setStatus("idle"), TOAST_DURATION);
+    timerRef.current = setTimeout(() => setStatus("idle"), TOAST_DURATION_MS);
   };
 
   const copyToClipboard = async (value: string) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import CtaButton from "@/components/ui/CtaButton";
+import Button from "@/components/ui/Button";
 import { Copy } from "lucide-react";
 import { useCopyToClipboard } from "../_hooks/useCopyToClipboard";
 import styles from "./CopyButton.module.css";
@@ -21,17 +21,16 @@ export default function CopyButton({ value, label }: CopyButtonProps) {
 
   return (
     <div className={styles.copyWrapper}>
-      <CtaButton
+      <Button
         as="button"
         type="button"
-        variant="secondary"
+        variant="ghost"
         size="icon"
-        className={styles.iconButton}
         onClick={() => copyToClipboard(value)}
         aria-label={`${label} 복사`}
       >
         <Copy size={16} aria-hidden="true" />
-      </CtaButton>
+      </Button>
       {/* 토스트가 곧 안내: role="status"(암묵적 aria-live="polite")는 항상 DOM에 있어야 변경을 감지한다.
           key로 다시 붙여야 같은 결과가 연달아 나와도 애니메이션과 낭독이 다시 일어난다 */}
       <span role="status">

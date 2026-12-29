@@ -10,7 +10,7 @@ import ProjectModalSection from "./ProjectModalSection";
 import ProjectModalRetrospect from "./ProjectModalRetrospect";
 import styles from "./ProjectModal.module.css";
 
-const MODAL_CLOSE_DURATION = 300;
+const MODAL_CLOSE_DURATION_MS = 300;
 
 interface ProjectModalProps {
   project: Project;
@@ -61,7 +61,7 @@ export default function ProjectModal({
     ).matches;
     const timeout = setTimeout(
       () => dialogRef.current?.close(),
-      isMotionReduced ? 0 : MODAL_CLOSE_DURATION,
+      isMotionReduced ? 0 : MODAL_CLOSE_DURATION_MS,
     );
     return () => clearTimeout(timeout);
   }, [isClosing]);

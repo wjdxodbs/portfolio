@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
-import CtaButton from "@/components/ui/CtaButton";
+import Button from "@/components/ui/Button";
+import Pill from "@/components/ui/Pill";
 import { heroNotes } from "@/app/_constants/heroNotes";
 import { resume } from "@/app/_constants/contact";
 import HeroStats from "./HeroStats";
@@ -14,8 +15,10 @@ export default function Hero() {
         <div className={styles.inner}>
           <div className={styles.text}>
             <p className={styles.status}>
-              <span className={styles.statusDot} />
-              즉시 입사 가능
+              <Pill>
+                <span className={styles.statusDot} />
+                즉시 입사 가능
+              </Pill>
             </p>
             <h1 className={styles.headline}>
               <span className={styles.line}>
@@ -34,20 +37,19 @@ export default function Hero() {
             </p>
             <HeroStats />
             <div className={styles.ctas}>
-              <CtaButton as={Link} href="/projects" variant="primary" size="lg">
+              <Button as={Link} href="/projects" variant="primary">
                 프로젝트 보기
                 <ArrowRight size={16} aria-hidden="true" />
-              </CtaButton>
-              <CtaButton
+              </Button>
+              <Button
                 as="a"
                 href={resume.href}
                 download={resume.fileName}
                 variant="outline"
-                size="lg"
               >
                 이력서 다운로드
                 <Download size={16} aria-hidden="true" />
-              </CtaButton>
+              </Button>
             </div>
           </div>
         </div>

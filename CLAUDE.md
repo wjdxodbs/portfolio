@@ -31,7 +31,7 @@ npm run lint     # ESLint
   - 겪은 일: Windows에서 모달을 열거나 짧은 페이지로 옮기면 화면이 옆으로 밀렸다. (c975369)
 - **CSS로 할 수 있는 움직임은 JS로 만들지 않는다.**
   - 겪은 일: JS로 만든 Hero 숫자 카운트업이 JS가 꺼졌거나 hydration 전이면 `0+`로 보였다. (4e24152)
-- **`<CtaButton>`은 `as={Link}`, `as="a"`, `as="button"`으로 쓴다. `<Link>`, `<a>`, `<button>`으로 감싸지 않는다.**
+- **`<Button>`은 `as={Link}`, `as="a"`, `as="button"`으로 쓴다. `<Link>`, `<a>`, `<button>`으로 감싸지 않는다.**
   - 이유: 링크나 버튼이 겹치면 잘못된 HTML이 된다.
   - 겪은 일: `as`를 빼면 누를 수 없는 `div`가 되는 구조여서 필수 prop으로 바꿨다. (1f3c6d4)
 
@@ -42,7 +42,8 @@ npm run lint     # ESLint
 - **`"use client"`는 상호작용이 필요한 부분만 떼어 붙인다.** 무겁고 브라우저에서만 도는 것은 `next/dynamic`과 `ssr: false`로 분리한다. 예: `BadgeScene`. `ProjectModal`은 약 3KB라 분리하지 않는다. 따로 받게 두면 첫 클릭이 늦고, 받지 못했을 때 페이지 전체가 오류 화면이 된다.
 - **성능 문제를 측정하기 전에는 `memo`, `useCallback`, `useMemo`를 쓰지 않는다.** 이 사이트는 대부분 정적인 데이터라 코드만 복잡해진다.
 - **아이콘은 `lucide-react`를 쓰고 `size`와 `aria-hidden="true"`를 넣는다.** 브랜드와 기술 로고는 이미지로 쓰고, 기술 로고는 `techIcons.ts`에 등록한다.
-- **`CtaButton`의 아이콘은 글자 뒤에 둔다.** hover에서는 아이콘만 움직이고 버튼 크기는 바꾸지 않는다.
+- **버튼 디자인은 `components/ui/Button`에, 알약 모양 라벨은 `components/ui/Pill`에만 둔다.** 쓰는 쪽은 `Button`의 `variant`와 `size`를 고르고 동작만 작성한다. 다른 모양이 필요하면 덮어쓰지 않고 `variant`를 더한다. 예외는 Hero 하나로, 320px 폰에서 두 버튼이 한 줄에 들어가도록 640px 이하에서 여백과 배치만 덮어쓴다. 모달의 원형 닫기 버튼처럼 한 곳에만 있는 특이한 모양은 그 파일에 둔다.
+- **`Button`의 아이콘은 글자 뒤에 둔다.** hover에서는 아이콘만 움직이고 버튼 크기는 바꾸지 않는다. 모달의 GitHub·사이트 링크처럼 어디로 가는지 나타내는 아이콘은 글자 앞에 두고 움직이지 않는다.
 - **새 페이지의 `metadata`에는 `alternates.canonical`과 `openGraph`의 `...OG_SITE`, `images: [OG_IMAGE]`를 넣는다.** canonical이 빠지면 layout에 적힌 홈 주소를 물려받는다. `openGraph`는 layout의 값과 합쳐지지 않고 통째로 바뀌어, 빼면 공유 이미지와 사이트 이름이 사라진다. `sitemap.ts`에도 주소를 추가한다.
 
 ## 스타일
@@ -67,8 +68,8 @@ npm run lint     # ESLint
 - **목록의 글자와 행에 스크롤 등장 효과를 넣지 않는다.** 훑어보거나 링크로 바로 들어온 사람에게 키워드가 가려져서 뺐다. 스크롤에 맞춰 나타나는 것은 섹션 제목 옆의 선뿐이다.
 - **새 움직임은 `prefers-reduced-motion`에서 끈다.**
 - **JS 타이머와 CSS 시간은 함께 바꾼다.** 어긋나면 애니메이션이 끝나기 전에 사라지거나 끝난 뒤에도 남는다.
-  - `MODAL_CLOSE_DURATION` 300ms와 `--transition-normal`
-  - `TOAST_DURATION` 2000ms와 `--transition-loop`
+  - `MODAL_CLOSE_DURATION_MS` 300ms와 `--transition-normal`
+  - `TOAST_DURATION_MS` 2000ms와 `--transition-loop`
 
 ## 모달
 
