@@ -11,6 +11,18 @@ const SECTIONS = [
 
 export default function SectionDots() {
   const [activeId, setActiveId] = useState("hero");
+  // 툴팁이 본문을 덮을 수 있어, 커서나 포커스를 옮기지 않고도 Esc로 닫게 한다
+  const [isLabelClosed, setIsLabelClosed] = useState(false);
+
+  useEffect(() => {
+    const closeOnEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsLabelClosed(true);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
+  const reopenLabel = () => setIsLabelClosed(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -39,8 +51,10 @@ export default function SectionDots() {
           className={`${styles.dot} ${activeId === id ? styles.active : ""}`}
           aria-label={`${label} 섹션으로 이동`}
           aria-current={activeId === id ? "location" : undefined}
+          onMouseEnter={reopenLabel}
+          onFocus={reopenLabel}
         >
-          <span className={styles.label}>{label}</span>
+          {!isLabelClosed && <span className={styles.label}>{label}</span>}
         </a>
       ))}
     </nav>

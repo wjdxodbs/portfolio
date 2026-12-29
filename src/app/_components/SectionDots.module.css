@@ -38,6 +38,7 @@
   }
 
   .dot:hover .label {
+    visibility: visible;
     opacity: 1;
   }
 }
@@ -58,6 +59,7 @@
 }
 
 .dot:focus-visible .label {
+  visibility: visible;
   opacity: 1;
 }
 
@@ -69,9 +71,12 @@
   font-size: 0.75rem;
   color: var(--foreground-secondary);
   white-space: nowrap;
+  /* 보일 때는 커서를 툴팁 위로 옮겨도 남고, 안 보일 때는 본문 클릭을 가로채지 않는다 */
+  visibility: hidden;
   opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--transition-fast);
+  transition:
+    opacity var(--transition-fast),
+    visibility var(--transition-fast);
   background: var(--background-secondary);
   padding: var(--badge-padding-md);
   border-radius: var(--radius-sm);
