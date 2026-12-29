@@ -10,19 +10,15 @@ import {
 } from "@/app/_constants/site";
 
 const ibmPlexSansKR = IBM_Plex_Sans_KR({
-  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   preload: false,
-  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-mono",
   preload: false,
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -45,9 +41,6 @@ export const metadata: Metadata = {
   authors: [{ name: "정태윤" }],
   creator: "정태윤",
   publisher: "정태윤",
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
     ...OG_SITE,
     url: SITE_URL,

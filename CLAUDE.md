@@ -44,7 +44,7 @@ npm run lint     # ESLint
 - **아이콘은 `lucide-react`를 쓰고 `size`와 `aria-hidden="true"`를 넣는다.** 브랜드와 기술 로고는 이미지로 쓰고, 기술 로고는 `techIcons.ts`에 등록한다.
 - **버튼 디자인은 `components/ui/Button`에, 알약 모양 라벨은 `components/ui/Pill`에만 둔다.** 쓰는 쪽은 `Button`의 `variant`와 `size`를 고르고 동작만 작성한다. 다른 모양이 필요하면 덮어쓰지 않고 `variant`를 더한다. 예외는 Hero 하나로, 320px 폰에서 두 버튼이 한 줄에 들어가도록 640px 이하에서 여백과 배치만 덮어쓴다. 모달의 원형 닫기 버튼처럼 한 곳에만 있는 특이한 모양은 그 파일에 둔다.
 - **`Button`의 아이콘은 글자 뒤에 둔다.** hover에서는 아이콘만 움직이고 버튼 크기는 바꾸지 않는다. 모달의 GitHub·사이트 링크처럼 어디로 가는지 나타내는 아이콘은 글자 앞에 두고 움직이지 않는다.
-- **새 페이지의 `metadata`에는 `alternates.canonical`과 `openGraph`의 `...OG_SITE`, `images: [OG_IMAGE]`를 넣는다.** canonical이 빠지면 layout에 적힌 홈 주소를 물려받는다. `openGraph`는 layout의 값과 합쳐지지 않고 통째로 바뀌어, 빼면 공유 이미지와 사이트 이름이 사라진다. `sitemap.ts`에도 주소를 추가한다.
+- **새 페이지의 `metadata`에는 `alternates.canonical`과 `openGraph`의 `...OG_SITE`, `images: [OG_IMAGE]`를 넣는다.** canonical은 layout에 두지 않아서, 빼면 그 페이지에는 아예 없다. `openGraph`는 layout의 값과 합쳐지지 않고 통째로 바뀌어, 빼면 공유 이미지와 사이트 이름이 사라진다. `sitemap.ts`에도 주소를 추가한다.
 
 ## 스타일
 

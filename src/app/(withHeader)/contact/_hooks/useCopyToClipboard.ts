@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useEffect, useRef } from "react";
 
 // globals.css의 --transition-loop(2s)와 맞춘다. 토스트 애니메이션 길이와 같다

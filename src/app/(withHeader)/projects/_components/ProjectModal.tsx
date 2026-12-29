@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
 import { X } from "lucide-react";
