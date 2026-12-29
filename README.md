@@ -38,7 +38,8 @@ src/
 │   ├── (withHeader)/        # 헤더가 붙는 페이지 (홈, projects, contact)
 │   ├── _components/         # 홈 섹션과 3D 사원증
 │   ├── _constants/          # 홈 데이터와 여러 페이지가 함께 쓰는 데이터
-│   └── _types/
+│   ├── _types/
+│   └── _utils/              # 사원증 그림과 줄 모양 계산
 ├── components/              # 공용 UI (layout, ui, common)
 └── utils/                   # 페이지와 공용 UI가 함께 쓰는 함수
 ```

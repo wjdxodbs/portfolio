@@ -37,7 +37,7 @@ npm run lint     # ESLint
 
 ## 구조와 컴포넌트
 
-- **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`에, 공용 컴포넌트는 `src/components`에, 여러 페이지와 공용 컴포넌트가 함께 쓰는 함수는 `src/utils`에 둔다.
+- **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`, `_utils`에, 공용 컴포넌트는 `src/components`에, 여러 페이지와 공용 컴포넌트가 함께 쓰는 함수는 `src/utils`에 둔다.
 - **여러 곳에서 쓰는 값은 한 파일에서 가져온다.** 연락처와 이력서 경로는 `_constants/contact.ts`, 사이트 주소는 `_constants/site.ts`의 `SITE_URL`에 있다. 이메일은 두 곳, 사이트 주소는 여섯 곳에 따로 적혀 있어 한쪽만 고치면 어긋날 수 있었다. (f9c4edd, 420c3f8)
 - **`"use client"`는 상호작용이 필요한 부분만 떼어 붙인다.** 무겁고 브라우저에서만 도는 것은 `next/dynamic`과 `ssr: false`로 분리한다. 예: `BadgeScene`. `ProjectModal`은 약 3KB라 분리하지 않는다. 따로 받게 두면 첫 클릭이 늦고, 받지 못했을 때 페이지 전체가 오류 화면이 된다.
 - **성능 문제를 측정하기 전에는 `memo`, `useCallback`, `useMemo`를 쓰지 않는다.** 이 사이트는 대부분 정적인 데이터라 코드만 복잡해진다.
@@ -112,7 +112,7 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
 
 사원증은 세 가지 모습이 있고 서로 같아 보여야 합니다.
 
-- `BadgeScene`: 3D 사원증. 768px보다 넓은 화면에서만 불러온다.
+- `BadgeScene`: 3D 사원증. 768px보다 넓은 화면에서만 불러온다. 앞뒤 면 그림은 `_utils/badgeFaces.ts`, 줄 모양은 `_utils/badgeStrap.ts`에 있다.
 - `public/badge-poster.webp`: 3D 코드(약 1MB)를 받는 동안 보여 주는 이미지. 멈춘 3D 사원증을 찍은 것이다.
 - `BadgeCard`: 3D를 띄우지 못할 때 대신 나오는 CSS 사원증.
 
@@ -131,7 +131,7 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
 - **사원증의 모습이 바뀌면 `public/badge-poster.webp`를 다시 찍는다.** 안 찍으면 로딩 중에 예전 사원증이 보인다. 다음을 바꿀 때 해당한다.
   - 앞면에 보이는 것: `badge.ts`의 이름·영문 이름·직무, 사진, `logo-ink.svg`
   - 색 토큰 `--accent`, `--foreground-bright`, `--background`와 본문 글꼴
-  - `BadgeScene.tsx`의 모양, 재질, 조명, 카메라, 위치 비율, 물리 값
+  - `BadgeScene.tsx`, `badgeFaces.ts`, `badgeStrap.ts`의 모양, 재질, 조명, 카메라, 위치 비율, 물리 값
   - 뒷면(이메일, 안내 문구, QR)만 바뀌면 찍지 않아도 된다.
 
 찍는 방법은 다음과 같습니다.

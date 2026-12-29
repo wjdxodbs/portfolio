@@ -15,49 +15,41 @@ import type { RapierRigidBody } from "@react-three/rapier";
 import type { Group } from "three";
 import {
   AdditiveBlending,
-  BufferAttribute,
-  BufferGeometry,
-  CanvasTexture,
   CatmullRomCurve3,
   DoubleSide,
   ExtrudeGeometry,
   MathUtils,
   PerspectiveCamera,
-  SRGBColorSpace,
   Shape,
   PMREMGenerator,
   Vector3,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { badge } from "@/app/_constants/badge";
-import { contact } from "@/app/_constants/contact";
+import {
+  CASE_COLOR,
+  CASE_H,
+  CASE_W,
+  INSERT,
+  TEX_H,
+  TEX_RADIUS,
+  TEX_W,
+  useBadgeAssets,
+} from "@/app/_utils/badgeFaces";
+import type { BadgeAssets } from "@/app/_utils/badgeFaces";
+import {
+  CORD_COLOR,
+  CORD_EXIT_GAP,
+  createStrap,
+  layStrap,
+} from "@/app/_utils/badgeStrap";
 
-// 카드를 끼우는 하드 케이스. 실제 케이스형 사원증처럼 카드(CR80)보다 조금 크고 두껍다
-const CASE_W = 1.6;
-const CASE_H = 2.5;
 const CASE_D = 0.07;
 const CASE_BEVEL = 0.012;
 // 앞뒤 텍스처 평면을 몸통 면에서 띄우는 간격. 겹치면 면이 깜빡인다
 const FACE_GAP = 0.002;
-const TEX_W = 640;
-const TEX_H = 1000;
-const TEX_RADIUS = 40;
 const CASE_RADIUS = (TEX_RADIUS / TEX_W) * CASE_W;
-// 케이스 안에 끼운 카드가 보이는 영역(텍스처 좌표). 위쪽은 줄이 나오는 자리라 여백이 더 크다
-const INSERT = { x: 34, y: 70, w: 572, h: 896, r: 20, band: 110 };
-
-// 아이보리 케이스와 같은 계열 줄. 어두운 배경에서 케이스 윤곽이 또렷하게 읽히고, 액센트는 카드 아래 띠에만 남긴다.
-// 줄은 케이스보다 한 단계 어둡게: 같은 밝기면 어두운 배경에서 흰 선처럼 튄다
-const CASE_COLOR = "#d6d0c5";
-const CORD_COLOR = "#b8b1a4";
-
-// 클립 없이 줄이 케이스 윗면 양 끝(모서리 곡선 안쪽)에서 바로 나온다. 물리 고리는 윗면 가운데에 둔다
+// 물리 고리는 케이스 윗면 가운데에 둔다
 const CASE_TOP = CASE_H / 2;
-const CORD_EXIT_GAP = CASE_W - 0.36;
-const CORD_WIDTH = 0.045;
-// 아래에서부터 곡선 길이의 이 비율만큼은 줄이 카드와 똑같이 돌고, 그 위에서 풀린다. 두 가닥 간격이 넓어
-// 화면 안에서 풀리면 뒤집을 때 물방울 모양으로 오므라든다. 화면에 보이는 아래쪽(약 40%)보다 넉넉하게 잡는다
-const CORD_TWIST_HOLD = 0.6;
 
 // 줄 한 마디 길이. 마디 3개로 천장에서 고리까지 이어진다
 const SEGMENT = 1;
@@ -75,11 +67,6 @@ const ANCHOR_X_RATIO = 0.22;
 // 넓은 모니터에서 카드가 글과 멀어지지 않게, 중심에서의 거리를 콘텐츠 폭(--container-width)의 이 비율로 제한한다.
 // 1200px 기준 420px라 카드 오른쪽 끝이 콘텐츠 영역 안에 남는다
 const ANCHOR_X_MAX_RATIO = 0.35;
-// 목에 거는 줄처럼 두 가닥이 위로 갈수록 벌어지는 폭
-const CORD_SPREAD = 0.45;
-const CORD_ROWS = 32;
-// 끝 단면을 케이스 윗변에 맞출 때 허용하는 최소 직각 성분. 0.5면 끝 너비가 최대 2배까지 늘어난다
-const MITER_MIN = 0.5;
 // 카드가 보여야 할 면(앞 또는 뒤)을 향하도록 되돌리는 힘
 const FACE_GAIN = 0.12;
 // 목표 각도와 이만큼(rad) 이상 어긋나 있으면 카드를 깨워 둔다. 물리 엔진은 느려진 물체를 재우는데,
@@ -106,166 +93,6 @@ const SEGMENT_PROPS = {
   collisionGroups: interactionGroups(0, []),
 } as const;
 
-interface BadgeAssets {
-  front: CanvasTexture;
-  back: CanvasTexture;
-}
-
-interface Palette {
-  accent: string;
-  card: string;
-  ink: string;
-  sans: string;
-}
-
-function toTexture(canvas: HTMLCanvasElement) {
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  return texture;
-}
-
-function drawCover(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  box: { x: number; y: number; w: number; h: number },
-) {
-  const scale = Math.max(box.w / img.naturalWidth, box.h / img.naturalHeight);
-  const sw = box.w / scale;
-  const sh = box.h / scale;
-  ctx.drawImage(
-    img,
-    (img.naturalWidth - sw) / 2,
-    (img.naturalHeight - sh) / 2,
-    sw,
-    sh,
-    box.x,
-    box.y,
-    box.w,
-    box.h,
-  );
-}
-
-// 케이스 테두리 + 그 안에 끼운 카드. 앞뒤 공통 바탕
-function drawFace(
-  p: Palette,
-  side: "front" | "back",
-  draw: (ctx: CanvasRenderingContext2D) => void,
-) {
-  const canvas = document.createElement("canvas");
-  canvas.width = TEX_W;
-  canvas.height = TEX_H;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("2D canvas context를 만들 수 없습니다");
-
-  ctx.beginPath();
-  ctx.roundRect(0, 0, TEX_W, TEX_H, TEX_RADIUS);
-  ctx.fillStyle = CASE_COLOR;
-  ctx.fill();
-
-  ctx.beginPath();
-  ctx.roundRect(INSERT.x, INSERT.y, INSERT.w, INSERT.h, INSERT.r);
-  ctx.save();
-  ctx.clip();
-  ctx.fillStyle = p.card;
-  ctx.fillRect(INSERT.x, INSERT.y, INSERT.w, INSERT.h);
-  // 아래 띠는 직무를 찍는 자리라, 찍을 내용이 없는 뒷면에는 두지 않는다
-  if (side === "front") {
-    ctx.fillStyle = p.accent;
-    ctx.fillRect(
-      INSERT.x,
-      INSERT.y + INSERT.h - INSERT.band,
-      INSERT.w,
-      INSERT.band,
-    );
-  }
-  ctx.restore();
-  // 케이스와 카드의 경계선. 케이스도 카드도 밝아서 진하게 둔다
-  ctx.globalAlpha = 0.3;
-  ctx.strokeStyle = p.ink;
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.globalAlpha = 1;
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = p.ink;
-  draw(ctx);
-  return toTexture(canvas);
-}
-
-function readPalette(): Palette {
-  // 색과 글꼴은 globals.css 토큰을 그대로 읽어 사이트와 어긋나지 않게 한다
-  const root = getComputedStyle(document.documentElement);
-  const body = getComputedStyle(document.body);
-  return {
-    accent: root.getPropertyValue("--accent").trim(),
-    card: root.getPropertyValue("--foreground-bright").trim(),
-    ink: root.getPropertyValue("--background").trim(),
-    sans: body.fontFamily,
-  };
-}
-
-function createAssets(
-  img: HTMLImageElement,
-  qr: HTMLImageElement,
-  logo: HTMLImageElement,
-): BadgeAssets {
-  const p = readPalette();
-  const center = TEX_W / 2;
-
-  // Hero 글에 이미 있는 스택·상태는 빼고 신원(사진·이름·직무)만 둔다.
-  // 텍스처 글자는 화면에서 약 0.4배로 줄어 보이므로 28px 아래로 내리지 않는다
-  const front = drawFace(p, "front", (ctx) => {
-    const photo = { x: 150, y: 180, w: 340, h: 436 };
-    ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(photo.x, photo.y, photo.w, photo.h, 14);
-    ctx.clip();
-    drawCover(ctx, img, photo);
-    ctx.restore();
-
-    // 로고를 30px 글자 크기로 둔다: 윤곽선 상자 높이는 글자 크기의 0.94배(28), 윗끝은 기준선(INSERT.y + 70) 위 0.83배(25)
-    const logoH = 28;
-    const logoW = (logo.naturalWidth / logo.naturalHeight) * logoH;
-    ctx.globalAlpha = 0.8;
-    ctx.drawImage(logo, center - logoW / 2, INSERT.y + 45, logoW, logoH);
-    ctx.globalAlpha = 1;
-
-    // 실물 사원증처럼 이름을 크게, 그 아래 여권식 영문 이름을 작게, 직무는 아래 색 띠에 찍는다.
-    // 이름 두 줄은 사진과 띠 사이의 세로 가운데에 놓는다
-    ctx.font = `700 76px ${p.sans}`;
-    ctx.fillText(badge.name, center, 744);
-    ctx.globalAlpha = 0.75;
-    ctx.font = `500 28px ${p.sans}`;
-    ctx.letterSpacing = "3px";
-    ctx.fillText(badge.nameEn, center, 788);
-    ctx.letterSpacing = "0px";
-    ctx.globalAlpha = 1;
-    ctx.font = `600 32px ${p.sans}`;
-    ctx.letterSpacing = "1px";
-    ctx.fillText(badge.role, center, INSERT.y + INSERT.h - 44);
-    ctx.letterSpacing = "0px";
-  });
-
-  // 뒷면은 연락처 용도라 로고 없이, 내용 블록을 카드 영역의 세로 가운데에 놓는다
-  const back = drawFace(p, "back", (ctx) => {
-    ctx.globalAlpha = 0.85;
-    ctx.font = `400 30px ${p.sans}`;
-    ctx.fillText(badge.noteLines[0], center, 283);
-    ctx.fillText(badge.noteLines[1], center, 325);
-    ctx.globalAlpha = 1;
-    ctx.font = `600 32px ${p.sans}`;
-    ctx.fillText(contact.email.value, center, 399);
-
-    const qrSize = 280;
-    ctx.drawImage(qr, center - qrSize / 2, 451, qrSize, qrSize);
-    ctx.globalAlpha = 0.75;
-    ctx.font = `500 28px ${p.sans}`;
-    ctx.fillText(badge.qrCaption, center, 771);
-  });
-
-  return { front, back };
-}
-
 // 모서리가 둥근 케이스 몸통. 앞뒤 면은 같은 윤곽의 텍스처 평면이 덮는다
 function createCaseGeometry() {
   const w = CASE_W / 2 - CASE_BEVEL;
@@ -290,141 +117,10 @@ function createCaseGeometry() {
   }).translate(0, 0, -depth / 2);
 }
 
-function useBadgeAssets() {
-  const [assets, setAssets] = useState<BadgeAssets | null>(null);
-  const [error, setError] = useState<Error | null>(null);
-
-  useEffect(() => {
-    let created: BadgeAssets | null = null;
-    let cancelled = false;
-    const photo = new Image();
-    photo.src = badge.photoSrc;
-    const qr = new Image();
-    qr.src = badge.qrSrc;
-    const logo = new Image();
-    logo.src = badge.logoSrc;
-
-    Promise.all([
-      photo.decode(),
-      qr.decode(),
-      logo.decode(),
-      document.fonts.ready,
-    ])
-      .then(() => {
-        if (cancelled) return;
-        created = createAssets(photo, qr, logo);
-        setAssets(created);
-      })
-      .catch((cause: unknown) => {
-        if (cancelled) return;
-        setError(new Error("사원증 텍스처를 만들지 못했습니다", { cause }));
-      });
-
-    return () => {
-      cancelled = true;
-      created?.front.dispose();
-      created?.back.dispose();
-    };
-  }, []);
-
-  // 렌더 중에 던져야 BadgeCanvas의 FallbackBoundary가 받아 CSS 사원증으로 바꾼다
-  if (error) throw error;
-  return assets;
-}
-
-// 가는 줄 한 가닥. 꼭짓점 버퍼를 한 번 만들고 매 프레임 위치만 덮어쓴다
-function createStrap() {
-  const rows = CORD_ROWS + 1;
-  const index: number[] = [];
-  for (let i = 0; i < CORD_ROWS; i++) {
-    const a = i * 2;
-    index.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
-  }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute(
-    "position",
-    new BufferAttribute(new Float32Array(rows * 6), 3),
-  );
-  geometry.setIndex(index);
-  return {
-    geometry,
-    centers: Array.from({ length: rows }, () => new Vector3()),
-  };
-}
-
-type Strap = ReturnType<typeof createStrap>;
-
 // useFrame 안에서 매 프레임 새 객체를 만들지 않도록 재사용하는 계산용 벡터
 const pointerWorld = new Vector3();
 const pointerDir = new Vector3();
-const strapSide = new Vector3();
-const strapEndFix = new Vector3();
 const caseEdge = new Vector3();
-const TOWARD_CAMERA = new Vector3(0, 0, 1);
-
-// 곡선(고리 → 천장)을 따라 가닥을 놓는다. 케이스 윗면에서는 두 가닥이 CORD_EXIT_GAP만큼 떨어져 있고
-// 위로 갈수록 벌어진다. end는 이 가닥이 실제로 붙어야 할 케이스 위 월드 좌표, edge는 케이스 윗변 방향
-function layStrap(
-  strap: Strap,
-  curve: CatmullRomCurve3,
-  side: 1 | -1,
-  yaw: number,
-  end: Vector3,
-  edge: Vector3,
-) {
-  const { centers, geometry } = strap;
-  centers.forEach((center, i) => {
-    const t = i / CORD_ROWS;
-    curve.getPoint(t, center);
-    // 아래 끝은 카드와 같이 돌고 위로 갈수록 풀린다. 카드를 뒤집으면 줄이 한 번 꼬인다
-    const twist = yaw * Math.min(1, (1 - t) / (1 - CORD_TWIST_HOLD));
-    const reach = side * (CORD_EXIT_GAP / 2 + CORD_SPREAD * t);
-    center.x += Math.cos(twist) * reach;
-    center.z -= Math.sin(twist) * reach;
-  });
-  // 위 계산은 카드가 Y축으로만 돈다고 본다. 간격이 넓어 카드가 기울면 끝이 케이스에서 떨어지므로
-  // 실제 끝점과의 차이를 아래쪽일수록 크게 더해 맞춘다
-  strapEndFix.subVectors(end, centers[0]);
-  centers.forEach((center, i) => {
-    const fade = (1 - i / CORD_ROWS) ** 2;
-    center.addScaledVector(strapEndFix, fade);
-  });
-
-  const position = geometry.getAttribute("position");
-  centers.forEach((center, i) => {
-    const next = centers[Math.min(i + 1, CORD_ROWS)];
-    const prev = centers[Math.max(i - 1, 0)];
-    strapSide
-      .subVectors(next, prev)
-      .cross(TOWARD_CAMERA)
-      .normalize()
-      .multiplyScalar(CORD_WIDTH / 2);
-    // 끝은 줄에 직각으로 자르면 카드가 줄과 다른 각도로 기울 때 한쪽 모서리가 케이스 윗변에서 떠 틈이 보인다.
-    // 끝 단면을 케이스 윗변에 눕혀(마이터) 두 꼭짓점이 모두 윗변에 닿게 한다. 너비는 줄에 직각인 성분으로 맞추고,
-    // 윗변이 줄과 거의 나란해지면 끝이 길게 늘어나므로 배율을 제한한다
-    if (i === 0) {
-      const along = edge.dot(strapSide) / (CORD_WIDTH / 2);
-      const scale =
-        CORD_WIDTH /
-        2 /
-        (Math.sign(along || 1) * Math.max(Math.abs(along), MITER_MIN));
-      strapSide.copy(edge).multiplyScalar(scale);
-    }
-    position.setXYZ(
-      i * 2,
-      center.x - strapSide.x,
-      center.y - strapSide.y,
-      center.z - strapSide.z,
-    );
-    position.setXYZ(
-      i * 2 + 1,
-      center.x + strapSide.x,
-      center.y + strapSide.y,
-      center.z + strapSide.z,
-    );
-  });
-  position.needsUpdate = true;
-}
 
 // 광택 재질이 비출 주변 환경. three에 들어 있는 RoomEnvironment를 미리 걸러(PMREM) 장면 환경으로 쓴다.
 // 앞뒤 면은 meshBasicMaterial이라 영향을 받지 않아 사진 색은 그대로다
