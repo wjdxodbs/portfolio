@@ -37,7 +37,7 @@ npm run lint     # ESLint
 
 ## 구조와 컴포넌트
 
-- **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`에, 공용 컴포넌트는 `src/components`에 둔다.
+- **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`에, 공용 컴포넌트는 `src/components`에, 여러 페이지와 공용 컴포넌트가 함께 쓰는 함수는 `src/utils`에 둔다.
 - **여러 곳에서 쓰는 값은 한 파일에서 가져온다.** 연락처와 이력서 경로는 `_constants/contact.ts`, 사이트 주소는 `_constants/site.ts`의 `SITE_URL`에 있다. 이메일은 두 곳, 사이트 주소는 여섯 곳에 따로 적혀 있어 한쪽만 고치면 어긋날 수 있었다. (f9c4edd, 420c3f8)
 - **`"use client"`는 상호작용이 필요한 부분만 떼어 붙인다.** 무겁고 브라우저에서만 도는 것은 `next/dynamic`과 `ssr: false`로 분리한다. 예: `BadgeScene`. `ProjectModal`은 약 3KB라 분리하지 않는다. 따로 받게 두면 첫 클릭이 늦고, 받지 못했을 때 페이지 전체가 오류 화면이 된다.
 - **성능 문제를 측정하기 전에는 `memo`, `useCallback`, `useMemo`를 쓰지 않는다.** 이 사이트는 대부분 정적인 데이터라 코드만 복잡해진다.

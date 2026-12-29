@@ -39,7 +39,8 @@ src/
 │   ├── _components/         # 홈 섹션과 3D 사원증
 │   ├── _constants/          # 홈 데이터와 여러 페이지가 함께 쓰는 데이터
 │   └── _types/
-└── components/              # 공용 UI (layout, ui, common)
+├── components/              # 공용 UI (layout, ui, common)
+└── utils/                   # 페이지와 공용 UI가 함께 쓰는 함수
 ```
 
 - Projects·Contact에서만 쓰는 컴포넌트·훅·데이터는 그 페이지 폴더 안의 `_components`, `_hooks`, `_constants` 등에 둡니다.

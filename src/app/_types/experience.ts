@@ -1,4 +1,4 @@
-import type { PeriodText } from "@/components/common/Period";
+import type { PeriodText } from "@/utils/period";
 
 type CategoryType = "career" | "education" | "certificate" | "award";
 

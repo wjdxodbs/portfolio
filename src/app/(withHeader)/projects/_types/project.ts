@@ -1,4 +1,4 @@
-import type { PeriodText } from "@/components/common/Period";
+import type { PeriodText } from "@/utils/period";
 import type { TechName } from "@/app/(withHeader)/projects/_utils/techIcons";
 
 export interface ProjectImage {
