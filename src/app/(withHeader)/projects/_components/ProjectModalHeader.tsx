@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Globe } from "lucide-react";
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
-import { PROJECT_TYPE_LABEL } from "@/app/_constants/labels";
+import { PROJECT_TYPE_LABEL } from "@/app/(withHeader)/projects/_constants/labels";
 import Period from "@/components/common/Period";
 import Button from "@/components/ui/Button";
 import Pill from "@/components/ui/Pill";

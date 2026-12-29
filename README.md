@@ -43,7 +43,7 @@ src/
 ```
 
 - Projects·Contact에서만 쓰는 컴포넌트·훅·데이터는 그 페이지 폴더 안의 `_components`, `_hooks`, `_constants` 등에 둡니다.
-- 홈 섹션은 `src/app/_components`에 있고, 여러 페이지가 함께 쓰는 데이터(연락처, 라벨, 사이트 주소)는 `src/app/_constants`, `src/app/_types`에 둡니다.
+- 홈 섹션은 `src/app/_components`에 있고, 여러 페이지가 함께 쓰는 데이터(연락처, 사이트 주소)는 `src/app/_constants`, `src/app/_types`에 둡니다.
 
 ## 실행
 

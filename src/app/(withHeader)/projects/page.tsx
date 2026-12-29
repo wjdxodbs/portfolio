@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ProjectList from "./_components/ProjectList";
+import ProjectModalFromUrl from "./_components/ProjectModalFromUrl";
 import SectionHeader from "@/components/common/SectionHeader";
 import { OG_IMAGE, OG_SITE, SITE_URL } from "@/app/_constants/site";
 
@@ -21,6 +23,9 @@ export default function ProjectsPage() {
         <SectionHeader label="Projects" as="h1" />
 
         <ProjectList />
+        <Suspense fallback={null}>
+          <ProjectModalFromUrl />
+        </Suspense>
       </div>
     </div>
   );
