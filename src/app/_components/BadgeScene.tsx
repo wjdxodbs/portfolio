@@ -9,6 +9,7 @@ import {
   Physics,
   RigidBody,
   interactionGroups,
+  useAfterPhysicsStep,
   useRopeJoint,
   useSphericalJoint,
 } from "@react-three/rapier";
@@ -614,6 +615,30 @@ function Badge({ assets, onReady }: BadgeProps) {
     [0, CASE_TOP, 0],
   ]);
 
+  // 돌리는 힘은 화면 프레임이 아니라 물리 단계마다 준다. 프레임마다 주면 주사율이 높은 모니터에서 더 세게 돈다
+  useAfterPhysicsStep(() => {
+    const cardBody = card.current;
+    if (!cardBody) return;
+    // 카드의 Y축 회전각. -π~π에서 끊기지 않게 누적해서 쓴다: 끊기면 뒤집힌 상태(π 근처)에서
+    // 줄 꼬임 방향이 프레임마다 바뀌고, 뒤집을 때마다 같은 방향으로 돌아 줄이 계속 감긴다
+    const q = cardBody.rotation();
+    const rawYaw = Math.atan2(
+      2 * (q.w * q.y + q.x * q.z),
+      1 - 2 * (q.y * q.y + q.x * q.x),
+    );
+    const step = rawYaw - yaw.current;
+    yaw.current += Math.atan2(Math.sin(step), Math.cos(step));
+
+    // 보여야 할 면을 향해 Y축으로 돌린다. 목표에 닿은 뒤에는 깨우지 않는다:
+    // 단계마다 깨우면 멈춰야 할 때도 계속 떨린다
+    const spin = cardBody.angvel();
+    const error = (flipped.current ? Math.PI : 0) - yaw.current;
+    cardBody.setAngvel(
+      { x: spin.x, y: spin.y + error * FACE_GAIN, z: spin.z },
+      Math.abs(error) > FACE_TOLERANCE,
+    );
+  });
+
   useFrame((state) => {
     const bodies = [fixed, j1, j2, j3, card].map((ref) => ref.current);
     const [fixedBody, b1, b2, b3, cardBody] = bodies;
@@ -642,15 +667,6 @@ function Badge({ assets, onReady }: BadgeProps) {
     [b3, b2, b1, fixedBody].forEach((body, i) => {
       curve.points[i].copy(body.translation());
     });
-    // 카드의 Y축 회전각. -π~π에서 끊기지 않게 누적해서 쓴다: 끊기면 뒤집힌 상태(π 근처)에서
-    // 줄 꼬임 방향이 프레임마다 바뀌고, 뒤집을 때마다 같은 방향으로 돌아 줄이 계속 감긴다
-    const q = cardBody.rotation();
-    const rawYaw = Math.atan2(
-      2 * (q.w * q.y + q.x * q.z),
-      1 - 2 * (q.y * q.y + q.x * q.x),
-    );
-    const step = rawYaw - yaw.current;
-    yaw.current += Math.atan2(Math.sin(step), Math.cos(step));
     // 끈 끝은 그려진 카드(RigidBody가 위치를 넣는 부모 객체)에서 구한다. 카드는 물리 단계 사이를
     // 보간해 그려져 물리 위치보다 반 단계쯤 뒤처지므로, 물리 위치로 붙이면 빠르게 움직일 때 끈과 카드가 떨어져 보인다.
     // 부모가 장면 바로 아래라 position·quaternion이 곧 월드 좌표다
@@ -666,15 +682,6 @@ function Badge({ assets, onReady }: BadgeProps) {
         layStrap(strap, curve, side, yaw.current, strapEnds[i], caseEdge);
       });
     }
-
-    // 보여야 할 면을 향해 Y축으로 돌린다. 목표에 닿은 뒤에는 깨우지 않는다:
-    // 매 프레임 깨우면 멈춰야 할 때도 계속 떨린다
-    const spin = cardBody.angvel();
-    const error = (flipped.current ? Math.PI : 0) - yaw.current;
-    cardBody.setAngvel(
-      { x: spin.x, y: spin.y + error * FACE_GAIN, z: spin.z },
-      Math.abs(error) > FACE_TOLERANCE,
-    );
   });
 
   // 움직임 줄이기에서는 도는 모습과 흔들림 없이, 보여야 할 면으로 멈춘 자세에 바로 놓는다
