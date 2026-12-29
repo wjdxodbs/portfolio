@@ -1,5 +1,5 @@
 /* Contact: 머리말 아래 소개, 그 아래 홈 Experience 장부와 같은 문법의 장부
-   [그룹 라벨(amber) | 항목 이름 | 값]. 그룹 열·라벨 값은 ExperienceList.module.css와 맞춘다 */
+   [그룹 라벨(amber) | 항목 이름 | 값]. 그룹 열·라벨 값은 Ledger.module.css가 정한다 */
 
 .intro {
   padding-bottom: 40px;
@@ -110,11 +110,6 @@
   transition: text-decoration-color var(--transition-fast);
 }
 
-/* globals.css의 a:hover(글자 amber)를 막는다. 이 페이지 amber는 그룹 라벨과 밑줄뿐 */
-.link:hover {
-  color: inherit;
-}
-
 .link svg {
   flex-shrink: 0;
   color: var(--foreground-secondary);
@@ -124,7 +119,9 @@
 }
 
 @media (hover: hover) {
+  /* globals.css의 a:hover(글자 amber)를 막는다. 이 페이지 amber는 그룹 라벨과 밑줄뿐 */
   .link:hover {
+    color: inherit;
     text-decoration-color: var(--accent);
   }
 

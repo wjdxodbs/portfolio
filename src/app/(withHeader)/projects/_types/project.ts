@@ -1,3 +1,4 @@
+import type { PeriodText } from "@/components/common/Period";
 import type { TechName } from "@/app/(withHeader)/projects/_utils/techIcons";
 
 export interface ProjectImage {
@@ -19,7 +20,7 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   description: string;
-  period: string;
+  period: PeriodText;
   duration: string;
   thumbnailUrl: string;
   techStack: TechName[];

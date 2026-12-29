@@ -4,6 +4,7 @@ import "./globals.css";
 import {
   OG_IMAGE,
   OG_SITE,
+  SITE_DESCRIPTION,
   SITE_URL,
   THEME_COLOR,
 } from "@/app/_constants/site";
@@ -27,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "정태윤 | Frontend Developer Portfolio",
-  description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
+  description: SITE_DESCRIPTION,
   keywords: [
     "프론트엔드",
     "프론트엔드 개발자",

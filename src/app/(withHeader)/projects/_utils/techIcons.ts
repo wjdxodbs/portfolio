@@ -1,62 +1,20 @@
-export interface TechIcon {
-  iconUrl: string;
-  abbr?: string;
-}
-
-const TECH_ICONS = {
-  React: {
-    iconUrl: "/icons/react.svg",
-  },
-  "Next.js": {
-    iconUrl: "/icons/nextjs.svg",
-  },
-  TypeScript: {
-    iconUrl: "/icons/typescript.svg",
-  },
-  JavaScript: {
-    iconUrl: "/icons/javascript.svg",
-  },
-  Vite: {
-    iconUrl: "/icons/vitejs.svg",
-  },
-  Recoil: {
-    iconUrl: "/icons/recoil.svg",
-  },
-  Zustand: {
-    iconUrl: "/icons/zustand.webp",
-    abbr: "ZS",
-  },
-  "TanStack Query": {
-    iconUrl: "/icons/tanstack-query.webp",
-  },
-  SCSS: {
-    iconUrl: "/icons/sass.svg",
-  },
-  "Tailwind CSS": {
-    iconUrl: "/icons/tailwindcss.svg",
-  },
-  "shadcn/ui": {
-    iconUrl: "/icons/shadcn.svg",
-  },
-  CSS: {
-    iconUrl: "/icons/css3.svg",
-  },
-  "Three.js": {
-    iconUrl: "/icons/threejs.svg",
-  },
-  "React Native": {
-    iconUrl: "/icons/react.svg",
-  },
-  Expo: {
-    iconUrl: "/icons/expo.svg",
-  },
-  "React Native Skia": {
-    iconUrl: "/icons/skia.svg",
-  },
+export const TECH_ICONS = {
+  React: "/icons/react.svg",
+  "Next.js": "/icons/nextjs.svg",
+  TypeScript: "/icons/typescript.svg",
+  JavaScript: "/icons/javascript.svg",
+  Vite: "/icons/vitejs.svg",
+  Recoil: "/icons/recoil.svg",
+  Zustand: "/icons/zustand.webp",
+  "TanStack Query": "/icons/tanstack-query.webp",
+  SCSS: "/icons/sass.svg",
+  "Tailwind CSS": "/icons/tailwindcss.svg",
+  "shadcn/ui": "/icons/shadcn.svg",
+  CSS: "/icons/css3.svg",
+  "Three.js": "/icons/threejs.svg",
+  "React Native": "/icons/react.svg",
+  Expo: "/icons/expo.svg",
+  "React Native Skia": "/icons/skia.svg",
 };
 
 export type TechName = keyof typeof TECH_ICONS;
-
-export function getTechIcon(techName: TechName): TechIcon {
-  return TECH_ICONS[techName];
-}

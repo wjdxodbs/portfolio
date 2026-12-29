@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
-import { THEME_COLOR } from "@/app/_constants/site";
+import {
+  OG_SITE,
+  SITE_DESCRIPTION,
+  THEME_COLOR,
+} from "@/app/_constants/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "정태윤 포트폴리오",
-    short_name: "정태윤 포트폴리오",
-    description: "프론트엔드 개발자 정태윤의 포트폴리오입니다.",
+    name: OG_SITE.siteName,
+    short_name: OG_SITE.siteName,
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: THEME_COLOR,
