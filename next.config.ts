@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
     {
       source: resume.href,
       headers: [
+        // 링크로는 열리지만 검색 결과에는 나오지 않게 한다
+        { key: "X-Robots-Tag", value: "noindex" },
         {
           key: "Content-Disposition",
           value: `inline; filename="resume.pdf"; filename*=UTF-8''${encodeURIComponent(resume.fileName)}`,
