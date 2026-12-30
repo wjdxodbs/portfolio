@@ -22,6 +22,17 @@ export default function SectionDots() {
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, []);
 
+  // #링크가 만든 방문 기록에는 Next의 상태가 없어서, 다른 페이지에 갔다가 뒤로 오면 주소만 바뀌고 화면은 그대로다.
+  // replaceState에 주소까지 넘기면 Next가 지금 기록에 상태를 채운다. 주소를 빼면 채우지 않아 뒤로 올 때 새로고침된다
+  useEffect(() => {
+    const fillHistoryState = (e: PopStateEvent) => {
+      if (e.state !== null) return;
+      window.history.replaceState(null, "", window.location.href);
+    };
+    window.addEventListener("popstate", fillHistoryState);
+    return () => window.removeEventListener("popstate", fillHistoryState);
+  }, []);
+
   const reopenLabel = () => setIsLabelClosed(false);
 
   useEffect(() => {
