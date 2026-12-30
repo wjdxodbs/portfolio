@@ -110,16 +110,14 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
 
 ## 3D 사원증
 
-사원증은 세 가지 모습이 있고 서로 같아 보여야 합니다.
+사원증은 두 가지 모습이 있고 서로 같아 보여야 합니다.
 
-- `BadgeScene`: 3D 사원증. 768px보다 넓은 화면에서만 불러온다. 앞뒤 면 그림은 `_utils/badgeFaces.ts`, 줄 모양은 `_utils/badgeStrap.ts`에 있다.
-- `public/badge-poster.webp`: 3D 코드(약 1MB)를 받는 동안 보여 주는 이미지. 멈춘 3D 사원증을 찍은 것이다.
-- `BadgeCard`: 3D를 띄우지 못할 때 대신 나오는 CSS 사원증.
+- `BadgeScene`: 3D 사원증. 768px보다 넓은 화면에서 커서가 처음 움직일 때 불러오고, 터치 기기는 사원증을 누를 때 불러온다. 페이지를 열고 커서를 움직이기 전까지 받는 JS가 1062KB에서 156KB로 줄었다. 사원증에 커서가 닿은 뒤에 불러오면 1초 넘게 기다리게 되어 앞당겼다. 앞뒤 면 그림은 `_utils/badgeFaces.ts`, 줄 모양은 `_utils/badgeStrap.ts`에 있다.
+- `public/badge-poster.webp`: 3D(약 1MB)를 불러오기 전에 보여 주는 이미지. 멈춘 3D 사원증을 찍은 것이다. 3D가 실패하면 이 이미지가 그대로 남는다.
 
 ### 함께 고칠 값
 
-- **사원증의 가로 위치는 `BadgeScene.tsx`의 `ANCHOR_X_RATIO`, `ANCHOR_X_MAX_RATIO`와 `BadgeCanvas.module.css`에 같은 값으로 적는다.** poster와 대체 카드가 CSS 쪽 값을 쓴다.
-- **3D 카드의 케이스 색, 줄 색, 여백은 `BadgeCard.module.css`에도 따로 적혀 있다.** 한쪽을 바꾸면 다른 쪽도 바꾼다.
+- **사원증의 가로 위치는 `BadgeScene.tsx`의 `ANCHOR_X_RATIO`, `ANCHOR_X_MAX_RATIO`와 `BadgeCanvas.module.css`에 같은 값으로 적는다.** poster가 CSS 쪽 값을 쓴다.
 
 ### 지킬 것
 
@@ -128,7 +126,7 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
 
 ### poster 다시 찍기
 
-- **사원증의 모습이 바뀌면 `public/badge-poster.webp`를 다시 찍는다.** 안 찍으면 로딩 중에 예전 사원증이 보인다. 다음을 바꿀 때 해당한다.
+- **사원증의 모습이 바뀌면 `public/badge-poster.webp`를 다시 찍는다.** 안 찍으면 3D가 뜨기 전까지 예전 사원증이 보인다. 다음을 바꿀 때 해당한다.
   - 앞면에 보이는 것: `badge.ts`의 이름·영문 이름·직무, 사진, `logo-ink.svg`
   - 색 토큰 `--accent`, `--foreground-bright`, `--background`와 본문 글꼴
   - `BadgeScene.tsx`, `badgeFaces.ts`, `badgeStrap.ts`의 모양, 재질, 조명, 카메라, 위치 비율, 물리 값
@@ -136,13 +134,13 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
 
 찍는 방법은 다음과 같습니다.
 
-1. 창을 1440×900, DPR 2로 맞추고 3D 사원증이 완전히 멈출 때까지 기다린다.
+1. 창을 1440×900, DPR 2로 맞추고 커서를 움직여 3D를 띄운 뒤, 완전히 멈출 때까지 기다린다. 사원증을 누르면 뒷면이 찍힌다.
 2. `#hero canvas`만 남기고 모두 숨긴다. 페이지 배경은 투명하게 한다(`Emulation.setDefaultBackgroundColorOverride`, alpha 0).
 3. 가로는 사원증 중심에서 좌우 150px, 세로는 0~666px을 찍는다. 결과는 600×1332다.
    - 사원증 중심은 창이 아니라 `#hero` 너비로 계산한다. 스크롤바 15px를 뺀 1425px 기준으로 712.5 + 0.22 × 1425 = 1026이다. 창 너비로 계산하면 약 11px 어긋난다.
 4. WebP로 저장해 `public/badge-poster.webp`를 바꾼다.
 5. 크기가 달라졌으면 `BadgeCanvas.tsx`의 `width`, `height`와 `BadgeCanvas.module.css` `.poster`의 `300 / 760` 비율도 고친다.
-6. 새로고침해서 poster가 3D로 바뀌는 순간 움직임이 없는지 본다.
+6. 새로고침하고 커서를 움직여 poster가 3D로 바뀌는 순간 움직임이 없는지 본다.
 
 ## 로고와 QR
 

@@ -1,4 +1,4 @@
-// 3D 사원증(BadgeScene)과 실패 시 대신 뜨는 CSS 사원증(BadgeCard)이 같은 내용을 보이도록 한곳에 둔다
+// 3D 사원증 앞뒤 면에 들어가는 내용
 export const badge = {
   // 헤더 로고(public/logo.svg)와 같은 윤곽선을 카드 글자색 한 가지로 칠한 판
   logoSrc: "/logo-ink.svg",
@@ -12,3 +12,6 @@ export const badge = {
   // contact.ts socials.github.href를 `npx qrcode`로 한 번 만든 정적 이미지. 주소가 바뀌면 다시 생성해야 한다
   qrSrc: "/github-qr.svg",
 } as const;
+
+// 누른 자리에서 이만큼(px)도 안 움직이고 떼면 드래그가 아니라 클릭으로 본다
+export const CLICK_SLOP = 6;

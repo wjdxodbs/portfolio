@@ -1,13 +1,19 @@
 "use client";
 
-import { Component, useState, useSyncExternalStore } from "react";
+import {
+  Component,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { getImageProps } from "next/image";
-import BadgeCard from "./BadgeCard";
+import { CLICK_SLOP } from "@/app/_constants/badge";
 import styles from "./BadgeCanvas.module.css";
 
-// three.js와 물리 엔진은 무거워서 첫 번들에서 빼고, 텍스트가 뜬 뒤에 불러온다
+// three.js와 물리 엔진은 무거워서 첫 번들에서 빼고, 페이지가 뜬 뒤 커서가 처음 움직이거나 사원증을 누를 때 불러온다
 const BadgeScene = dynamic(() => import("./BadgeScene"), { ssr: false });
 
 // 태블릿 이상에서만 사원증을 띄운다. 폰은 작은 화면에서 약 1MB를 받을 이유가 없고 글만으로 충분하다.
@@ -36,7 +42,7 @@ interface FallbackBoundaryProps {
   children: ReactNode;
 }
 
-// WebGL 컨텍스트 생성 실패, 물리 엔진 WASM·청크 로드 실패가 페이지 전체를 깨지 않고 CSS 사원증으로 바뀌게 한다
+// WebGL 컨텍스트 생성 실패, 물리 엔진 WASM·청크 로드 실패가 페이지 전체를 깨지 않고 멈춘 사원증 이미지로 남게 한다
 class FallbackBoundary extends Component<
   FallbackBoundaryProps,
   { failed: boolean }
@@ -56,7 +62,7 @@ class FallbackBoundary extends Component<
   }
 }
 
-type BadgeStatus = "loading" | "ready" | "failed";
+type BadgeStatus = "idle" | "loading" | "ready" | "failed";
 
 export default function BadgeCanvas() {
   const isWide = useSyncExternalStore(
@@ -64,18 +70,32 @@ export default function BadgeCanvas() {
     () => window.matchMedia(WEBGL_QUERY).matches,
     () => false,
   );
-  const [status, setStatus] = useState<BadgeStatus>("loading");
+  const [status, setStatus] = useState<BadgeStatus>("idle");
+  const [startsFlipped, setStartsFlipped] = useState(false);
+  const pressAt = useRef({ x: 0, y: 0 });
   // 폰 폭으로 줄었다 돌아오면 BadgeScene을 새로 띄우므로, 그동안 자리채움 이미지가 다시 보이게 처음 상태로 돌린다
   const [prevWide, setPrevWide] = useState(isWide);
   if (isWide !== prevWide) {
     setPrevWide(isWide);
-    if (!isWide) setStatus("loading");
+    if (!isWide) {
+      setStatus("idle");
+      setStartsFlipped(false);
+    }
   }
+
+  // 사원증에 닿은 뒤에 불러오면 1초쯤 기다리게 되므로, 페이지에서 커서가 처음 움직일 때 미리 띄운다.
+  // 터치는 스크롤만 해도 이 이벤트가 와서 빼고, 사원증을 누를 때 불러온다
+  useEffect(() => {
+    if (!isWide || status !== "idle") return;
+    const loadOnMouse = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") setStatus("loading");
+    };
+    window.addEventListener("pointermove", loadOnMouse);
+    return () => window.removeEventListener("pointermove", loadOnMouse);
+  }, [isWide, status]);
 
   return (
     <>
-      {/* 멈춰 있는 3D 사원증을 줄까지 찍어 둔 이미지. 서버 HTML에 들어 있어 약 1MB의 3D가 뜨기 전부터
-          같은 모습으로 자리를 채우고, 3D가 그려지면 걷힌다. 사원증 내용·모양을 바꾸면 다시 찍어야 한다(CLAUDE.md) */}
       {/* 이미지는 lazy(getImageProps 기본값)라 레이아웃이 끝나야 요청을 시작한다.
           3D를 띄우는 폭에서만 HTML 머리에서 미리 받아 첫 화면과 함께 보이게 한다(React가 head로 옮긴다) */}
       <link
@@ -84,32 +104,39 @@ export default function BadgeCanvas() {
         href="/badge-poster.webp"
         media={WEBGL_QUERY}
       />
-      {status !== "failed" && (
-        <picture>
-          <source media={WEBGL_QUERY} srcSet={posterProps.src} />
-          <img
-            {...posterProps}
-            alt=""
-            src={EMPTY_IMAGE}
-            className={`${styles.poster} ${status === "ready" ? styles.posterHidden : ""}`}
-          />
-        </picture>
-      )}
-      {isWide && status !== "failed" && (
+      {isWide && (status === "loading" || status === "ready") && (
         <FallbackBoundary onError={() => setStatus("failed")}>
           <div className={styles.canvas} aria-hidden="true">
             <BadgeScene
+              startsFlipped={startsFlipped}
               onReady={() => setStatus("ready")}
               onContextLost={() => setStatus("failed")}
             />
           </div>
         </FallbackBoundary>
       )}
-      {status === "failed" && (
-        <div className={styles.fallback}>
-          <BadgeCard />
-        </div>
-      )}
+      {/* 멈춰 있는 3D 사원증을 줄까지 찍어 둔 이미지. 3D도 같은 자세로 멈춘 채 시작하므로, 약 1MB의 3D는
+          나중에 받고 그려지면 이 이미지를 걷는다. 3D가 실패하면 그대로 남는다.
+          받는 동안 누른 것도 이 이미지가 받도록 캔버스보다 뒤에(위에) 둔다. 사원증 내용·모양을 바꾸면 다시 찍어야 한다(CLAUDE.md) */}
+      <picture>
+        <source media={WEBGL_QUERY} srcSet={posterProps.src} />
+        <img
+          {...posterProps}
+          alt=""
+          src={EMPTY_IMAGE}
+          draggable={false}
+          className={`${styles.poster} ${styles[status] ?? ""}`}
+          onPointerDown={(e) => {
+            pressAt.current = { x: e.clientX, y: e.clientY };
+          }}
+          onClick={(e) => {
+            setStatus((s) => (s === "idle" ? "loading" : s));
+            const { x, y } = pressAt.current;
+            if (Math.hypot(e.clientX - x, e.clientY - y) >= CLICK_SLOP) return;
+            setStartsFlipped((f) => !f);
+          }}
+        />
+      </picture>
     </>
   );
 }

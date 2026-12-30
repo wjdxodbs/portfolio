@@ -25,6 +25,7 @@ import {
   Vector3,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { CLICK_SLOP } from "@/app/_constants/badge";
 import {
   CASE_COLOR,
   CASE_H,
@@ -72,8 +73,6 @@ const FACE_GAIN = 0.12;
 // 목표 각도와 이만큼(rad) 이상 어긋나 있으면 카드를 깨워 둔다. 물리 엔진은 느려진 물체를 재우는데,
 // 그대로 두면 정면에서 20도쯤 틀어진 채 잠든다
 const FACE_TOLERANCE = 0.01;
-// 누른 자리에서 이만큼(px)도 안 움직이고 떼면 드래그가 아니라 클릭으로 본다
-const CLICK_SLOP = 6;
 // fov가 고정이라 카드의 화면 크기는 Hero 높이(--hero-min-height)에 비례한다. 태블릿은 Hero를 낮춰 카드를 줄인다
 const CAMERA_Z = 10;
 const CAMERA_FOV = 25;
@@ -216,10 +215,11 @@ function HeroCamera() {
 
 interface BadgeProps {
   assets: BadgeAssets;
+  startsFlipped: boolean;
   onReady: () => void;
 }
 
-function Badge({ assets, onReady }: BadgeProps) {
+function Badge({ assets, startsFlipped, onReady }: BadgeProps) {
   const readySent = useRef(false);
   // rapier v2의 joint 훅 타입이 RefObject<RapierRigidBody>(null 불가)만 받아서 null!로 초기화한다
   const fixed = useRef<RapierRigidBody>(null!);
@@ -254,7 +254,7 @@ function Badge({ assets, onReady }: BadgeProps) {
   ];
   const [dragOffset, setDragOffset] = useState<Vector3 | null>(null);
   const hovered = useRef(false);
-  const flipped = useRef(false);
+  const flipped = useRef(startsFlipped);
   const yaw = useRef(0);
   const pressAt = useRef({ x: 0, y: 0 });
   const [straps] = useState(() => [createStrap(), createStrap()] as const);
@@ -415,6 +415,8 @@ function Badge({ assets, onReady }: BadgeProps) {
   // 제자리로 돌아가지 않도록 첫 번째에서 멈춘다
   const press = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
+    // 오른쪽 클릭으로 메뉴를 열 때 끌리거나 뒤집히지 않게 한다
+    if (e.nativeEvent.button !== 0) return;
     pressAt.current = { x: e.nativeEvent.clientX, y: e.nativeEvent.clientY };
     if (e.nativeEvent.pointerType !== "mouse" || !card.current) return;
     // 끄는 동안 커서가 캔버스 위 글자나 캔버스 밖으로 가도 움직임을 캔버스가 계속 받게 붙잡는다.
@@ -557,13 +559,16 @@ function Badge({ assets, onReady }: BadgeProps) {
 }
 
 interface BadgeSceneProps {
-  // 카드가 처음 그려질 때 한 번 부른다. BadgeCanvas가 이때 자리채움 카드를 걷는다
+  // 3D를 받는 동안 눌러 뒤집었으면 뜨자마자 뒷면으로 돌린다
+  startsFlipped: boolean;
+  // 카드가 처음 그려질 때 한 번 부른다. BadgeCanvas가 이때 자리채움 이미지를 걷는다
   onReady: () => void;
-  // 뜬 뒤 WebGL 컨텍스트를 잃으면 부른다. BadgeCanvas가 이때 CSS 사원증으로 바꾼다
+  // 뜬 뒤 WebGL 컨텍스트를 잃으면 부른다. BadgeCanvas가 이때 3D를 걷고 멈춘 사원증 이미지를 다시 보인다
   onContextLost: () => void;
 }
 
 export default function BadgeScene({
+  startsFlipped,
   onReady,
   onContextLost,
 }: BadgeSceneProps) {
@@ -586,7 +591,7 @@ export default function BadgeScene({
         intensity={1.5}
         color="#fff4e6"
       />
-      {/* 물리 엔진 WASM 초기화는 텍스처를 기다리지 않고 바로 시작한다. 둘을 차례로 기다리면 첫 화면이 그만큼 늦다 */}
+      {/* 물리 엔진 WASM 초기화는 텍스처를 기다리지 않고 바로 시작한다. 둘을 차례로 기다리면 사원증이 그만큼 늦게 뜬다 */}
       <Suspense fallback={null}>
         {/* 물리 계산과 카드 보간을 다른 프레임 작업보다 먼저 끝내, Badge가 이번 프레임에 그려질 카드 위치를 읽게 한다 */}
         <Physics
@@ -595,7 +600,13 @@ export default function BadgeScene({
           interpolate
           updatePriority={-1}
         >
-          {assets && <Badge assets={assets} onReady={onReady} />}
+          {assets && (
+            <Badge
+              assets={assets}
+              startsFlipped={startsFlipped}
+              onReady={onReady}
+            />
+          )}
         </Physics>
       </Suspense>
     </Canvas>

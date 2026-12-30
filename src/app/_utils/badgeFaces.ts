@@ -211,7 +211,7 @@ export function useBadgeAssets() {
     };
   }, []);
 
-  // 렌더 중에 던져야 BadgeCanvas의 FallbackBoundary가 받아 CSS 사원증으로 바꾼다
+  // 렌더 중에 던져야 BadgeCanvas의 FallbackBoundary가 받아 멈춘 사원증 이미지를 남긴다
   if (error) throw error;
   return assets;
 }
