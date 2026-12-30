@@ -17,10 +17,8 @@
 }
 
 .lead {
-  max-width: 44ch;
   margin-top: 12px;
   font-size: 1rem;
-  line-height: 1.7;
   color: var(--foreground-secondary);
   /* 좁은 폭에서 마지막 줄에 한 단어만 남지 않게 */
   text-wrap: pretty;
@@ -36,14 +34,14 @@
 .meta b {
   margin-left: 4px;
   font-weight: 600;
-  color: var(--foreground);
+  color: var(--foreground-bright);
 }
 
 .ledger {
   border-top: 1px solid var(--border);
 }
 
-/* 행·라벨 규칙은 홈 장부와 같은 Ledger.module.css. 라벨은 항목 이름(13px·400·회색)과 굵기·색으로 갈린다 */
+/* 행·라벨 규칙은 홈 장부와 같은 Ledger.module.css. 라벨은 항목 이름(14px·400·회색)과 굵기·색으로 갈린다 */
 .group {
   composes: group from "../../../components/common/Ledger.module.css";
 }
@@ -66,7 +64,7 @@
 }
 
 .row dt {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--foreground-secondary);
 }
 
@@ -100,11 +98,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-decoration-color: color-mix(
-    in srgb,
-    var(--foreground-secondary) 60%,
-    transparent
-  );
+  text-decoration-color: var(--border-control);
   text-underline-offset: 5px;
   font-variant-numeric: tabular-nums;
   transition: text-decoration-color var(--transition-fast);
@@ -181,7 +175,7 @@
 
 @media (max-width: 640px) {
   .headline {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
   }
 
   /* 좁은 폭: 항목 이름을 값 위로 */

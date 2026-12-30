@@ -21,16 +21,17 @@
 .period {
   /* 고정폭 글꼴에 한글이 없어 "현재"는 본문 글꼴로 */
   font-family: var(--font-mono), var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--foreground-secondary);
   white-space: nowrap;
 }
 
 .description {
-  max-width: 56ch;
+  max-width: 34em;
   margin-top: 6px;
   font-size: 1rem;
+  /* Experience에서 여러 줄로 이어지는 문단이라 본문(1.6)보다 넓게 */
   line-height: 1.7;
   color: var(--foreground-secondary);
   text-wrap: pretty;
@@ -43,7 +44,7 @@
   column-gap: 0.5em;
   margin-top: 8px;
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--foreground-secondary);
 }
 

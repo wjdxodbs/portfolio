@@ -23,6 +23,12 @@
   /* ── Borders: hairline (white-alpha) ── */
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.2);
+  /* outline 버튼 테두리와 Contact 링크 밑줄. 배경 대비 3:1을 지키려고 60%보다 낮추지 않는다 */
+  --border-control: color-mix(
+    in srgb,
+    var(--foreground-secondary) 60%,
+    transparent
+  );
 
   /* ── Overlays ── */
   --scrim: rgba(0, 0, 0, 0.55);
@@ -36,9 +42,10 @@
   --z-header: 950;
 
   /* ── Border Radius ── */
+  /* 버튼·배지·안내 문구 */
   --radius-sm: 6px;
+  /* 상자·이미지·모달 */
   --radius-md: 12px;
-  --radius-xl: 24px;
   --radius-full: 9999px;
 
   /* ── Layout & Spacing ── */
@@ -77,10 +84,6 @@
 
   /* ── Badge Padding ── */
   --badge-padding-md: 4px 10px;
-
-  /* ── Alpha Step Guide (신규 값 추가 시 참고용 — 기존 값 재조정 목적 아님) ──
-     새 rgba 투명도가 필요하면 아래 기존 스텝과 ±2%p 이내인지 먼저 확인:
-     흰색 0.05 / 0.07 / 0.1 / 0.2, 강조색(amber) 0.12 / 0.25 / 0.45, 검정 0.3 / 0.55 */
 }
 
 * {

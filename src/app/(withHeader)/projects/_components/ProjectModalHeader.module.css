@@ -11,10 +11,19 @@
   flex-wrap: wrap;
 }
 
+/* 폰에서 자리가 모자라면 기간과 소요 기간이 함께 내려간다. 따로 두면 점만 앞줄 끝에 남는다.
+   간격 4px은 390px 폰에서 라벨까지 한 줄에 들어가는 값이다 */
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+}
+
 .period,
 .duration {
   /* 목록의 기간(Ledger .period)과 같은 크기 */
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--foreground-secondary);
 }
 
@@ -28,7 +37,7 @@
 .period::after {
   content: "·";
   content: "·" / "";
-  margin-left: 8px;
+  margin-left: 4px;
 }
 
 .titleRow {
@@ -43,7 +52,7 @@
   font-weight: 700;
   color: var(--foreground-bright);
   letter-spacing: -0.02em;
-  line-height: 1.3;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -68,7 +77,6 @@
   max-width: 34em;
   font-size: 1rem;
   color: var(--foreground-secondary);
-  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 

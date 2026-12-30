@@ -16,7 +16,7 @@
   padding: var(--badge-padding-md);
   background: var(--accent);
   color: var(--background);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   border-radius: var(--radius-sm);
   white-space: nowrap;

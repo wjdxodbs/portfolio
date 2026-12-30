@@ -16,15 +16,15 @@
   composes: groupLabel from "../../components/common/Ledger.module.css";
 }
 
-/* 이름이 늘면 줄바꿈만, 분류가 늘면 .group 행만 늘어난다. Experience 회사명보다 작고 프로젝트 제목(16px)보다 한 단계 크게. 640 이하는 본문 하한인 16px로 같게 */
+/* 이름이 늘면 줄바꿈만, 분류가 늘면 .group 행만 늘어난다. Experience 회사명보다 작고 그 아래 프로젝트 제목(16px)보다 한 단계 크게. 640 이하는 그 제목과 같은 16px */
 .names {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.5em;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.02em;
   color: var(--foreground-bright);
 }

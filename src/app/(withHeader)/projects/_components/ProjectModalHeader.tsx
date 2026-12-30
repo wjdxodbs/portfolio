@@ -17,8 +17,10 @@ export default function ProjectModalHeader({ project }: ProjectModalHeaderProps)
     <div className={styles.header}>
       <div className={styles.headerMeta}>
         <Pill>{PROJECT_TYPE_LABEL[project.type]}</Pill>
-        <Period period={project.period} className={styles.period} />
-        <span className={styles.duration}>{project.duration}</span>
+        <span className={styles.dates}>
+          <Period period={project.period} className={styles.period} />
+          <span className={styles.duration}>{project.duration}</span>
+        </span>
       </div>
       <div className={styles.titleRow}>
         <h2 id="modal-title" className={styles.title}>{project.title}</h2>
@@ -33,7 +35,7 @@ export default function ProjectModalHeader({ project }: ProjectModalHeaderProps)
                 variant="secondary"
                 size="sm"
               >
-                <Image src="/icons/github.svg" alt="" width={18} height={18} />
+                <Image src="/icons/github.svg" alt="" width={16} height={16} />
                 GitHub
                 <span className={styles.srOnly}>(새 탭)</span>
               </Button>
@@ -47,7 +49,7 @@ export default function ProjectModalHeader({ project }: ProjectModalHeaderProps)
                 variant="secondary"
                 size="sm"
               >
-                <Globe size={18} aria-hidden="true" />
+                <Globe size={16} aria-hidden="true" />
                 사이트
                 <span className={styles.srOnly}>(새 탭)</span>
               </Button>

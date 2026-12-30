@@ -26,7 +26,14 @@ export default function GlobalError({ retry }: { retry: () => void }) {
         >
           <div role="alert">
             <h1
-              style={{ fontSize: "1.5rem", fontWeight: 600, marginBottom: 12 }}
+              style={{
+                fontSize: "1.5rem",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                lineHeight: 1.4,
+                color: "var(--foreground-bright)",
+                marginBottom: 12,
+              }}
             >
               페이지를 표시하지 못했습니다
             </h1>

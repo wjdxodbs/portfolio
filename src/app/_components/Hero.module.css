@@ -90,7 +90,7 @@
 
 .lead {
   margin-top: 20px;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   color: var(--foreground-secondary);
 }
 
@@ -112,7 +112,7 @@
   font-size: 1.625rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--foreground-bright);
 }
 
@@ -158,7 +158,7 @@
 /* 영문 대문자 캡션이라 SectionHeader .index와 같은 12px·자간. 굵기만 낮춰 숫자를 앞세운다 */
 .statLabel {
   display: block;
-  margin-top: 4px;
+  margin-bottom: 4px;
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -190,20 +190,17 @@
   border-top: 1px solid var(--border);
 }
 
-/* 회색 문장 사이에서 세 열을 붙잡도록 라벨만 밝고 굵게 둔다. accent는 CTA와 경쟁해 쓰지 않는다.
-   한글 라벨이라 자간은 살짝만 벌린다 */
+/* 회색 문장 사이에서 세 열을 붙잡도록 라벨만 밝고 굵게 둔다. accent는 CTA와 경쟁해 쓰지 않는다 */
 .noteLabel {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--foreground);
+  color: var(--foreground-bright);
 }
 
 /* lead처럼 강조 없는 회색으로 두어, 시선이 CTA에서 끝나게 한다 */
 .noteText {
   margin-top: 8px;
   font-size: 1rem;
-  line-height: 1.7;
   /* 문장 끝에 한 어절만 남는 줄을 막는다 */
   text-wrap: pretty;
   color: var(--foreground-secondary);
