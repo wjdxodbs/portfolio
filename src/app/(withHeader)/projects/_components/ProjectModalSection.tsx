@@ -29,7 +29,6 @@ export default function ProjectModalSection({
                       alt={image.alt}
                       width={image.width}
                       height={image.height}
-                      sizes="(max-width: 480px) 100vw, (max-width: 640px) 50vw, 33vw"
                       className={styles.itemImage}
                     />
                   </div>

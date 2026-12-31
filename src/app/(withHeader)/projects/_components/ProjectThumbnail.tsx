@@ -4,22 +4,12 @@ import styles from "./ProjectThumbnail.module.css";
 
 interface ProjectThumbnailProps {
   project: Pick<Project, "thumbnailUrl">;
-  sizes: string;
 }
 
-export default function ProjectThumbnail({
-  project,
-  sizes,
-}: ProjectThumbnailProps) {
+export default function ProjectThumbnail({ project }: ProjectThumbnailProps) {
   return (
     <div className={styles.wrapper}>
-      <Image
-        src={project.thumbnailUrl}
-        alt=""
-        fill
-        sizes={sizes}
-        className={styles.image}
-      />
+      <Image src={project.thumbnailUrl} alt="" fill className={styles.image} />
     </div>
   );
 }

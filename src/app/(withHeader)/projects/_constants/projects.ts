@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/app/_constants/site";
 import type { Project } from "@/app/(withHeader)/projects/_types/project";
 
 // 배열 순서가 타입 안의 표시 순서. 개인은 Portfolio를 맨 위에 두고 그 아래 최신순
@@ -292,7 +293,7 @@ export const projects: Project[] = [
     id: "portfolio",
     title: "Portfolio",
     githubUrl: "https://github.com/wjdxodbs/portfolio",
-    liveUrl: "https://wjdxodbs-portfolio.vercel.app/",
+    liveUrl: SITE_URL,
     description: "개인 포트폴리오 웹사이트 (현재 사이트)",
     period: "2025.12 - 현재",
     duration: "지속 개선 중",
@@ -338,7 +339,7 @@ export const projects: Project[] = [
           "Three.js(React Three Fiber)와 물리 엔진 Rapier로 줄에 매달린 사원증을 만들어, 마우스로 끌면 흔들리고 클릭하면 뒤집히도록 구현했습니다.",
           "WebGL을 쓸 수 없거나 3D를 불러오지 못해도, 미리 찍어 둔 사원증 이미지가 그 자리에 남도록 했습니다.",
           "압축해도 약 1MB인 3D 코드를 next/dynamic으로 분리하고, 768px 이하 화면에서는 불러오지 않도록 했습니다.",
-          "사원증이 화면 밖으로 나가면 렌더링과 물리 계산을 멈추도록 했습니다.",
+          "Hero 영역이 화면 밖으로 나가면 렌더링과 물리 계산을 멈추도록 했습니다.",
         ],
       },
       {

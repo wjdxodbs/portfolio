@@ -8,6 +8,7 @@ import ProjectModalSection from "./ProjectModalSection";
 import ProjectModalRetrospect from "./ProjectModalRetrospect";
 import styles from "./ProjectModal.module.css";
 
+// globals.css의 --transition-normal(0.3s)과 맞춘다. 닫힘 애니메이션 길이와 같다
 const MODAL_CLOSE_DURATION_MS = 300;
 
 interface ProjectModalProps {
@@ -114,10 +115,7 @@ export default function ProjectModal({
           role="region"
           aria-label="프로젝트 상세 내용"
         >
-          <ProjectThumbnail
-            project={project}
-            sizes="(max-width: 480px) 100vw, (max-width: 640px) calc(100vw - 48px), 800px"
-          />
+          <ProjectThumbnail project={project} />
 
           <div className={styles.body}>
             <ProjectModalHeader project={project} />
