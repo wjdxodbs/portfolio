@@ -50,6 +50,13 @@
   background: var(--accent);
 }
 
+/* 고대비 모드는 배경색을 바탕색으로 바꿔 점이 사라지므로 시스템 색으로 그린다 */
+@media (forced-colors: active) {
+  .statusDot {
+    background: CanvasText;
+  }
+}
+
 .headline {
   font-size: 3.5rem;
   font-weight: 700;
