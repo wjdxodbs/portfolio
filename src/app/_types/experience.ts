@@ -5,7 +5,8 @@ type CategoryType = "career" | "education" | "certificate" | "award";
 interface ExperienceProject {
   title: string;
   period: PeriodText;
-  description: string;
+  // 한 일마다 한 항목
+  description: string[];
   stack: string[];
 }
 

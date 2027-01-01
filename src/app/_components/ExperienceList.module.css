@@ -109,6 +109,25 @@
 
 .description {
   composes: description from "../../components/common/Ledger.module.css";
+  display: grid;
+  row-gap: 8px;
+}
+
+/* 34em이면 데스크톱에서 세 줄이 되는 항목이 있어 두 줄에 들어가게 넓힌다. 로드 순서와 무관하게 이기도록 선택자를 높인다 */
+.project .description {
+  max-width: 38em;
+}
+
+.description li {
+  position: relative;
+  padding-left: 1em;
+}
+
+.description li::before {
+  content: "–";
+  content: "–" / "";
+  position: absolute;
+  left: 0;
 }
 
 .stack {

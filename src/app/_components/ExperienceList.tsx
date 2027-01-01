@@ -19,7 +19,11 @@ function Company({ item }: { item: ExperienceItem }) {
               <Period period={project.period} className={styles.period} />
               <div>
                 <h4 className={styles.projectTitle}>{project.title}</h4>
-                <p className={styles.description}>{project.description}</p>
+                <ul className={styles.description}>
+                  {project.description.map((task) => (
+                    <li key={task}>{task}</li>
+                  ))}
+                </ul>
                 <ul className={styles.stack}>
                   {project.stack.map((tech) => (
                     <li key={tech}>{tech}</li>

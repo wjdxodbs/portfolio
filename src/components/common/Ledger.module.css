@@ -31,7 +31,7 @@
   max-width: 34em;
   margin-top: 6px;
   font-size: 1rem;
-  /* Experience에서 여러 줄로 이어지는 문단이라 본문(1.6)보다 넓게 */
+  /* Experience에서 여러 줄로 이어지는 글이라 본문(1.6)보다 넓게 */
   line-height: 1.7;
   color: var(--foreground-secondary);
   text-wrap: pretty;
