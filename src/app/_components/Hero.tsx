@@ -32,7 +32,9 @@ export default function Hero() {
               </span>
             </h1>
             <p className={styles.lead}>
-              겪은 버그는 작업 규칙으로 남겨, 같은 실수를 반복하지 않게 하는{" "}
+              겪은 버그는 작업 규칙으로 남겨, 같은 실수를{" "}
+              {/* 폰과 태블릿에서 "반복하지 / 않게"로 끊기지 않게 묶는다 */}
+              {"반복하지\u00A0않게\u00A0하는"}{" "}
               <span className={styles.phrase}>프론트엔드 개발자입니다.</span>
             </p>
             <HeroStats />
