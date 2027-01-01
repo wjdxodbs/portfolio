@@ -23,7 +23,7 @@
   /* ── Borders: hairline (white-alpha) ── */
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.2);
-  /* outline 버튼 테두리와 Contact 링크 밑줄. 배경 대비 3:1을 지키려고 60%보다 낮추지 않는다 */
+  /* outline 버튼 테두리와 Contact·수상 링크 밑줄. 배경 대비 3:1을 지키려고 60%보다 낮추지 않는다 */
   --border-control: color-mix(
     in srgb,
     var(--foreground-secondary) 60%,

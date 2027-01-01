@@ -102,13 +102,13 @@ export const categories: CategoryData[] = [
       {
         title: "SSAFY 자율 프로젝트 우수상",
         organization: "삼성전자",
-        sub: "프론트엔드 개발",
+        awardedProject: { id: "throwng", title: "THROWNG" },
         period: "2024.05",
       },
       {
         title: "SSAFY 공통 프로젝트 최우수상",
         organization: "삼성전자",
-        sub: "프론트엔드 개발",
+        awardedProject: { id: "fishing-king", title: "오늘은 낚시왕" },
         period: "2024.02",
       },
     ],

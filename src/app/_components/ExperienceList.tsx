@@ -1,3 +1,4 @@
+import ProjectLink from "@/app/(withHeader)/projects/_components/ProjectLink";
 import Period from "@/components/common/Period";
 import type { CategoryData, ExperienceItem } from "@/app/_types/experience";
 import styles from "./ExperienceList.module.css";
@@ -38,13 +39,23 @@ function Company({ item }: { item: ExperienceItem }) {
   );
 }
 
-// DOM 순서는 이름 → 기관 → 부가. 폰에서 order로 "기간 · 기관 · 부가" 한 줄을 만든다
+// DOM 순서는 이름(과 수상작 링크) → 기관 → 부가. 폰에서 order로 "기간 · 기관 · 부가" 한 줄을 만든다
 function Row({ item }: { item: ExperienceItem }) {
   return (
     <li className={styles.row}>
       <Period period={item.period} className={styles.period} />
       <div className={styles.line}>
-        <span className={styles.name}>{item.title}</span>
+        <div className={styles.title}>
+          <span className={styles.name}>{item.title}</span>
+          {item.awardedProject && (
+            <ProjectLink
+              id={item.awardedProject.id}
+              className={styles.projectLink}
+            >
+              {item.awardedProject.title}
+            </ProjectLink>
+          )}
+        </div>
         {item.organization && (
           <span className={styles.org}>{item.organization}</span>
         )}

@@ -42,7 +42,7 @@ npm run lint     # ESLint
 
 ## 구조와 컴포넌트
 
-- **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`, `_utils`에, 공용 컴포넌트는 `src/components`에, 여러 페이지와 공용 컴포넌트가 함께 쓰는 함수는 `src/utils`에 둔다.
+- **한 페이지에서만 쓰는 파일은 그 페이지 폴더에 둔다.** 홈의 파일과 여러 페이지가 쓰는 데이터는 `src/app/_components`, `_constants`, `_types`, `_utils`에, 공용 컴포넌트는 `src/components`에, 여러 페이지와 공용 컴포넌트가 함께 쓰는 함수는 `src/utils`에 둔다. 예외로 프로젝트 상세를 여는 링크와 모달, 그 데이터는 홈에서도 쓰지만 `projects` 폴더에 둔다.
 - **여러 곳에서 쓰는 값은 한 파일에서 가져온다.** 연락처와 이력서 경로는 `_constants/contact.ts`, 사이트 주소는 `_constants/site.ts`의 `SITE_URL`에 있다. `NEXT_PUBLIC_SITE_URL`을 다른 파일에서 직접 읽지 않는다. 이메일은 두 곳에, 환경 변수를 읽는 코드는 여섯 곳에 따로 적혀 있어 한쪽만 고치면 어긋날 수 있었다. (f9c4edd, 420c3f8)
 - **`"use client"`는 상호작용이 필요한 부분만 떼어 붙인다.** 무겁고 브라우저에서만 도는 것은 `next/dynamic`과 `ssr: false`로 분리한다. 예: `BadgeScene`. `ProjectModal`은 약 3KB라 분리하지 않는다. 따로 받게 두면 첫 클릭이 늦고, 받지 못했을 때 페이지 전체가 오류 화면이 된다.
 - **성능 문제를 측정하기 전에는 `memo`, `useCallback`, `useMemo`를 쓰지 않는다.** 이 사이트는 대부분 정적인 데이터라 코드만 복잡해진다.
@@ -91,11 +91,12 @@ npm run lint     # ESLint
 
 새 모달은 `ProjectModal`을 본보기로 만듭니다. `<dialog>`, 배경 스크롤 막기, 첫 포커스, Safari에서 연 요소로 포커스를 돌려주는 것은 모달마다 직접 넣고, 주소와 목록에 관한 규칙은 프로젝트 모달에만 해당합니다.
 
-- **네이티브 `<dialog>`를 `showModal()`로 연다.** 포커스를 가두는 것과 닫은 뒤 연 링크로 돌려주는 것은 브라우저가 한다. 배경 스크롤을 막는 것과, 주소로 바로 들어왔거나 Safari에서 열었을 때 목록 링크로 포커스를 옮기는 것은 `ProjectModal`이 한다.
+- **네이티브 `<dialog>`를 `showModal()`로 연다.** 포커스를 가두는 것과 닫은 뒤 연 링크로 돌려주는 것은 브라우저가 한다. 배경 스크롤을 막는 것과, 주소로 바로 들어왔거나 Safari에서 열었을 때 그 프로젝트의 링크로 포커스를 옮기는 것은 `ProjectModal`이 한다.
 - **프로젝트 상세는 지금은 모달로 두고, 필요해지면 프로젝트별 페이지로 바꾼다.**
 - **목록의 프로젝트 이름은 `<button>`이 아니라 상세 주소로 가는 `<a>`로 둔다.** 보조키 없는 클릭만 가로채 모달로 연다. 버튼으로 두면 새 탭으로 열거나 주소를 복사할 수 없다.
 - **첫 포커스는 스크롤 영역에 둔다.** 닫기 버튼에 두면 화살표와 PageDown으로 본문을 내릴 수 없다.
-- **열린 프로젝트는 state가 아니라 주소(`/projects?project=<id>`)가 정한다.** 그래서 링크로 공유되고, 목록에서 열었으면 뒤로 가기로 닫힌다. `projects.ts`의 `id`가 곧 공유 주소이므로 바꾸지 않는다.
+- **열린 프로젝트는 state가 아니라 주소(`/projects?project=<id>`)가 정한다.** 그래서 링크로 공유되고, 사이트 안에서 눌러 열었으면 뒤로 가기로 닫힌다. `projects.ts`의 `id`가 곧 공유 주소이므로 바꾸지 않는다.
+- **홈의 수상작 링크는 `/projects`로 보내지 않고 홈 위에 모달을 연다(`/?project=<id>`).** `/projects`로 보냈을 때는 목록이 먼저 보이고 그 위에 모달이 겹쳐 화면이 두 번 바뀌었고, 닫으면 보던 자리를 잃었다. 홈도 `projects` 폴더의 `ProjectLink`와 `ProjectModalFromUrl`을 그대로 쓴다.
 - **`useSearchParams`는 `ProjectModalFromUrl`에서만 쓴다.** 목록에서 쓰면 목록이 정적 HTML에서 빠진다.
 
 ## 목록(ledger)
@@ -122,7 +123,7 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
   - 이미지는 미리 줄인 WebP로 넣는다(로고는 높이 336px, 상세 이미지는 너비 900px이면 충분하다). 이미지 최적화를 꺼 두어 원본이 그대로 전송된다. (4e3d417, 2288383)
   - 이 사이트의 구성이나 기능을 바꾸면 `portfolio` 항목의 설명과 README의 "설계 판단"도 맞는지 확인한다. 없앤 스크롤 효과가 소개에 남아 있던 적이 있다. (d2dc7e3)
 - **Hero 숫자**: 프로젝트나 수상을 추가하면 `HeroStats.tsx`의 `STATS`도 직접 고친다. 데이터와 연결되어 있지 않다.
-- **수상**: 프로젝트로 받은 상은 `experiences.ts`의 수상과 `projects.ts`의 `award`(목록), `achievements`(모달)에 모두 적는다.
+- **수상**: 프로젝트로 받은 상은 `experiences.ts`의 수상과 `projects.ts`의 `award`(목록), `achievements`(모달)에 모두 적는다. `experiences.ts`의 `awardedProject`에는 `projects.ts`의 `id`와 이름을 그대로 쓴다. `id`가 다르면 오류 없이 주소만 바뀌고 상세가 열리지 않는다.
 - **홈 섹션**: 추가하거나 순서를 바꾸면 아래를 함께 맞춘다.
   - `SectionHeader`의 `index` 번호
   - `SectionDots.tsx`의 `SECTIONS`. `id`가 섹션 요소의 `id`와 다르면 오류 없이 점이 켜지지 않고, 눌러도 이동하지 않는다.

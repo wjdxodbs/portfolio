@@ -1,5 +1,5 @@
-/* 장부: [분류 | 기간 | 이름 · 부가 | 기관]. 장부 위 가로선은 SectionHeader 선이 대신한다.
-   자손 선택자(.row .name 등)가 많아 장부 클래스는 이 모듈 하나에 둔다 */
+/* 장부: [분류 | 기간 | 이름 · 프로젝트 링크 · 부가 | 기관]. 장부 위 가로선은 SectionHeader 선이 대신한다.
+   자손 선택자(.row .title 등)가 많아 장부 클래스는 이 모듈 하나에 둔다 */
 
 .period {
   composes: period from "../../components/common/Ledger.module.css";
@@ -26,7 +26,8 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-.line {
+.line,
+.title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -36,6 +37,36 @@
 .name {
   font-weight: 600;
   color: var(--foreground-bright);
+}
+
+/* 수상작 링크. 모양은 Contact의 링크와 같다 */
+.projectLink {
+  position: relative;
+  font-size: 0.875rem;
+  color: var(--foreground-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--border-control);
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--transition-fast);
+}
+
+/* 행 높이는 그대로 두고 누르는 영역만 44px로 넓힌다 */
+.projectLink::after {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
+}
+
+@media (hover: hover) {
+  /* globals.css의 a:hover(글자 amber)를 막는다 */
+  .projectLink:hover {
+    color: var(--foreground-bright);
+    text-decoration-color: var(--accent);
+  }
+}
+
+.projectLink:active {
+  color: var(--foreground-secondary);
 }
 
 .sub {
@@ -173,7 +204,7 @@
     padding: 16px 0;
   }
 
-  /* 교육·자격증·수상: "기간 · 기관 · 부가" 한 줄 + 이름 한 줄 */
+  /* 교육·자격증·수상: "기간 · 기관 · 부가" 한 줄 + 이름(과 수상작 링크) 한 줄 */
   .row {
     display: flex;
     flex-wrap: wrap;
@@ -193,7 +224,7 @@
     padding-left: 0;
   }
 
-  .row .name {
+  .row .title {
     order: 2;
     flex-basis: 100%;
   }
@@ -221,7 +252,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project .period {
+  .project .period,
+  .projectLink {
     transition: none;
   }
 }

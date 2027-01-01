@@ -13,7 +13,7 @@ const MODAL_CLOSE_DURATION_MS = 300;
 
 interface ProjectModalProps {
   project: Project;
-  /** 닫힌 뒤 포커스를 돌려줄 목록 링크의 id */
+  /** 닫힌 뒤 포커스를 돌려줄, 상세를 연 링크의 id */
   triggerId: string;
   onClose: () => void;
 }
