@@ -140,8 +140,8 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
 
 ### 함께 고칠 값
 
-- **사원증의 가로 위치는 `BadgeScene.tsx`의 `ANCHOR_X_RATIO`, `ANCHOR_X_MAX_RATIO`와 `BadgeCanvas.module.css`에 같은 값으로 적는다.** poster가 CSS 쪽 값을 쓴다.
-- **중력, 물리 단계, 줄 마디 길이, `JOINT_RADIUS`, 카드 크기와 두께(`CASE_W`, `CASE_H`, `CASE_D`)를 바꾸면 `BadgeScene.tsx`의 `START_DROP`도 다시 잰다.** 줄이 카드 무게로 늘어난 길이를 잰 값이다. 맞지 않으면 poster가 3D로 바뀌는 순간 카드가 움직인다.
+- **사원증의 가로 위치는 `BadgeScene.tsx`의 `ANCHOR_X_RATIO`, `ANCHOR_X_MAX_RATIO`와 `BadgeCanvas.module.css`에 같은 값으로 적는다.** poster와 안내 글("눌러서 뒤집기")이 CSS 쪽 값을 쓴다.
+- **중력, 물리 단계, 줄 마디 길이, `JOINT_RADIUS`, 카드 크기와 두께(`CASE_W`, `CASE_H`, `CASE_D`)를 바꾸면 `BadgeScene.tsx`의 `START_DROP`도 다시 잰다.** 줄이 카드 무게로 늘어난 길이를 잰 값이다. 맞지 않으면 poster가 3D로 바뀌는 순간 카드가 움직인다. 카드 아래 끝이 달라지면 `BadgeCanvas.module.css` `.hint`의 662도 고친다.
 
 ### 지킬 것
 
@@ -165,7 +165,7 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
    - 사원증 중심은 창이 아니라 `#hero` 너비로 계산한다. 스크롤바 15px를 뺀 1425px 기준으로 712.5 + 0.22 × 1425 = 1026이다. 창 너비로 계산하면 약 11px 어긋난다. 0.22는 `ANCHOR_X_RATIO`이고, 가운데에서 420px(`ANCHOR_X_MAX_RATIO` × 1200)을 넘지 않는다.
    - 150과 666은 지금의 카드 크기, 줄 길이, 카메라와 Hero 높이 760px에 맞춘 값이고 여백이 몇 px뿐이다. Hero 높이만 바꿨으면 둘을 같은 비율로 바꾼다. 나머지를 바꿨으면 위쪽 0px과 좌우 대칭은 그대로 두고, 사원증이 잘리지 않게 범위를 다시 정한다.
 4. WebP로 저장해 `public/badge-poster.webp`를 바꾼다.
-5. 이미지 크기가 달라졌으면 `BadgeCanvas.tsx`의 `width`, `height`도 고친다. `BadgeCanvas.module.css` `.poster`의 `300 / 760`은 Hero 높이에 대한 폭의 비율이라, 찍는 폭의 비율을 바꿨을 때만 고친다.
+5. 이미지 크기가 달라졌으면 `BadgeCanvas.tsx`의 `width`, `height`도 고친다. `BadgeCanvas.module.css` `.poster`의 `300 / 760`은 Hero 높이에 대한 폭의 비율이라, 찍는 폭의 비율을 바꿨을 때만 고친다. 카드 아래 끝의 위치가 달라졌으면 `.hint`의 662도 고친다. Hero 높이만 바꿨으면 비율이라 그대로 둔다.
 6. 새로고침하고 커서를 움직여 poster가 3D로 바뀌는 순간 움직임이 없는지 본다.
 
 ## 로고, QR, public 파일

@@ -4,17 +4,29 @@
   inset: 0;
 }
 
-/* 3D를 불러오기 전 자리를 채우는 이미지. 760px Hero에서 기준점 좌우 150px, Hero 위끝부터 찍었다(300×666).
-   3D 장면은 크기가 Hero 높이에 비례하므로 폭을 Hero 높이에 맞춰 늘이고 줄인다.
-   가로 기준점은 BadgeScene의 ANCHOR_X_RATIO(0.22)·ANCHOR_X_MAX_RATIO(0.35)와 같은 식이다 */
-.poster {
+/* 가로 기준점은 BadgeScene의 ANCHOR_X_RATIO(0.22)·ANCHOR_X_MAX_RATIO(0.35)와 같은 식이다 */
+.poster,
+.hint {
   position: absolute;
-  top: 0;
   left: calc(50% + min(22%, var(--container-width) * 0.35));
+  translate: -50%;
+}
+
+/* 3D를 불러오기 전 자리를 채우는 이미지. 760px Hero에서 기준점 좌우 150px, Hero 위끝부터 찍었다(300×666).
+   3D 장면은 크기가 Hero 높이에 비례하므로 폭을 Hero 높이에 맞춰 늘이고 줄인다 */
+.poster {
+  top: 0;
   width: calc(var(--hero-min-height) * 300 / 760);
   height: auto;
-  translate: -50%;
   cursor: grab;
+}
+
+/* 카드 아래 끝(760px Hero에서 662px, Hero 높이에 비례)에서 22px 띄운다 */
+.hint {
+  top: calc(var(--hero-min-height) * 662 / 760 + 22px);
+  font-size: 0.875rem;
+  color: var(--foreground-secondary);
+  white-space: nowrap;
 }
 
 .loading {
@@ -34,7 +46,8 @@
 
 /* 폰은 3D를 띄우지 않으므로(BadgeCanvas의 WEBGL_QUERY) 자리채움도 없다. <picture>가 폰에서 빈 이미지를 골라 poster는 받지 않는다 */
 @media (max-width: 768px) {
-  .poster {
+  .poster,
+  .hint {
     display: none;
   }
 }

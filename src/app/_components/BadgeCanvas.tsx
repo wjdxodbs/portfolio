@@ -104,6 +104,12 @@ export default function BadgeCanvas() {
         href="/badge-poster.webp"
         media={WEBGL_QUERY}
       />
+      {/* 끌어온 카드가 글을 덮도록 캔버스보다 앞에(아래에) 둔다. 사원증은 키보드로 뒤집을 수 없어 스크린 리더에는 읽히지 않게 한다 */}
+      {status !== "failed" && (
+        <p className={styles.hint} aria-hidden="true">
+          눌러서 뒤집기
+        </p>
+      )}
       {isWide && (status === "loading" || status === "ready") && (
         <FallbackBoundary onError={() => setStatus("failed")}>
           <div className={styles.canvas} aria-hidden="true">
