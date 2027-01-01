@@ -52,6 +52,8 @@
   /* 화면 위에 붙은 헤더 바 높이(아래 1px 선 포함) */
   --header-height: 60px;
   --section-padding: clamp(60px, calc(10.42vw - 6.67px), 100px);
+  /* 홈은 구간끼리 맞닿아 여백이 두 배로 보이므로 상한을 낮춘다 */
+  --home-section-padding: min(var(--section-padding), 72px);
   /* 홈 구간 경계(구분선 대신): alt 구간이 위·아래 끝에서 기본 배경색과 섞인다.
      양 끝을 alt 구간이 같이 가져서, 구간 길이와 상관없이 내용 위아래가 대칭으로 보인다 */
   --section-blend: 160px;

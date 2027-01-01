@@ -127,6 +127,7 @@ Stack, Experience, Projects, Contact는 같은 표 모양을 씁니다. 왼쪽�
   - `SectionHeader`의 `index` 번호
   - `SectionDots.tsx`의 `SECTIONS`. `id`가 섹션 요소의 `id`와 다르면 오류 없이 점이 켜지지 않고, 눌러도 이동하지 않는다.
   - 번갈아 쓰는 배경색(기본 배경과 `--section-fade-alt`)
+  - 위아래 여백. `--section-padding`이 아니라 `--home-section-padding`을 쓴다. 홈은 구역끼리 맞닿아 여백이 두 배로 보인다.
 - **README 사진**: 홈의 첫 화면이 바뀌면 `.github/assets`의 `home-desktop.png`와 `home-mobile.png`도 다시 찍는다.
 
 ## 3D 사원증

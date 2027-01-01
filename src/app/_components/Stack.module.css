@@ -1,6 +1,6 @@
 .stack {
   background: var(--section-fade-alt);
-  padding: var(--section-padding) 0;
+  padding: var(--home-section-padding) 0;
 }
 
 /* 장부: [분류 | 이름 · 이름 …]. 행·라벨 규칙은 Ledger.module.css 공통 */

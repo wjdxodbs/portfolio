@@ -186,7 +186,7 @@
   z-index: 1;
   max-width: var(--container-width);
   margin: 0 auto;
-  padding: 0 var(--container-padding) var(--section-padding);
+  padding: 0 var(--container-padding) var(--home-section-padding);
 }
 
 .noteList {
