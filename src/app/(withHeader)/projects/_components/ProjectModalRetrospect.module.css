@@ -21,7 +21,7 @@
 }
 
 .item {
-  max-width: 34em;
+  max-width: 38em;
   font-size: 1rem;
   color: var(--foreground-secondary);
   padding-left: 1em;

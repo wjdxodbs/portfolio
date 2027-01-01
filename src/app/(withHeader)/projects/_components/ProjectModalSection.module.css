@@ -41,8 +41,8 @@
 }
 
 .overviewDetail {
-  /* 한글 한 글자가 1em보다 좁아 34em이 한 줄 약 40자다 */
-  max-width: 34em;
+  /* 한글 한 글자가 1em보다 좁아 38em이 한 줄 약 45자다 */
+  max-width: 38em;
   font-size: 1rem;
   color: var(--foreground-secondary);
   padding-left: 1em;

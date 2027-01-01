@@ -35,7 +35,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   width: 100%;
-  max-width: 960px;
+  max-width: 760px;
   height: 96dvh;
   position: relative;
   /* 스크롤바가 둥근 모서리 밖으로 나오지 않게 한다 */
